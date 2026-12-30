@@ -1,4 +1,4 @@
-"""Rebuild the Hungarian FM pilot from NMHH and Radio Browser snapshots."""
+"""Build the Hungarian FM database from NMHH and Radio Browser snapshots."""
 
 import argparse
 from collections import defaultdict
@@ -59,7 +59,7 @@ def radio_catalogue(source):
     return rows
 
 
-def fetch(config, snapshot_path):
+def fetch(config, snapshot_path, pilot_only):
     snapshot = {
         key: download(url) for key, url in config["registers"].items()
     }
@@ -73,7 +73,7 @@ def fetch(config, snapshot_path):
     else:
         raise ValueError("No Radio Browser mirror returned the Hungarian catalogue")
 
-    select_transmissions(config, snapshot)
+    select_transmissions(config, snapshot, pilot_only)
     with temporary_sibling(snapshot_path) as temporary:
         temporary.write_text(json.dumps(snapshot, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Cached {len(config['registers'])} NMHH registers and {len(catalogue)} Radio Browser records in {snapshot_path}")
@@ -154,16 +154,21 @@ def register_rows(html, columns):
             if max(indexes.values()) >= len(cells):
                 raise ValueError(f"Incomplete row in table {caption!r}: {cells}")
             row = {field: cells[i] for field, i in indexes.items()}
-            row["programme"] = row.get("programme") or caption
+            row.setdefault("programme", caption)
+            if not row["programme"]:
+                raise ValueError(f"Missing programme name in {caption!r}, row {row['row']}")
             row["caption"] = caption
             row["frequency_hz"] = frequency_hz(row["mhz"])
             yield row
 
 
-def select_transmissions(config, snapshot):
+def select_transmissions(config, snapshot, pilot_only):
     rows = defaultdict(list)
     for register in config["registers"]:
-        for row in register_rows(snapshot[register]["content"], config["columns"]):
+        source_rows = list(register_rows(snapshot[register]["content"], config["columns"]))
+        if not source_rows:
+            raise ValueError(f"No FM table parsed from {snapshot[register]['url']}")
+        for row in source_rows:
             key = (register, name_key(row["programme"]), name_key(row["site"]), row["frequency_hz"])
             rows[key].append(row)
 
@@ -178,7 +183,41 @@ def select_transmissions(config, snapshot):
             selected.append((target, matches[0]))
     if errors:
         raise ValueError("Expected one NMHH row per selection:\n" + "\n".join(errors))
-    return selected
+    programmes = dict(config["programmes"])
+    if pilot_only:
+        return selected, programmes
+
+    def service_key(row):
+        return name_key(row["programme"]), row["pi"].upper()
+
+    reviewed_ids = {}
+    pilot_keys = set()
+    for target, row in selected:
+        reviewed_ids[service_key(row)] = target["programme_id"]
+        pilot_keys.add((target["register"], name_key(row["programme"]), name_key(row["site"]),
+                        row["frequency_hz"]))
+
+    for key, matches in rows.items():
+        if key in pilot_keys:
+            continue
+        register = key[0]
+        for row in matches:
+            name, pi = service_key(row)
+            programme_id = reviewed_ids.get((name, pi), f"hu-{name.replace(' ', '-')}-{pi.lower()}")
+            programmes.setdefault(programme_id, {
+                "name": row["programme"],
+                "aliases": config["aliases_by_name"].get(row["programme"], []),
+            })
+            # NMHH often gives a locality only. Keep nominal sites per service until
+            # evidence identifies a shared physical facility.
+            site_id = f"hu-{register}-{name_key(row['site']).replace(' ', '-')}-{row['frequency_hz']}"
+            if len(matches) > 1:
+                site_id += f"-{pi.lower()}-{row['row']}"
+            selected.append(({
+                "register": register, "programme_id": programme_id,
+                "site_id": site_id,
+            }, row))
+    return selected, programmes
 
 
 def csv_rows(filename):
@@ -198,7 +237,7 @@ def add_source(db, record_type, record_id, field, value, source, locator,
           evidence_type, source["url"], source["retrieved_on"], locator))
 
 
-def import_fm(db, config, snapshot, selected):
+def import_fm(db, config, snapshot, selected, programmes):
     seen_programmes = set()
     for target, row in selected:
         programme_id, site_id = target["programme_id"], target["site_id"]
@@ -208,7 +247,7 @@ def import_fm(db, config, snapshot, selected):
         if row["caption"]:
             locator = f"{row['caption']}, {locator}"
         if programme_id not in seen_programmes:
-            aliases = json.dumps(config["programmes"][programme_id]["aliases"], ensure_ascii=False)
+            aliases = json.dumps(programmes[programme_id]["aliases"], ensure_ascii=False)
             db.execute("INSERT INTO programmes (programme_id, name, country_code, aliases) VALUES (?, ?, 'HU', ?)",
                        (programme_id, row["programme"], aliases))
             add_source(db, "programme", programme_id, "name", row["programme"], source, locator)
@@ -233,7 +272,8 @@ def import_fm(db, config, snapshot, selected):
               int(ecc["value"], 16), float(erp.replace(",", ".")) if erp else None,
               row["polarization"]))
         fields = {"frequency_hz": f"{row['mhz']} MHz", "pi": row["pi"],
-                  "polarization": row["polarization"], "status": "Listed with a valid radio licence"}
+                  "polarization": row["polarization"], "programme_id": row["programme"],
+                  "status": "Listed with a valid radio licence"}
         if erp:
             fields["erp_max_w"] = f"{erp} W"
         for field, value in fields.items():
@@ -276,6 +316,7 @@ def import_streams(db, programmes, source):
         reviews[row["programme_id"]][review_uuid] = row
 
     api_root = source["url"].split("/json/", 1)[0]
+    unmatched = 0
     for programme_id, programme in programmes.items():
         candidates = {
             station["stationuuid"]: station
@@ -289,7 +330,7 @@ def import_streams(db, programmes, source):
                 print(f"Review needed: {programme['name']} UUID {uuid} is absent from the catalogue")
 
         if not candidates:
-            print(f"No Radio Browser match: {programme['name']}")
+            unmatched += 1
         for uuid, station in sorted(candidates.items()):
             if str(UUID(uuid)) != uuid:
                 raise ValueError(f"Invalid Radio Browser UUID: {uuid}")
@@ -310,6 +351,7 @@ def import_streams(db, programmes, source):
                     evidence_url, stream_url, notes
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, (programme_id, uuid, rank, status, reviewed_on, evidence, stream, notes))
+    print(f"No Radio Browser candidate for {unmatched} of {len(programmes)} programmes")
 
 
 def compare_streams(db, output):
@@ -327,37 +369,37 @@ def compare_streams(db, output):
             print(f"Catalogue URL changed: {programme} {uuid}")
 
 
-def validate(db, config):
+def validate(db, expected_count):
     transmissions = db.execute("SELECT COUNT(*) FROM fm_overview").fetchone()[0]
     has_missing_sources = db.execute("""
         SELECT transmission_id FROM fm_transmission_sources
         GROUP BY transmission_id
         HAVING COUNT(DISTINCT CASE WHEN record_type = 'fm_transmission'
-            AND field_name IN ('frequency_hz', 'pi', 'ecc', 'polarization')
-            THEN field_name END) <> 4
+            AND field_name IN ('frequency_hz', 'pi', 'ecc', 'polarization', 'programme_id')
+            THEN field_name END) <> 5
         OR COUNT(CASE WHEN record_type = 'programme' AND field_name = 'name' THEN 1 END) = 0
         OR COUNT(CASE WHEN record_type = 'transmitter_site' AND field_name = 'name' THEN 1 END) = 0
     """).fetchone()
     sourced_transmissions = db.execute("""
         SELECT COUNT(DISTINCT transmission_id) FROM fm_transmission_sources
     """).fetchone()[0]
-    if (transmissions != len(config["transmissions"]) or sourced_transmissions != transmissions
+    if (transmissions != expected_count or sourced_transmissions != transmissions
             or has_missing_sources or db.execute("PRAGMA foreign_key_check").fetchone()):
         raise ValueError("The pilot output failed validation")
     return transmissions
 
 
-def build(config, snapshot_path, output):
+def build(config, snapshot_path, output, pilot_only):
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    selected = select_transmissions(config, snapshot)
+    selected, programmes = select_transmissions(config, snapshot, pilot_only)
     with temporary_sibling(output) as temporary:
         with closing(sqlite3.connect(temporary)) as db:
             db.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
             with db:
-                import_fm(db, config, snapshot, selected)
+                import_fm(db, config, snapshot, selected, programmes)
                 apply_supplement(db)
-                import_streams(db, config["programmes"], snapshot["radio_browser"])
-                transmissions = validate(db, config)
+                import_streams(db, programmes, snapshot["radio_browser"])
+                transmissions = validate(db, len(selected))
                 compare_streams(db, output)
                 matches = db.execute("SELECT COUNT(*) FROM stream_matches").fetchone()[0]
     print(f"Built {transmissions} transmissions and {matches} programme/UUID pairs in {output}")
@@ -366,17 +408,22 @@ def build(config, snapshot_path, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["fetch", "build"])
-    parser.add_argument("--snapshot", type=Path, default=ROOT / ".cache/hu-pilot.json",
+    parser.add_argument("--pilot-only", action="store_true", help="Limit the run to the original seven transmissions")
+    parser.add_argument("--snapshot", type=Path,
                         help="Saved NMHH and Radio Browser responses")
-    parser.add_argument("--output", type=Path, default=ROOT / "docs/vox-station-db.sqlite",
+    parser.add_argument("--output", type=Path,
                         help="SQLite output for build")
     args = parser.parse_args()
     try:
         config = json.loads((SOURCES / "hu-pilot.json").read_text(encoding="utf-8"))
+        snapshot = args.snapshot or ROOT / (".cache/hu-pilot.json" if args.pilot_only else ".cache/hu-nmhh.json")
+        if args.pilot_only:
+            config["registers"].pop("community")
         if args.command == "fetch":
-            fetch(config, args.snapshot)
+            fetch(config, snapshot, args.pilot_only)
         else:
-            build(config, args.snapshot, args.output)
+            output = args.output or ROOT / (".cache/hu-pilot.sqlite" if args.pilot_only else "docs/vox-station-db.sqlite")
+            build(config, snapshot, output, args.pilot_only)
     except (OSError, ValueError, sqlite3.Error) as error:
         parser.exit(1, f"{error}\n")
 

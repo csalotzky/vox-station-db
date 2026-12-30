@@ -1,8 +1,8 @@
-# Python ingestion pilot
+# Python ingestion
 
-The Python pilot rebuilds seven Hungarian FM rows and discovers Radio Browser candidates from cached inputs. It uses the existing SQLite schema and viewer. The hand-checked sample provides reference cases for comparing the Python output.
+The Python build imports the five Hungarian NMHH FM registers and discovers Radio Browser candidates from cached inputs. The original seven-row sample remains available as a reference run.
 
-## Run the pilot
+## Run the Hungarian build
 
 Use Python 3.10 or later. The script uses the standard library.
 
@@ -11,20 +11,22 @@ python scripts/hu_pilot.py fetch
 python scripts/hu_pilot.py build
 ```
 
-`fetch` saves the four HTML responses and the catalogue JSON in `.cache/hu-pilot.json`. Run `build` by itself to reuse the snapshot offline. Both commands accept `--snapshot PATH`. The build writes to `docs/vox-station-db.sqlite` by default. Use `--output PATH` for a separate database, which can be opened in the [local file viewer](https://csalotzky.github.io/vox-station-db/?local=1).
+`fetch` saves the five HTML responses and the catalogue JSON in `.cache/hu-nmhh.json`. Run `build` by itself to reuse the snapshot offline. Both commands accept `--snapshot PATH`. The build writes to `docs/vox-station-db.sqlite` by default. Use `--output PATH` for a separate database, which can be opened in the [local file viewer](https://csalotzky.github.io/vox-station-db/?local=1).
+
+Add `--pilot-only` to both commands to run the original seven transmissions. This mode uses `.cache/hu-pilot.json` and writes `.cache/hu-pilot.sqlite` by default.
 
 The pilot configuration in [hu-pilot.json](sources/hu-pilot.json) contains the register URLs, column mapping, row selections and matching aliases. Reviewed stream decisions and the supplemental ERP, site and programme evidence are kept in [hu-pilot-stream-reviews.csv](sources/hu-pilot-stream-reviews.csv) and [hu-pilot-supplement.csv](sources/hu-pilot-supplement.csv).
 
-## First runnable slice
+## Build stages
 
-1. **Fetch.** Cache the four relevant [NMHH registers](PI-SOURCES.md#europe) and one Hungarian Radio Browser catalogue snapshot. Keep the source URLs and retrieval dates. The build reads these files locally, so the same snapshots can be processed again offline.
-2. **Parse and normalize.** Use a shared HTML table reader with configuration for the NMHH columns and section headings. Select the seven pilot rows by programme, nominal site and frequency after parsing. Import the original values and source locators, normalize MHz to Hz and PI to an integer, and derive ECC from the country table. Include ERP when the configured source supplies it.
-3. **Match by programme.** Search the cached Radio Browser catalogue once per programme using normalized names and explicit aliases. Keep each plausible UUID with its original and resolved URLs in the cache. Use region and programme qualifiers when comparing feeds. Preserve multiple candidates and reuse prior review decisions by programme ID and UUID. New matches start as `candidate`.
-4. **Build and check.** Write to a temporary SQLite file, validate the seven rows and their source references, then replace the output on success. Report missing rows, programmes without a match and changed catalogue entries that need review. The output must open in the existing viewer.
+1. **Fetch.** Cache the [NMHH registers](PI-SOURCES.md#europe) and one Hungarian Radio Browser catalogue snapshot with their URLs and retrieval dates.
+2. **Parse and normalize.** Read the HTML tables using the configured columns and section captions. Import the original values and source locators, normalize MHz to Hz and PI to an integer, and derive ECC from the country table. Include ERP when the configured source supplies it. Group transmissions by normalized programme name and PI, keeping nominal site records per transmission unless the source identifies a shared facility.
+3. **Match by programme.** Search the cached catalogue by exact normalized names and explicit aliases, retaining regional and other programme qualifiers. Keep original and resolved URLs in the cache. Reuse earlier review decisions by programme ID and UUID. New matches start as `candidate`.
+4. **Build and check.** Write to a temporary SQLite file, validate its rows and source references, then replace the output on success. Report the count of programmes without candidates and flag changed or missing catalogue entries that need review.
 
 Station websites can be recorded as evidence for individual review decisions. The pilot takes its automatic matching inputs from the two catalogues. The first run uses deterministic matching. Optional AI can be evaluated against the same saved candidates later.
 
-## Acceptance cases
+## Seven-row reference cases
 
 | Case | Expected result on the reference snapshots |
 | --- | --- |

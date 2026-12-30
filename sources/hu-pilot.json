@@ -3,7 +3,8 @@
     "public": "https://nmhh.hu/cikk/185578/URHFM_radioallomasok__orszagos_kozszolgalati_halozatok",
     "commercial": "https://nmhh.hu/cikk/196119/URHFM_radioallomasok__orszagos_kereskedelmi_halozat",
     "local": "https://nmhh.hu/cikk/183544/URHFM_radioallomasok__helyi",
-    "regional": "https://nmhh.hu/cikk/185577/URHFM_radioallomasok__korzeti"
+    "regional": "https://nmhh.hu/cikk/185577/URHFM_radioallomasok__korzeti",
+    "community": "https://nmhh.hu/cikk/185576/URHFM_radioallomasok__kiskozossegi"
   },
   "columns": {
     "row": ["Sorszám"],
@@ -11,7 +12,7 @@
     "mhz": ["Frekvencia (MHz)", "Fv. (MHz)", "Fv (MHz)"],
     "pi": ["PI-kód"],
     "polarization": ["Polarizáció"],
-    "programme": ["Műsor neve"],
+    "programme": ["Műsor neve", "Program neve"],
     "erp_max_w": ["ERP max (W)", "ERPmax (W)"]
   },
   "ecc": {
@@ -28,6 +29,11 @@
     "hu-radio-7": {"name": "Rádió 7", "aliases": []},
     "hu-maria": {"name": "Mária Rádió", "aliases": ["Radio Maria Hungary"]},
     "hu-maria-regio": {"name": "Mária Rádió Régió", "aliases": ["Mária Rádió Zalaegerszeg", "Maria Radio Zalaeger"]}
+  },
+  "aliases_by_name": {
+    "Petőfi Rádió": ["Petőfi"],
+    "Bartók Rádió": ["MR3 Bartók Rádió"],
+    "Dankó Rádió": ["MR7 Dankó Rádió"]
   },
   "transmissions": [
     {"register": "public", "programme_id": "hu-kossuth", "site_id": "hu-budapest-omk", "site": "Budapest", "frequency_hz": 107800000},
