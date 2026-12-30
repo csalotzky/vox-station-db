@@ -14,21 +14,21 @@ from ..wikipedia.combine import WikipediaFill
 
 
 SITE_LINE = re.compile(r"(.+) ([A-Z0-9]{4}) ([\d.]+) MHz \d{2}\.\d{2}\.\d{4}")
-COORDINATES = re.compile(r"""(\d+)° (\d+)' (\d+)" E / (\d+)° (\d+)' (\d+)" N""")
-POLARIZATION = {"Horizontal": "H", "Vertikal": "V", "Horizontale": "H", "Verticale": "V"}
-HEADING = ("Datenblatt zur technischen Verbreitung", "Fiche technique de transmission")
+COORDINATES = re.compile(r"""(\d+)° (\d+)' (\d+)" E\s*/\s*(\d+)° (\d+)' (\d+)" N""")
+POLARIZATION = {"Horizontal": "H", "Vertikal": "V", "Horizontale": "H", "Verticale": "V", "Orizzontale": "H"}
+HEADING = ("Datenblatt zur technischen Verbreitung", "Fiche technique de transmission", "Scheda tecnica di trasmissione")
 FIELDS = {
-    "code": ("Code des Sendestandortes", "Code du site"),
-    "country": ("Standortland", "Pays"),
-    "position": ("Geographische Koordinaten", "Coordonnées géographiques"),
-    "grid": ("Geographische Koordinaten (Schweiz)", "Coordonnées géographiques (suisses)"),
-    "elevation": ("Standorthöhe über Meer", "Altitude au-dessus du niveau de la mer"),
-    "height": ("Antennenhöhe über Boden", "Hauteur physique de l‘antenne"),
-    "mhz": ("Zugeteilte Frequenz", "Fréquence assignée"),
-    "pi": ("RDS PI-Codes / - Regionalisierung", "Code PI RDS / - Régional"),
-    "programme": ("Name des verbreiteten Programms", "Nom du programme radio"),
-    "erp": ("Maximale äquivalente Strahlungsleistung (ERP)", "Puissance apparente rayonnée maximale (PAR)"),
-    "polarization": ("Polarisation", "Polarisation"),
+    "code": ("Code des Sendestandortes", "Code du site", "Codice del trasmettitore"),
+    "country": ("Standortland", "Pays", "Paese"),
+    "position": ("Geographische Koordinaten", "Coordonnées géographiques", "Coordinate geografiche (WGS 84)"),
+    "grid": ("Geographische Koordinaten (Schweiz)", "Coordonnées géographiques (suisses)", "Coordinate geografiche (Svizzera)"),
+    "elevation": ("Standorthöhe über Meer", "Altitude au-dessus du niveau de la mer", "Altezza sul livello del mare"),
+    "height": ("Antennenhöhe über Boden", "Hauteur physique de l‘antenne", "Altezza dell’antenna sopra il livello del terreno"),
+    "mhz": ("Zugeteilte Frequenz", "Fréquence assignée", "Frequenza assegnata"),
+    "pi": ("RDS PI-Codes / - Regionalisierung", "Code PI RDS / - Régional", "Code PI RDS / regione"),
+    "programme": ("Name des verbreiteten Programms", "Nom du programme radio", "Denominazione del programma diffuso"),
+    "erp": ("Maximale äquivalente Strahlungsleistung (ERP)", "Puissance apparente rayonnée maximale (PAR)", "Potenza massima irradiata (PAR)"),
+    "polarization": ("Polarisation", "Polarisation", "Polarisation", "Polarizzazione"),
 }
 
 
@@ -39,7 +39,7 @@ def regular_sites(pages):
         if any(heading in lines for heading in HEADING):
             break
         for line in lines:
-            if line in {"UKW-Sender", "OUC"}:
+            if line in {"UKW-Sender", "OUC"} or ("Descrizione della rete" in line and line.endswith(" OUC")):
                 regular = True
             elif re.search(r"Notfall|tunnel|secours", line, re.I):
                 regular = False
@@ -50,13 +50,20 @@ def regular_sites(pages):
 
 
 def technical_fields(lines):
-    # Radio 32 renders the first block column-first. Other PDFs interleave labels and values.
-    if "Code des Sendestandortes" in lines and "Name des verbreiteten Programms" in lines:
-        first = lines.index("Code des Sendestandortes")
-        last = lines.index("Name des verbreiteten Programms") + 1
-        lines = [*lines[:first], *[f"{label} {value}" for label, value
-                 in zip(lines[first:last], lines[last:last + last - first], strict=True)],
-                 *lines[last + last - first:]]
+    # Some annexes put their labels and values in separate text blocks.
+    for first_label, last_label in zip(FIELDS["code"], FIELDS["programme"], strict=True):
+        if first_label not in lines or last_label not in lines:
+            continue
+        first, last = lines.index(first_label), lines.index(last_label) + 1
+        value_start = next((index for index in range(last, len(lines) - 1)
+                            if re.fullmatch(r"[A-Z0-9]{4}", lines[index])
+                            and lines[index + 1] in {"SUI", "F"}), None)
+        if value_start is not None and value_start + last - first <= len(lines):
+            end = value_start + last - first
+            lines = [*lines[:first],
+                     *(f"{label} {value}" for label, value in zip(lines[first:last], lines[value_start:end], strict=True)),
+                     *lines[end:]]
+        break
     return {
         key: value
         for line in lines
@@ -78,16 +85,21 @@ def parse_annex(source, programme_aliases):
         if not any(heading in lines for heading in HEADING):
             continue
         row = technical_fields(lines)
+        if row.get("programme") == "Bern 1" and row.get("code") == "BNTG":
+            # The Bern1 annex's text layer reads its slash separators as uppercase I.
+            row["grid"] = row.get("grid", "").replace(" I ", " / ")
+            if row.get("pi") == "4F08 I":
+                row["pi"] = "4F08 /"
         raw_mhz = row.get("mhz", "")
         if not re.fullmatch(r"[\d.]+ MHz", raw_mhz):
             continue
         hz = frequency_hz(raw_mhz.removesuffix(" MHz"))
         site = indexed.get((row.get("code"), hz))
         programme = by_name.get(name_key(row.get("programme", "")))
-        if not site or not programme or not re.fullmatch(r"4[0-9A-F]{3} /", row.get("pi", "")):
+        if not site or not programme or not re.fullmatch(r"4[0-9A-F]{3} /(?: 4[0-9A-F]{3})?", row.get("pi", "")):
             continue
         position = COORDINATES.fullmatch(row.get("position", ""))
-        grid = re.fullmatch(r"(\d+) / (\d+)", row.get("grid", ""))
+        grid = re.fullmatch(r"(\d+) [/] (\d+)", row.get("grid", ""))
         country = {"SUI": "CH", "F": "FR"}.get(row.get("country"))
         if not position or not grid or country is None:
             continue
@@ -120,7 +132,7 @@ def reconcile(annex, register):
             joined[(row["programme"], close[0]["id"], row["hz"])].append((row, close[0]))
     result = []
     for variants in joined.values():
-        if len({row["pi"] for row, _ in variants}) == 1:
+        if len({row["pi"].split()[0] for row, _ in variants}) == 1:
             result.append(variants[0])
     return result
 
@@ -220,6 +232,10 @@ class SwitzerlandImporter:
             ):
                 if value:
                     add_source(db, "fm_transmission", transmission_id, field, value, licence, f"{page}, {label}")
+            _, _, regional_pi = row["pi"].partition("/")
+            if regional_pi.strip():
+                add_source(db, "fm_transmission", transmission_id, "regional_pi", regional_pi.strip(),
+                           licence, f"{page}, RDS regionalisation PI")
             if ecc_value is not None:
                 add_source(db, "fm_transmission", transmission_id, "ecc", ecc["value"],
                            ecc, ecc["locator"], "standard", "derived")

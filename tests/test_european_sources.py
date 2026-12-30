@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from station_ingest.countries.ch import reconcile
+from station_ingest.countries.ch import parse_annex, reconcile, technical_fields
 from station_ingest.countries.de import exact_assignments, register_rows
 from station_ingest.countries.ee import match_observation
 
@@ -27,6 +27,39 @@ class EuropeanSourceTests(unittest.TestCase):
             rows = register_rows({}, "Fixture")
         self.assertEqual(list(rows), [("Fixture", "D301", 89_200_000)])
         self.assertEqual([x[:2] for x in next(iter(rows.values()))], [("First", "3"), ("Second", "4")])
+
+    def test_bakom_reads_italian_fm_sheet_and_excludes_tunnel(self):
+        index = """Radio Demo - Descrizione della rete del 1 gennaio 2020 OUC
+EXAMPLE SITE TEST 99.1 MHz 01.01.2020
+Emittenti OUC nei tunnel
+EXAMPLE TUNNEL TUNL 99.1 MHz 01.01.2020
+"""
+        sheet = """Scheda tecnica di trasmissione
+Codice del trasmettitore TEST
+Paese SUI
+Coordinate geografiche (WGS 84) 8° 56' 48" E/ 45° 58' 37" N
+Coordinate geografiche (Svizzera) 2716879 / 1092826
+Frequenza assegnata 99.1 MHz
+Code PI RDS / regione 4F24 / 4FB4
+Denominazione del programma diffuso Demo
+"""
+        with patch("station_ingest.countries.ch.read_pages", return_value=[
+            index, sheet, sheet.replace("TEST", "TUNL")
+        ]):
+            rows = parse_annex({"url": "https://example.test/annex.pdf"}, {"Demo": []})
+        self.assertEqual([(row["site"], row["pi"]) for row in rows], [("EXAMPLE SITE", "4F24 / 4FB4")])
+
+    def test_bakom_reads_column_first_french_pi(self):
+        lines = [
+            "Code du site", "Pays", "Coordonnées géographiques", "Coordonnées géographiques (suisses)",
+            "Altitude au-dessus du niveau de la mer", "Hauteur physique de l‘antenne",
+            "Fréquence assignée", "Excursion de fréquence max./ P MPX max", "Désignation de l’émission",
+            "Code PI RDS / - Régional", "Nom du programme radio",
+            "TEST", "SUI", '7° 23\' 10" E / 46° 18\' 44" N', "2595945 / 1128968",
+            "2360 m", "60.5 m", "102.8 MHz", "+/-75 kHz / 3.0 dBr",
+            "300KF9EHF (Stereo)", "4F1E /", "Demo",
+        ]
+        self.assertEqual(technical_fields(lines)["pi"], "4F1E /")
 
     def test_bakom_requires_a_unique_current_site_and_rejects_conflicting_pis(self):
         row = {"programme": "Demo", "site": "Example", "hz": 99_100_000, "grid": (2_600_000, 1_200_000),

@@ -2,7 +2,11 @@
   "licence_url": "https://rtvdb.ofcomnet.ch/upload/Sunshine%20Radio%20-%20UKW-Funkkonzession%20Stand%2010-02-2021.pdf",
   "register_url": "https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json",
   "programme": "Sunshine Radio",
-  "aliases": ["Radio Sunshine", "Sunshine Radio Schweiz", "Sunshine Radio (Switzerland)"],
+  "aliases": [
+    "Radio Sunshine",
+    "Sunshine Radio Schweiz",
+    "Sunshine Radio (Switzerland)"
+  ],
   "additional_licences": [
     {
       "id": "pilatus",
@@ -93,6 +97,287 @@
       "edition": "2022-12-22",
       "programmes": {
         "Radio Lac": []
+      }
+    },
+    {
+      "id": "directory-4wuZMWheBCQQG2RHq",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_radio-chablais_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Chablais": [
+          "Chablais"
+        ]
+      }
+    },
+    {
+      "id": "directory-YySbhY6iYwxZP6a7c",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_rhonefm_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Rhône": [
+          "Rhône FM"
+        ]
+      }
+    },
+    {
+      "id": "directory-gGAibZB9bmov3yxaY",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concessione-di-radiocomunicazione_radio3i_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio 3i": []
+      }
+    },
+    {
+      "id": "directory-ksxWKpiMZyDtFgpq6",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concessione-di-radiocomunicazione_radio-ticino_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Ticino": [
+          "TICINO"
+        ]
+      }
+    },
+    {
+      "id": "directory-z7Gh4NjK2QiTt9TQr",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_kanalk_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Kanal K": []
+      }
+    },
+    {
+      "id": "directory-GEygmtocohv2fM7xg",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_neo1_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Neo 1": [
+          "Neo1"
+        ]
+      }
+    },
+    {
+      "id": "directory-nuvFpTtDZPnbvW7dD",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_rabe_stand-010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "RABE": [
+          "Radio RaBe"
+        ]
+      }
+    },
+    {
+      "id": "directory-BuCCJccJv5jXvgMxs",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-basilisk_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Basilisk": [
+          "Basilisk"
+        ]
+      }
+    },
+    {
+      "id": "directory-QECbCMPoepapcZSAv",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-canal3_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Canal 3 D": [
+          "Canal3 D"
+        ],
+        "Canal 3 F": [
+          "Canal3 F"
+        ]
+      }
+    },
+    {
+      "id": "directory-SSujEgJzgueH3Xmu5",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-freiburg_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Freiburg": [
+          "Freiburg"
+        ]
+      }
+    },
+    {
+      "id": "directory-Xn4v4iuvin6bXGjRr",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-lora_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "LORA": [
+          "Radio LoRa"
+        ]
+      }
+    },
+    {
+      "id": "directory-Dh9BhippnuBCPARGA",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-munot_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Munot": [
+          "Munot"
+        ]
+      }
+    },
+    {
+      "id": "directory-QbkvskfGDzgWhshHA",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-top_stand-010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio TOP": [
+          "TOP"
+        ]
+      }
+    },
+    {
+      "id": "directory-edK2NS3zsbiHj5Fiw",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radiox_stand-010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio X": []
+      }
+    },
+    {
+      "id": "directory-xj5Hvix9GJTQ3Hj5C",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-zuerisee_stand-010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Zürisee": [
+          "Zürisee"
+        ]
+      }
+    },
+    {
+      "id": "directory-uo9b9PLeCzJRGtb7D",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_rasa_stand-010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "RaSa": [
+          "Radio RaSA"
+        ]
+      }
+    },
+    {
+      "id": "directory-X3L3j9RkE6NpcsyAy",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_toxic-fm_stand-010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Toxic.fm": []
+      }
+    },
+    {
+      "id": "directory-wkCoz2pkgfi5TXuT9",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio1_stand_010720.pdf",
+      "edition": "2020-07-01",
+      "programmes": {
+        "Radio 1": []
+      }
+    },
+    {
+      "id": "directory-CmzdouL8ahkmHLArM",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_energybasel_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Energy Basel": [
+          "EnergyBS"
+        ]
+      }
+    },
+    {
+      "id": "directory-zKXE7XYnAfjdejKGf",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_energybern_stand_010120_konsolidierte-fassung.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Energy Bern": [
+          "EnergyBE"
+        ]
+      }
+    },
+    {
+      "id": "directory-6ZKNrkSgFNvqG5BDS",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_energyzuerich_stand_010120_konsolidierte-fassung.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Energy Zürich": [
+          "Energy ZH"
+        ]
+      }
+    },
+    {
+      "id": "directory-cDhJMdfmW3vvER5kW",
+      "url": "https://rtvdb.ofcomnet.ch/upload/GRRIF%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "edition": "2022-12-08",
+      "programmes": {
+        "GRRIF": [
+          "Radio GRRIF"
+        ]
+      }
+    },
+    {
+      "id": "directory-zHzLPJweDeimrtCzq",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_rouge_221222.pdf",
+      "edition": "2022-12-22",
+      "programmes": {
+        "Rouge": []
+      }
+    },
+    {
+      "id": "directory-hBkEKBq2o7sgzJyke",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_fm1.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "FM1": [
+          "Radio FM1"
+        ]
+      }
+    },
+    {
+      "id": "directory-xKgYdWoFBuz2WszuQ",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio24.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio 24": []
+      }
+    },
+    {
+      "id": "directory-Nnh7EPzAnDgnuNW2r",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-argovia.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Argovia": [
+          "Argovia"
+        ]
+      }
+    },
+    {
+      "id": "directory-NKnv5gqWM3ph5oixK",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_onefm_221222_modifie.pdf",
+      "edition": "2022-12-22",
+      "programmes": {
+        "One-FM": [
+          "ONE FM"
+        ]
+      }
+    },
+    {
+      "id": "directory-62qyk8oc26ywp3np3",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-suedostschweiz_stand-010623.pdf",
+      "edition": "2023-06-01",
+      "programmes": {
+        "Radio Grischa": [
+          "Südostschweiz",
+          "Radio Südostschweiz"
+        ]
+      }
+    },
+    {
+      "id": "directory-nNC37fFsKYZFRy4hW",
+      "url": "https://rtvdb.ofcomnet.ch/upload/radio-bern1_ukw-Funkkonzession_15042026.pdf",
+      "edition": "2026-04-15",
+      "programmes": {
+        "Radio Bern 1": [
+          "Radio Bern1",
+          "Bern 1"
+        ]
       }
     }
   ],

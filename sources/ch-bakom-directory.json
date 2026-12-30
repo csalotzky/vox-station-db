@@ -1,0 +1,500 @@
+{
+  "directory": "https://rtvdb.ofcomnet.ch/de",
+  "reviewed_on": "2026-12-30",
+  "public_radio_profiles": 240,
+  "radio_pdf_attachments": 1128,
+  "selection": "FM technical licences and technical sheets identified by the public attachment titles and filenames",
+  "documents": [
+    {
+      "broadcaster": "Radio Chablais",
+      "profile": "https://rtvdb.ofcomnet.ch/de/c4g65eiNvXfNJSQpe",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_radio-chablais_010120.pdf",
+      "primary_pis": [
+        "4F18"
+      ],
+      "status": "imported",
+      "current_matches": 7
+    },
+    {
+      "broadcaster": "Radio Fribourg",
+      "profile": "https://rtvdb.ofcomnet.ch/de/uHptp4xqujD7zPWW7",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_radio-fribourg_010120.pdf",
+      "primary_pis": [
+        "4F1C"
+      ],
+      "status": "imported",
+      "current_matches": 7
+    },
+    {
+      "broadcaster": "Radio Rhône FM",
+      "profile": "https://rtvdb.ofcomnet.ch/de/4xov8aF3QqXPbP8Pf",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_rhonefm_010120.pdf",
+      "primary_pis": [
+        "4F1E"
+      ],
+      "status": "imported",
+      "current_matches": 10
+    },
+    {
+      "broadcaster": "Radio 3i",
+      "profile": "https://rtvdb.ofcomnet.ch/de/tqTGwB7w6hgrE6dGf",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concessione-di-radiocomunicazione_radio3i_010120.pdf",
+      "primary_pis": [
+        "4F24"
+      ],
+      "status": "imported",
+      "current_matches": 3
+    },
+    {
+      "broadcaster": "Radio Ticino",
+      "profile": "https://rtvdb.ofcomnet.ch/de/QqKaSq7AG4jHs7hQn",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concessione-di-radiocomunicazione_radio-ticino_010120.pdf",
+      "primary_pis": [
+        "4F23"
+      ],
+      "status": "imported",
+      "current_matches": 10
+    },
+    {
+      "broadcaster": "Radio Kanal K",
+      "profile": "https://rtvdb.ofcomnet.ch/de/e8nvaxKYptmGT78j5",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_kanalk_stand_010120.pdf",
+      "primary_pis": [
+        "4F2C"
+      ],
+      "status": "imported",
+      "current_matches": 2
+    },
+    {
+      "broadcaster": "Radio neo1",
+      "profile": "https://rtvdb.ofcomnet.ch/de/ZJoNtjA79jkY96e96",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_neo1_stand_010120.pdf",
+      "primary_pis": [
+        "4F2E"
+      ],
+      "status": "imported",
+      "current_matches": 7
+    },
+    {
+      "broadcaster": "Radio RaBe",
+      "profile": "https://rtvdb.ofcomnet.ch/de/bKFDt5Jmjf9Ffukhz",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_rabe_stand-010120.pdf",
+      "primary_pis": [
+        "401A"
+      ],
+      "status": "imported",
+      "current_matches": 1
+    },
+    {
+      "broadcaster": "Radio 3FACH",
+      "profile": "https://rtvdb.ofcomnet.ch/de/S2c6pskaoDWxQtHLf",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio3fach_stand_010120.pdf",
+      "primary_pis": [
+        "4F40"
+      ],
+      "status": "no_current_match",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "Radio Basilisk",
+      "profile": "https://rtvdb.ofcomnet.ch/de/8tdykh9mgicFBk3kq",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-basilisk_stand_010120.pdf",
+      "primary_pis": [
+        "4F05"
+      ],
+      "status": "imported",
+      "current_matches": 4
+    },
+    {
+      "broadcaster": "Radio BeO",
+      "profile": "https://rtvdb.ofcomnet.ch/de/CZFgqnF92wYjotfz9",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-beo_stand_010120.pdf",
+      "primary_pis": [
+        "4F06"
+      ],
+      "status": "imported",
+      "current_matches": 6
+    },
+    {
+      "broadcaster": "Radio Canal 3",
+      "profile": "https://rtvdb.ofcomnet.ch/de/7hdymM4yuHwdLpTom",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-canal3_stand_010120.pdf",
+      "primary_pis": [
+        "4F03",
+        "4F16"
+      ],
+      "status": "imported",
+      "current_matches": 3
+    },
+    {
+      "broadcaster": "Radio Freiburg",
+      "profile": "https://rtvdb.ofcomnet.ch/de/qRvJ45GbHNqi3tHGe",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-freiburg_stand_010120.pdf",
+      "primary_pis": [
+        "4F09"
+      ],
+      "status": "imported",
+      "current_matches": 7
+    },
+    {
+      "broadcaster": "Radio LoRa",
+      "profile": "https://rtvdb.ofcomnet.ch/de/5eEb6xLEkvbDsJYTS",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-lora_stand_010120.pdf",
+      "primary_pis": [
+        "4001"
+      ],
+      "status": "imported",
+      "current_matches": 1
+    },
+    {
+      "broadcaster": "Radio Munot",
+      "profile": "https://rtvdb.ofcomnet.ch/de/HaqpqGgZtAcrHhvc9",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-munot_stand_010120.pdf",
+      "primary_pis": [
+        "4F0C"
+      ],
+      "status": "imported",
+      "current_matches": 5
+    },
+    {
+      "broadcaster": "Radio Top",
+      "profile": "https://rtvdb.ofcomnet.ch/de/eEWBv99LPdutWRL5i",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-top_stand-010120.pdf",
+      "primary_pis": [
+        "4A30"
+      ],
+      "status": "imported",
+      "current_matches": 6
+    },
+    {
+      "broadcaster": "Radio X",
+      "profile": "https://rtvdb.ofcomnet.ch/de/RWcTQGh8sYrcu7eJE",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radiox_stand-010120.pdf",
+      "primary_pis": [
+        "4F32"
+      ],
+      "status": "imported",
+      "current_matches": 3
+    },
+    {
+      "broadcaster": "Radio Zürisee",
+      "profile": "https://rtvdb.ofcomnet.ch/de/f4BNHrJaMDNXLh83C",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-zuerisee_stand-010120.pdf",
+      "primary_pis": [
+        "4F14"
+      ],
+      "status": "imported",
+      "current_matches": 6
+    },
+    {
+      "broadcaster": "Radio RaSA",
+      "profile": "https://rtvdb.ofcomnet.ch/de/jtzZJGnf7mSa6mcur",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_rasa_stand-010120.pdf",
+      "primary_pis": [
+        "40DA"
+      ],
+      "status": "imported",
+      "current_matches": 1
+    },
+    {
+      "broadcaster": "Radio Rottu Oberwallis",
+      "profile": "https://rtvdb.ofcomnet.ch/de/vthY52EdNGPC6L7qa",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_rottu_stand-010120.pdf",
+      "primary_pis": [
+        "4F2D"
+      ],
+      "status": "imported",
+      "current_matches": 12
+    },
+    {
+      "broadcaster": "Radio Stadtfilter",
+      "profile": "https://rtvdb.ofcomnet.ch/de/nmxrF3crFph7jzFmQ",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_stadtfilter_stand-010120.pdf",
+      "primary_pis": [
+        "4002"
+      ],
+      "status": "no_current_match",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "toxic.fm",
+      "profile": "https://rtvdb.ofcomnet.ch/de/2wizQ2i3dK7rYN4ac",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_toxic-fm_stand-010120.pdf",
+      "primary_pis": [
+        "4035"
+      ],
+      "status": "imported",
+      "current_matches": 1
+    },
+    {
+      "broadcaster": "Radio Central",
+      "profile": "https://rtvdb.ofcomnet.ch/de/YsqdfjZYoESKn2eSt",
+      "url": "https://rtvdb.ofcomnet.ch/upload/ukw-funkkonzession_stand_10-02-2021.pdf",
+      "primary_pis": [
+        "4F26",
+        "4F36"
+      ],
+      "status": "imported",
+      "current_matches": 14
+    },
+    {
+      "broadcaster": "Sunshine Radio",
+      "profile": "https://rtvdb.ofcomnet.ch/de/gESBLRRL4Xeo2jsWQ",
+      "url": "https://rtvdb.ofcomnet.ch/upload/Sunshine%20Radio%20-%20UKW-Funkkonzession%20Stand%2010-02-2021.pdf",
+      "primary_pis": [
+        "4F10"
+      ],
+      "status": "imported",
+      "current_matches": 9
+    },
+    {
+      "broadcaster": "Radio 1",
+      "profile": "https://rtvdb.ofcomnet.ch/de/xhGD5gBn92xcoNiNW",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio1_stand_010720.pdf",
+      "primary_pis": [
+        "4F38"
+      ],
+      "status": "imported",
+      "current_matches": 4
+    },
+    {
+      "broadcaster": "GOAT Radio",
+      "profile": "https://rtvdb.ofcomnet.ch/de/94MD7fYGFFvjvPw34",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_20-minuten-radio_stand_010120%20-%20konsolidierte%20Fassung.pdf",
+      "primary_pis": [
+        "4F29"
+      ],
+      "status": "no_current_match",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "GOAT Radio",
+      "profile": "https://rtvdb.ofcomnet.ch/de/94MD7fYGFFvjvPw34",
+      "url": "https://rtvdb.ofcomnet.ch/upload/20-minuten-radio-aenderung-ukw-funkkonzession-251021.pdf",
+      "primary_pis": [],
+      "status": "no_pi",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "Energy Basel",
+      "profile": "https://rtvdb.ofcomnet.ch/de/n8gJW7TzkHCkcS4oL",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_energybasel_stand_010120.pdf",
+      "primary_pis": [
+        "4F0E"
+      ],
+      "status": "imported",
+      "current_matches": 4
+    },
+    {
+      "broadcaster": "Energy Basel",
+      "profile": "https://rtvdb.ofcomnet.ch/de/n8gJW7TzkHCkcS4oL",
+      "url": "https://rtvdb.ofcomnet.ch/upload/ukw-funkkonzession_aenderung_13012022.pdf",
+      "primary_pis": [],
+      "status": "no_pi",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "Radio 32",
+      "profile": "https://rtvdb.ofcomnet.ch/de/k3tcRajBJ534jtABd",
+      "url": "https://rtvdb.ofcomnet.ch/upload/radio-32_aenderung_ukw-funkkonzession_24062022.pdf",
+      "primary_pis": [],
+      "status": "no_pi",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "Energy Bern",
+      "profile": "https://rtvdb.ofcomnet.ch/de/kuCbqdKZ4ENn2MXeu",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_energybern_stand_010120_konsolidierte-fassung.pdf",
+      "primary_pis": [
+        "4F56"
+      ],
+      "status": "imported",
+      "current_matches": 1
+    },
+    {
+      "broadcaster": "Energy Bern",
+      "profile": "https://rtvdb.ofcomnet.ch/de/kuCbqdKZ4ENn2MXeu",
+      "url": "https://rtvdb.ofcomnet.ch/upload/energybern_aenderung-ukw-funkkonzession_28072022.pdf",
+      "primary_pis": [],
+      "status": "no_pi",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "Energy Zürich",
+      "profile": "https://rtvdb.ofcomnet.ch/de/v4RxcqNqbsKyQD9dj",
+      "url": "https://rtvdb.ofcomnet.ch/upload/energyzuerich_aenderung-ukw-funkkonzession_28072022.pdf",
+      "primary_pis": [],
+      "status": "no_pi",
+      "current_matches": 0
+    },
+    {
+      "broadcaster": "Energy Zürich",
+      "profile": "https://rtvdb.ofcomnet.ch/de/v4RxcqNqbsKyQD9dj",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_energyzuerich_stand_010120_konsolidierte-fassung.pdf",
+      "primary_pis": [
+        "4F13"
+      ],
+      "status": "imported",
+      "current_matches": 1
+    },
+    {
+      "broadcaster": "Radio GRRIF",
+      "profile": "https://rtvdb.ofcomnet.ch/de/PGhuXWEHcGkfiEs6L",
+      "url": "https://rtvdb.ofcomnet.ch/upload/GRRIF%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "primary_pis": [
+        "4F57"
+      ],
+      "status": "imported",
+      "current_matches": 17
+    },
+    {
+      "broadcaster": "RFJ",
+      "profile": "https://rtvdb.ofcomnet.ch/de/3CC6LZo8etLuKgAXN",
+      "url": "https://rtvdb.ofcomnet.ch/upload/BNJ%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "primary_pis": [
+        "4F1B",
+        "4F1D",
+        "4F22"
+      ],
+      "status": "imported",
+      "current_matches": 35
+    },
+    {
+      "broadcaster": "Rouge",
+      "profile": "https://rtvdb.ofcomnet.ch/de/aRwFa6ju8kMZRRzC4",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_rouge_221222.pdf",
+      "primary_pis": [
+        "4F20"
+      ],
+      "status": "imported",
+      "current_matches": 9
+    },
+    {
+      "broadcaster": "LFM",
+      "profile": "https://rtvdb.ofcomnet.ch/de/PkXb4qjqqagT5WC5c",
+      "url": "https://rtvdb.ofcomnet.ch/upload/lfm_concession-de-radiocommunication-ouc_22122022.pdf",
+      "primary_pis": [
+        "4F17"
+      ],
+      "status": "imported",
+      "current_matches": 7
+    },
+    {
+      "broadcaster": "Radio 32",
+      "profile": "https://rtvdb.ofcomnet.ch/de/k3tcRajBJ534jtABd",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio32_stand_10012023.pdf",
+      "primary_pis": [
+        "4F28"
+      ],
+      "status": "imported",
+      "current_matches": 3
+    },
+    {
+      "broadcaster": "Radio Pilatus",
+      "profile": "https://rtvdb.ofcomnet.ch/de/kMz66QWcHeSuQCm82",
+      "url": "https://rtvdb.ofcomnet.ch/upload/Radio%20Pilauts%20Funkkonzesson.pdf",
+      "primary_pis": [
+        "4F0D"
+      ],
+      "status": "imported",
+      "current_matches": 10
+    },
+    {
+      "broadcaster": "Radio FM1",
+      "profile": "https://rtvdb.ofcomnet.ch/de/9rbu5dxrnuwy28BB9",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_fm1.pdf",
+      "primary_pis": [
+        "4F04"
+      ],
+      "status": "imported",
+      "current_matches": 11
+    },
+    {
+      "broadcaster": "Radio 24",
+      "profile": "https://rtvdb.ofcomnet.ch/de/HkG2YamuvBmmLQzEF",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio24.pdf",
+      "primary_pis": [
+        "4F15"
+      ],
+      "status": "imported",
+      "current_matches": 5
+    },
+    {
+      "broadcaster": "Radio Argovia",
+      "profile": "https://rtvdb.ofcomnet.ch/de/H6gFirwXeELZ7rScN",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-argovia.pdf",
+      "primary_pis": [
+        "4F2B"
+      ],
+      "status": "imported",
+      "current_matches": 4
+    },
+    {
+      "broadcaster": "Radio LAC",
+      "profile": "https://rtvdb.ofcomnet.ch/de/eJEdQEbifLDuafFCn",
+      "url": "https://rtvdb.ofcomnet.ch/upload/Radio%20Lac%20-%20UKW-Funkkonzession%20Stand%2022.12.2022.pdf",
+      "primary_pis": [
+        "421F"
+      ],
+      "status": "imported",
+      "current_matches": 8
+    },
+    {
+      "broadcaster": "ONE FM",
+      "profile": "https://rtvdb.ofcomnet.ch/de/Jv2wgERepXSdfY3p6",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_onefm_221222_modifie.pdf",
+      "primary_pis": [
+        "42A1"
+      ],
+      "status": "imported",
+      "current_matches": 8
+    },
+    {
+      "broadcaster": "Radio Grischa",
+      "profile": "https://rtvdb.ofcomnet.ch/de/uGKkte9mTspmoC6zT",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-suedostschweiz_stand-010623.pdf",
+      "primary_pis": [
+        "4F25",
+        "4F35"
+      ],
+      "status": "imported",
+      "current_matches": 10
+    },
+    {
+      "broadcaster": "RTN",
+      "profile": "https://rtvdb.ofcomnet.ch/de/jXKA4t6sNGckRvGX5",
+      "url": "https://rtvdb.ofcomnet.ch/upload/RJB-RTN-RFJ%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "primary_pis": [
+        "4F1B",
+        "4F1D",
+        "4F22"
+      ],
+      "status": "duplicate",
+      "same_document_as": "https://rtvdb.ofcomnet.ch/upload/BNJ%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "current_matches": 35
+    },
+    {
+      "broadcaster": "RJB",
+      "profile": "https://rtvdb.ofcomnet.ch/de/zyWZQWGMPAydGoh8L",
+      "url": "https://rtvdb.ofcomnet.ch/upload/RJB-RTN-RFJ%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "primary_pis": [
+        "4F1B",
+        "4F1D",
+        "4F22"
+      ],
+      "status": "duplicate",
+      "same_document_as": "https://rtvdb.ofcomnet.ch/upload/BNJ%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "current_matches": 35
+    },
+    {
+      "broadcaster": "Radio Bern1",
+      "profile": "https://rtvdb.ofcomnet.ch/de/otKPDxaP4bqTaD697",
+      "url": "https://rtvdb.ofcomnet.ch/upload/radio-bern1_ukw-Funkkonzession_15042026.pdf",
+      "primary_pis": [
+        "4F08"
+      ],
+      "status": "imported",
+      "current_matches": 1
+    }
+  ]
+}
