@@ -1,0 +1,14 @@
+{
+  "register_url": "https://www.comreg.ie/media/2023/09/Broadcast-Technical-Parameters.xlsx",
+  "ecc": {
+    "value": "E3",
+    "pi_prefix": "2",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 3, Ireland, PI country nibble 2",
+    "retrieved_on": "2026-12-30"
+  },
+  "aliases": {
+    "RTÉ Radio 1": ["RTÉ Radio One"],
+    "RTÉ RnaG": ["RTÉ Raidió na Gaeltachta", "Raidió na Gaeltachta"]
+  }
+}

@@ -8,6 +8,7 @@ from .countries.at import AustriaImporter
 from .countries.cz import CzechiaImporter
 from .countries.fi import FinlandImporter
 from .countries.hu import HungaryImporter
+from .countries.ie import IrelandImporter
 from .countries.lt import LithuaniaImporter
 from .pipeline import build, fetch
 
@@ -15,7 +16,7 @@ from .pipeline import build, fetch
 ROOT = Path(__file__).resolve().parents[1]
 IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
-    "LT": LithuaniaImporter, "FI": FinlandImporter,
+    "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter,
 }
 
 

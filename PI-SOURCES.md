@@ -27,7 +27,7 @@
 | Greece | — | [GR.csv](sources/wikipedia/GR.csv) · general tower category |
 | Hungary | NMHH FM transmitter HTML tables with PI codes · [national public service](https://nmhh.hu/cikk/185578/URHFM_radioallomasok__orszagos_kozszolgalati_halozatok), [national commercial](https://nmhh.hu/cikk/196119/URHFM_radioallomasok__orszagos_kereskedelmi_halozat), [regional](https://nmhh.hu/cikk/185577/URHFM_radioallomasok__korzeti), [local](https://nmhh.hu/cikk/183544/URHFM_radioallomasok__helyi), [small community](https://nmhh.hu/cikk/185576/URHFM_radioallomasok__kiskozossegi) | [HU.csv](sources/wikipedia/HU.csv) |
 | Iceland | — | [IS.csv](sources/wikipedia/IS.csv) · general tower category |
-| Ireland | [ComReg RTÉ analogue FM licence](https://www.comreg.ie/media/2023/07/RTE-Amended-Analogue-Sound-Broadcasting-Services-Licence-SAB10001_2019_M.pdf) · authorised PI codes in the RDS schedules | [IE.csv](sources/wikipedia/IE.csv) |
+| Ireland | [ComReg Radio Broadcast Technical Parameters (XLSX)](https://www.comreg.ie/media/2023/09/Broadcast-Technical-Parameters.xlsx) · RTÉ Band II, `RDS Hex:Title` | [IE.csv](sources/wikipedia/IE.csv) |
 | Italy | — | [IT.csv](sources/wikipedia/IT.csv) |
 | Kazakhstan | — | [KZ.csv](sources/wikipedia/KZ.csv) |
 | Kosovo | — | [XK.csv](sources/wikipedia/XK.csv) · category pending |

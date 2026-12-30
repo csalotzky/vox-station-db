@@ -30,7 +30,7 @@ def download(url):
             "url": response.url,
             "retrieved_on": datetime.now(timezone.utc).date().isoformat(),
         }
-        if body.startswith(b"%PDF-"):
+        if body.startswith((b"%PDF-", b"PK\x03\x04")):
             source.update(encoding="base64", content=b64encode(body).decode("ascii"))
         else:
             source["content"] = body.decode(response.headers.get_content_charset() or "utf-8-sig")
