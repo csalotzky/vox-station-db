@@ -1,0 +1,34 @@
+{
+  "country_code": "RS",
+  "role": "primary",
+  "comment": "No official Serbian transmitter list with PI is in this repository (the RATEL FM plan carries frequency, site and ERP, no PI; not read), so Wikipedia is the primary source. Only the German article of Avala carries PI in the four pages read. Every PI from Wikipedia stays unverified.",
+  "streams": {
+    "relaxed_name": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ],
+      "state_names": []
+    },
+    "shared_pi": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ]
+    }
+  },
+  "categories": [
+    {
+      "lang": "de",
+      "title": "Kategorie:Turm in Serbien",
+      "depth": 1
+    }
+  ],
+  "ecc": {
+    "pi_prefix": "D",
+    "value": "E2",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Serbia SRB E2, PI country nibble D",
+    "retrieved_on": "2026-12-30"
+  }
+}

@@ -49,12 +49,12 @@ Stream candidates are Radio Browser matches (status candidate or approved); appr
 | Netherlands | none found | — (no source) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_den_Niederlanden>) (17 pages) | primary | 48 | 14 (29%) | 8 | 29 | 24 of 29 (export 37 FM rows, 8 FM codes) | — | yes, E3 | 34 of 48 transmissions have no PI; commit 65dd030
 | North Macedonia | — | — | — | — | — | — | — | — | — | — | — | not started |
 | Norway | none found | — (no source) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Norwegen>) (16 pages) | to wire | — | — | — | — | — | — | E2, digit F, verified in Table 3 | No source with PI
-| Poland | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Polen>) (25 pages), [pl category](<https://pl.wikipedia.org/wiki/Kategoria:Radiowe_centra_nadawcze_w_Polsce>) (59 pages), all fetched | primary | 380 | 7 (2%) | 7 | 121 | — | — | E2, digit 3, verified in Table 3 | PI only on de Fernsehturm Święty Krzyż; 61 pages with FM rows, 23 without
+| Poland | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Polen>) (25 pages), [pl category](<https://pl.wikipedia.org/wiki/Kategoria:Radiowe_centra_nadawcze_w_Polsce>) (59 pages), all fetched | primary | 380 | 7 (2%) | 7 | 121 | 65 of 121 (export 13 FM rows, 4 FM codes) | — | E2, digit 3, verified in Table 3 | PI only on de Fernsehturm Święty Krzyż; 61 pages with FM rows, 23 without; commit d1fa5cb
 | Portugal | — | — | — | — | — | — | — | — | — | — | — | not started |
-| Romania | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_Romania>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
-| Russia | [Russian Radio Academy FM PI registration database](https://radiords.ru/poisk-pi/) | Unconfirmed (registered PI codes) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Russland>) · [ru category](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A2%D0%B5%D0%BB%D0%B5%D0%B1%D0%B0%D1%88%D0%BD%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
+| Romania | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_Romania>), all 5 pages fetched | no data | — | — | — | — | — | — | E1, digit E, verified in Table 3 | 5 pages checked, no FM table, no PI
+| Russia | [Russian Radio Academy FM PI registration database](https://radiords.ru/poisk-pi/) | Unconfirmed (registered PI codes; name and region, no frequency) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Russland>) · [ru category](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A2%D0%B5%D0%BB%D0%B5%D0%B1%D0%B0%D1%88%D0%BD%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8>) | to wire: primary (no official source yet) | — | — | 139 | 139 | 71 of 139 | — | E0, digit 7, verified in Table 3 | PI register read (139 entries), importer `ru.py` new, registration pending; no transmitter rows
 | San Marino | — | — | — | — | — | — | — | — | — | — | — | not started |
-| Serbia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Serbien>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
+| Serbia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Serbien>) (4 pages), all fetched | primary | 4 | 4 (100%) | 4 | 4 | 1 of 4 | — | E2, digit D, verified in Table 3 | PI only on de Fernsehturm Avala; 1 PI (5000) has no ECC; `RS.json` new, registration pending
 | Slovakia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Slowakei>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
 | Slovenia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>), configured (`sources/wikipedia/countries/SI.json`) but not registered in the command line | primary (configured in sources/wikipedia/countries/SI.json, not registered) | — | — | — | — | — | — | — | not started |
 | Spain | — | — | [es category](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Torres_de_comunicaciones_de_Espa%C3%B1a>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
@@ -198,8 +198,16 @@ Malta: no FM site list (MCA publishes frequency plans only); the one transmitter
 
 ### Poland
 
-All 84 pages fetched (91 requests). 380 FM transmissions at 52 sites, 121 programmes; PI on 7 rows only (3F44 RMF FM, 3211, 3233, 3434, 3205, 3399, 3232), all from de Fernsehturm Święty Krzyż, ECC E2. The 59 pl pages list frequency, station and power without PI. Language dictionary `pl.json` and `PL.json` are new; not registered as importer (cli.py), no stream matching yet (needs a Radio Browser catalogue).
+All 84 pages fetched (91 requests). 380 FM transmissions at 52 sites, 121 programmes; PI on 7 rows only (3F44 RMF FM, 3211, 3233, 3434, 3205, 3399, 3232), all from de Fernsehturm Święty Krzyż, ECC E2. The 59 pl pages list frequency, station and power without PI. Language dictionary `pl.json` and `PL.json` are new; not registered as importer (cli.py), stream matching with the Radio Browser catalogue (1053 stations): 65 of 121 programmes have a candidate, 56 have none (among them Polskie Radio programmes, RMF Maxxx, Radio Eska variants).
 
+
+### Serbia
+
+All 4 pages of de "Turm in Serbien" fetched (7 requests, no PI on three). Only Fernsehturm Avala has an FM table: 4 rows with PI (D2FF Radio Beograd 1, D2F6 Radio Beograd 2 / 3, D2FA Radio Beograd 202, 5000 Hit FM), ECC E2 on three, none on 5000. Radio Browser RS catalogue 488 stations: 1 of 4 programmes has a candidate (Radio Beograd 202), 1 export FM row. The RATEL FM plan (PDF, Cyrillic: frequency, site, ERP, no PI) is not read. Romania: the 5 en pages have no FM table (no data).
+
+### Russia
+
+Wikipedia sample (8 of 39 pages, 11 requests): only de Fernsehturm Ostankino has an FM table (25 rows, frequency and station, no PI); the other 7 pages have none. The Russian Radio Academy register (radiords.ru, 7 list pages, 139 entries) gives station name, editorial region (federal district), category (4 entries without) and PI, all PI digit 7; no frequency or transmitter. `RussiaImporter` (`ru.py`, `sources/ru-radioacademy.json`) stores each entry as a programme and a `fm_pi_ranges` row, so no FM transmission rows and no export rows. One PI ("771А") was typed with a Cyrillic A and is read as 771A. The register states no source and no reuse terms. Radio Browser RU catalogue 2484 stations: 71 of 139 programmes have a candidate (100 pairs: 82 name, 18 relaxed); name_key drops Cyrillic, so matching runs on a Latin spelling of both sides. Not registered in cli.py (Codex's file).
 ### Italy and the Netherlands: official sources
 
 No downloadable list with PI found. Italy: AGCOM and MIMIT keep national frequency registers as public lookups only. Netherlands: the Antenneregister is a map lookup, no bulk data.
@@ -272,6 +280,9 @@ Source: ETSI TS 101 756 V2.1.1, page 10, Table 3 (Table 6 on page 12 for the Uni
 | Moldova | 1 | E4 | verified in the table ("Moldova MDA E4 1"; the digit 1 is shared with Germany E0 and Greece E1); no importer |
 | Norway | F | E2 | verified in the table ("Norway NOR E2 F"; the digit F is shared with Belarus E3, Bosnia and Herzegovina E4 and France E1); no importer |
 | Poland | 3 | E2 | verified in the table ("Poland POL E2 3"; the digit 3 is shared with Andorra E0, Macedonia E4, San Marino E1 and Turkey E3); no importer |
+| Romania | E | E1 | verified in the table ("Romania ROU E1 E"); no importer |
+| Russia | 7 | E0 | verified in the table ("Russian Federation RUS E0 7"); not stored in the database, because `fm_pi_ranges` has no ECC field; no importer registered |
+| Serbia | D | E2 | verified in the table ("Serbia SRB E2 D"); no importer registered |
 | Ukraine | 6 | E4 | verified in the table ("Ukraine UKR E4 6"; the digit 6 is shared with Belgium E0 and Finland E1); no importer |
 | Greece | 1 | E1 | verified in the table ("Greece GRC E1 1"); no importer |
 | Iceland | A | E2 | verified in the table ("Iceland ISL E2 A"); no importer; the digit A is shared with Austria (E0) |
