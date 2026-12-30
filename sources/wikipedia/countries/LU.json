@@ -1,0 +1,19 @@
+{
+  "country_code": "LU",
+  "role": "primary",
+  "comment": "The ILR list of Luxembourg radio transmitters (41 FM transmitters) has no PI and only place names, so for now Wikipedia is the only PI source and is primary; the role against the ILR list is not decided. Every PI from Wikipedia stays unverified.",
+  "categories": [
+    {
+      "lang": "de",
+      "title": "Kategorie:Sendeanlage in Luxemburg",
+      "depth": 1
+    }
+  ],
+  "ecc": {
+    "pi_prefix": "7",
+    "value": "E1",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Luxembourg, PI country nibble 7 (ECC E1, Country Id 7)",
+    "retrieved_on": "2026-12-30"
+  }
+}

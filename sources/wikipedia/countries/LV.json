@@ -1,0 +1,19 @@
+{
+  "country_code": "LV",
+  "role": "primary",
+  "comment": "No official Latvian transmitter list was found, so Wikipedia is the primary source. Of the 37 pages of the category only the two tower articles (Fernsehturm Riga, Gaiziņkalns) can carry FM tables; the others are lighthouses and lists. Every PI from Wikipedia stays unverified.",
+  "categories": [
+    {
+      "lang": "de",
+      "title": "Kategorie:Turm in Lettland",
+      "depth": 1
+    }
+  ],
+  "ecc": {
+    "pi_prefix": "9",
+    "value": "E3",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Latvia, PI country nibble 9 (ECC E3, Country Id 9)",
+    "retrieved_on": "2026-12-30"
+  }
+}
