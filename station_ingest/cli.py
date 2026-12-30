@@ -10,6 +10,7 @@ from .countries.at import AustriaImporter
 from .countries.ch import SwitzerlandImporter
 from .countries.cz import CzechiaImporter
 from .countries.de import GermanyImporter
+from .countries.dk import DenmarkImporter
 from .countries.ee import EstoniaImporter
 from .countries.fi import FinlandImporter
 from .countries.fr import FranceImporter
@@ -24,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
     "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter, "CH": SwitzerlandImporter,
-    "US": UnitedStatesImporter, "FR": FranceImporter, "DE": GermanyImporter, "EE": EstoniaImporter,
+    "US": UnitedStatesImporter, "FR": FranceImporter, "DE": GermanyImporter, "EE": EstoniaImporter, "DK": DenmarkImporter,
 }
 
 

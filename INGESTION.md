@@ -118,3 +118,15 @@ A programme can supply a broadcaster-published stream URL and its source. An exa
 The build reports matched and approved shares by country, counting each programme once. Pending means a programme has at least one candidate and no approved UUID. These figures measure catalogue coverage and review status.
 
 The optional Qwen benchmark uses saved catalogue metadata and writes JSONL for review. Without a case manifest it considers programmes in the supplied catalogue countries. It skips approved and unambiguous matches, except explicitly labelled benchmark controls, and passes only eligible UUIDs to the model. A suggestion carries candidate status in the JSONL.
+
+### Denmark
+
+```sh
+python -m station_ingest fetch --country DK
+python -m station_ingest build --country DK
+python -m station_ingest build --country DK --snapshot /path/to/DaffReport.csv
+```
+
+Fetch requests the official Radio/TV CSV export for 87.5–108 MHz and saves the response in `.cache/dk-fm.json`. Build writes `.cache/dk-fm.sqlite` and also accepts the register's original CSV directly. Fetch requires access to the register, which was reachable from a Danish network during testing.
+
+Wideband retransmissions and frequency intervals are excluded. The build records licence holders as provisional labels per assignment until a source identifies each programme. Radio Browser matching is pending. The reviewed links in `sources/dk-slks-links.json` add only SLKS allocation patterns in `fm_pi_ranges`.

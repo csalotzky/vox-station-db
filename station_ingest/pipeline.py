@@ -26,8 +26,11 @@ class CountryImporter(Protocol):
 
 
 def fetch(importer: CountryImporter, snapshot_path: Path):
-    snapshot = {name: download(url) for name, url in importer.source_urls.items()}
-    snapshot["radio_browser"], catalogue_size = fetch_catalogue(importer.country_code)
+    custom_fetch = getattr(importer, "fetch_sources", None)
+    snapshot = custom_fetch() if custom_fetch else {name: download(url) for name, url in importer.source_urls.items()}
+    catalogue_size = 0
+    if getattr(importer, "uses_radio_browser", True):
+        snapshot["radio_browser"], catalogue_size = fetch_catalogue(importer.country_code)
     importer.check_sources(snapshot)
     write_snapshot(snapshot_path, snapshot)
     print(f"Cached {len(importer.source_urls)} broadcast sources and {catalogue_size} Radio Browser records in {snapshot_path}")
@@ -40,7 +43,14 @@ def build(inputs: list[tuple[CountryImporter, Path]], output: Path, schema: Path
             with db:
                 expected_count = 0
                 for importer, snapshot_path in inputs:
-                    snapshot = read_snapshot(snapshot_path, (*importer.source_urls, "radio_browser"))
+                    read_csv = getattr(importer, "read_csv", None)
+                    if read_csv and snapshot_path.suffix.lower() == ".csv":
+                        snapshot = read_csv(snapshot_path)
+                    else:
+                        required = tuple(importer.source_urls)
+                        if getattr(importer, "uses_radio_browser", True):
+                            required += ("radio_browser",)
+                        snapshot = read_snapshot(snapshot_path, required)
                     expected_count += importer.populate(db, snapshot)
                 keep_changed_urls_pending(db, output)
                 report_matching(db)
