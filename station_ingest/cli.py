@@ -3,7 +3,9 @@
 import argparse
 from pathlib import Path
 import sqlite3
+import sys
 
+from .benchmark import benchmark_main
 from .countries.at import AustriaImporter
 from .countries.ch import SwitzerlandImporter
 from .countries.cz import CzechiaImporter
@@ -27,7 +29,11 @@ IMPORTERS = {
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["benchmark"]:
+        return benchmark_main(argv[1:])
     parser = argparse.ArgumentParser(description="Fetch FM sources and build a station SQLite database")
+    parser.epilog = "Run python -m station_ingest benchmark --help for the offline-catalogue LLM benchmark."
     parser.add_argument("command", choices=["fetch", "build"])
     parser.add_argument("--country", type=str.upper, choices=IMPORTERS, action="append",
                         help="country to import; repeat to build one database (default: HU)")

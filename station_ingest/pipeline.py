@@ -7,7 +7,7 @@ from typing import Protocol
 
 from .radio_browser import fetch_catalogue
 from .snapshots import download, read_snapshot, temporary_sibling, write_snapshot
-from .storage import compare_streams, validate_database
+from .storage import compare_streams, keep_changed_urls_pending, report_matching, validate_database
 
 
 class CountryImporter(Protocol):
@@ -42,6 +42,8 @@ def build(inputs: list[tuple[CountryImporter, Path]], output: Path, schema: Path
                 for importer, snapshot_path in inputs:
                     snapshot = read_snapshot(snapshot_path, (*importer.source_urls, "radio_browser"))
                     expected_count += importer.populate(db, snapshot)
+                keep_changed_urls_pending(db, output)
+                report_matching(db)
                 transmissions = validate_database(db, expected_count)
                 compare_streams(db, output)
                 matches = db.execute("SELECT COUNT(*) FROM stream_matches").fetchone()[0]

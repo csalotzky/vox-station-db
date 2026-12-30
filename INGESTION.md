@@ -69,6 +69,30 @@ Matching uses cached catalogue responses and checked-in evidence. The build appl
 
 The Hungarian configuration records URLs published by the Budaörs Rádió and Oxygen FM players. Compare these with the catalogue URLs and keep the FM programme unmatched when the stream has no Radio Browser UUID. For Hír FM, map the official player URLs to their transmission areas. Prefer a local UUID and offer the player's default Budapest stream as a fallback candidate when the local stream has no catalogue entry. Label the fallback in the match notes.
 
+## Benchmark stream suggestions
+
+Run the model separately against a saved SQLite baseline and offline Radio Browser catalogues. Use a JSON case manifest containing programme IDs from the `programmes` table. For each manually checked case, include `expected_uuid` with the correct UUID or `null` for a known no-match case. Leave that field out for unlabelled review cases. Explicitly labelled cases with approved matches can serve as controls.
+
+```json
+[{"programme_id": "fr-programme-ici-bearn-bigorre"}]
+```
+
+```sh
+python -m station_ingest benchmark \
+  --baseline ~/vox-qwen-bench/baseline.sqlite \
+  --cases ~/vox-qwen-bench/cases.json \
+  --catalogue "HU=$HOME/vox-qwen-bench/rb-HU.json" \
+  --catalogue "FR=$HOME/vox-qwen-bench/rb-FR.json" \
+  --output .cache/qwen-results.jsonl \
+  --llm-base-url "$LLM_BASE_URL" \
+  --llm-model qwen4-35b-a3b-compact \
+  --llm-api-key-env STRATA_API_KEY
+```
+
+Set `LLM_BASE_URL` to the server's OpenAI-compatible base URL, ending in `/v1`, and export `STRATA_API_KEY` in the environment. Configure the model server for an 8,192-token context. The benchmark sends one request at a time with reasoning off and temperature zero. It ranks the offline catalogue, sends eight entries by default and accepts a UUID only if it was in the shortlist.
+
+Use the same manifest and catalogue snapshots when comparing deterministic builds. The JSONL records baseline matches, the shortlist, the model's choice and whether that UUID is new. Labelled cases also record baseline and shortlist coverage and whether the model was correct. Review the JSONL separately from the SQLite viewer and radio export.
+
 ## Add a country
 
 Register a country importer in [cli.py](station_ingest/cli.py). The importer declares its source URLs and default paths. Implement `check_sources(snapshot)` to check the fetched FM inputs and `populate(db, snapshot)` to import the saved inputs into the existing schema and return the expected FM row count. The shared [pipeline](station_ingest/pipeline.py) handles fetching, snapshot files, SQLite transactions, validation and output replacement.
@@ -83,3 +107,14 @@ Use the shared HTML reader and normalization functions where the source format f
 | Rádió 7 | The legacy stream UUID stays `candidate` until evidence establishes equivalence. |
 | Mária Rádió Régió | The regional programme remains separate and has no approved UUID. The Budapest feed is not used as a fallback. |
 | Offline rebuild | The same inputs and review decisions produce the same records without HTTP requests. A failed import preserves the last successful output. |
+
+
+### Matching and approval
+
+The build ranks Radio Browser candidates by exact programme evidence, frequency, locality, name or alias, broadcaster website, and the catalogue's last stream check. Votes break equivalent ranks. Technical quality and codec suffixes are ignored when comparing labels. Regional and thematic qualifiers remain part of the name.
+
+A programme can supply a broadcaster-published stream URL and its source. An exact match to the effective Radio Browser stream URL permits approval. A matching website is ranking evidence. A reviewed UUID keeps its status while its stream URL is unchanged. Changed URLs require review. The radio export includes candidates and puts approved entries first, then uses rank.
+
+The build reports matched and approved shares by country, counting each programme once. Pending means a programme has at least one candidate and no approved UUID. These figures measure catalogue coverage and review status.
+
+The optional Qwen benchmark uses saved catalogue metadata and writes JSONL for review. Without a case manifest it considers programmes in the supplied catalogue countries. It skips approved and unambiguous matches, except explicitly labelled benchmark controls, and passes only eligible UUIDs to the model. A suggestion carries candidate status in the JSONL.

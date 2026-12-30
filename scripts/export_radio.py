@@ -18,13 +18,11 @@ MAX_SIZE = 524288
 # The radio takes the first row of a code: reviewed matches go first, then the candidates found by name
 QUERY = """
 SELECT fm.ecc, fm.pi, match.radio_browser_uuid,
-       MIN(CASE match.status WHEN 'approved' THEN 0 ELSE 1 END) AS review,
-       MIN(COALESCE(match.rank, 1000000)) AS first_rank
+       CASE match.status WHEN 'approved' THEN 0 ELSE 1 END AS review,
+       COALESCE(match.rank, 1000000) AS first_rank
 FROM fm_transmissions AS fm
 JOIN stream_matches AS match USING (programme_id)
 WHERE fm.pi IS NOT NULL AND fm.pi != 0 AND fm.ecc IS NOT NULL AND match.status IN ('approved', 'candidate')
-GROUP BY fm.ecc, fm.pi, match.radio_browser_uuid
-ORDER BY fm.ecc, fm.pi, review, first_rank, match.radio_browser_uuid
 """
 
 
@@ -36,18 +34,17 @@ def read_rows(database):
         if connection.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'dab_services'").fetchone():
             sources.append((SOURCE_DAB, """
                 SELECT dab.ecc, dab.sid, match.radio_browser_uuid,
-                       MIN(CASE match.status WHEN 'approved' THEN 0 ELSE 1 END),
-                       MIN(COALESCE(match.rank, 1000000))
+                       CASE match.status WHEN 'approved' THEN 0 ELSE 1 END,
+                       COALESCE(match.rank, 1000000)
                 FROM dab_services AS dab
                 JOIN stream_matches AS match USING (programme_id)
                 WHERE dab.service_type = 'audio' AND dab.sid BETWEEN 1 AND 65535
                   AND dab.ecc IS NOT NULL AND match.status IN ('approved', 'candidate')
-                GROUP BY dab.ecc, dab.sid, match.radio_browser_uuid
             """))
         for flag, query in sources:
             for ecc, code, station, review, rank in connection.execute(query):
                 flags, old_review, old_rank = combined.get((ecc, code, station), (0, review, rank))
-                combined[ecc, code, station] = (flags | flag, min(review, old_review), min(rank, old_rank))
+                combined[ecc, code, station] = (flags | flag, *min((review, rank), (old_review, old_rank)))
         ordered = sorted(combined.items(), key=lambda item: (*item[0][:2], *item[1][1:], item[0][2]))
         return [(ecc, flags, code, uuid.UUID(station).bytes)
                 for (ecc, code, station), (flags, _, _) in ordered]

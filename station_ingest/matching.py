@@ -9,11 +9,15 @@ from uuid import UUID
 from .normalization import name_key
 
 FM_LABEL = re.compile(r"(?<![\w.,])((?:8[7-9]|9\d|10[0-8])[.,]\d)(?!\d)(?:\s*mhz\b)?", re.I)
-TECH_LABEL = re.compile(r"(?:\s*(?:\|\s*HQ|-\s*HQ)|\s*\((?:\d{2,3}\s*k(?:bps)?(?:\s+(?:HLS|MP3|AAC))?|HQ)\))\s*$", re.I)
+TECH_LABEL = re.compile(
+    r'(?:\s+|\s*[|–-]\s*)(?:\((?:HQ|HD|(?:\d{2,3}\s*k(?:bps|bit/s)?(?:\s+(?:HLS|MP3|AAC))?)|MP3|AAC)\)'
+    r'|(?:HQ|HD|MP3|AAC|\d{2,3}\s*k(?:bps|bit/s)?(?:\s+(?:HLS|MP3|AAC))?))\s*$', re.I
+)
 
 
 def radio_label(label):
-    label = TECH_LABEL.sub("", label)
+    while suffix := TECH_LABEL.search(label):
+        label = label[:suffix.start()]
     stripped = FM_LABEL.sub("", label)
     if stripped != label:
         stripped = re.sub(r"^\W*és\b", "", stripped, flags=re.I)
@@ -47,6 +51,33 @@ def catalogue_labels(label, locations):
         prefix, suffix = radio_label(left), name_key(right)
         if any(prefix.endswith(f" {site}") and suffix.startswith(f"{site} ") for site in locations):
             yield prefix
+
+
+def station_frequencies(station):
+    label = station["name"]
+    frequency = station.get("frequency")
+    return label_frequencies(f"{label} {frequency}" if frequency else label)
+
+
+def homepage_host(url):
+    return (urlsplit(url or "").hostname or "").casefold().removeprefix("www.")
+
+
+def relevance(programme, station, sites, frequencies):
+    station_name = radio_label(station["name"])
+    canonical = radio_label(programme["name"])
+    aliases = [radio_label(label) for label in programme["aliases"]]
+    state = name_key(station.get("state") or "")
+    locality = name_key(station.get("locality") or "")
+    region = name_key(programme.get("region") or "")
+    # Identity evidence precedes endpoint health and popularity.
+    name_match = 2 if station_name == canonical else int(station_name in aliases)
+    location_match = int(bool((sites | {region}) & ({state, locality} - {""})))
+    frequency_match = int(bool(frequencies & station_frequencies(station)))
+    homepage = homepage_host(programme.get("website_url"))
+    homepage_match = int(bool(homepage and homepage == homepage_host(station.get("homepage"))))
+    health = {1: 2, 0: 0}.get(station.get("lastcheckok"), 1)
+    return frequency_match, location_match, name_match, homepage_match, health
 
 
 def catalogue_candidates(programme, sites, frequencies, stations_by_label):
@@ -99,16 +130,16 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
     stations_by_uuid = {}
     locations = defaultdict(set)
     frequencies = defaultdict(set)
-    for programme_id, site, hz in db.execute("""
-        SELECT programme_id, name, frequency_hz
-        FROM fm_transmissions JOIN transmitter_sites USING (site_id)
+    for programme_id, site, locality, hz in db.execute("""
+        SELECT programme_id, name, locality, frequency_hz
+        FROM fm_transmissions LEFT JOIN transmitter_sites USING (site_id)
     """):
         if programme_id in programmes:
-            locations[programme_id].add(name_key(site))
+            locations[programme_id].update(name_key(value) for value in (site, locality) if value)
             frequencies[programme_id].add(hz)
     all_sites = sorted(set().union(*locations.values()), key=lambda site: (-len(site), site))
     for station in stations:
-        station["label_frequencies"] = label_frequencies(station["name"])
+        station["label_frequencies"] = station_frequencies(station)
         for label in sorted(set(catalogue_labels(station["name"], all_sites))):
             stations_by_name[compact(label)].append(station)
         stations_by_uuid[station["stationuuid"]] = station
@@ -117,13 +148,15 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
     for review in reviews:
         reviews_by_programme[review["programme_id"]][review["radio_browser_uuid"]] = review
 
+    for programme_id, website, region in db.execute("SELECT programme_id, website_url, region FROM programmes"):
+        if programme_id in programmes:
+            programmes[programme_id].update(website_url=website, region=region)
     api_root = source_url.split("/json/", 1)[0]
-    unmatched = 0
     for programme_id, programme in programmes.items():
         sites = locations[programme_id]
         candidates = country_candidates(programme_id, programme, stations) if country_candidates else None
         if candidates is None:
-            localities = sites if programme_id not in national_ids else ()
+            localities = sites if programme_id not in national_ids else set()
             candidates = catalogue_candidates(programme, localities, frequencies[programme_id], stations_by_name)
         programme_reviews = reviews_by_programme[programme_id]
         for uuid in programme_reviews:
@@ -132,26 +165,46 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
             else:
                 print(f"Review needed: {programme['name']} UUID {uuid} is absent from the catalogue")
 
-        if not candidates:
-            unmatched += 1
-        for uuid, (station, reason, evidence) in sorted(candidates.items()):
+        accepted_frequencies = frequencies[programme_id].union(
+            *(label_frequencies(label) for label in [programme["name"], *programme["aliases"]])
+        )
+        official = programme.get("official_stream")
+        if official:
+            for station in stations:
+                if (station.get("url_resolved") or station.get("url")) == official["url"]:
+                    candidates[station["stationuuid"]] = (station, "Official programme stream", official["source_url"])
+
+        def ordered_candidate(item):
+            uuid, (station, _, _) = item
+            score = relevance(programme, station, sites, accepted_frequencies)
+            exact_stream = bool(official and (station.get("url_resolved") or station.get("url")) == official["url"])
+            return (-int(exact_stream), *(-value for value in score), -(station.get("votes") or 0), uuid)
+
+        for candidate_rank, (uuid, (station, reason, evidence)) in enumerate(
+            sorted(candidates.items(), key=ordered_candidate), 1
+        ):
             if str(UUID(uuid)) != uuid:
                 raise ValueError(f"Invalid Radio Browser UUID: {uuid}")
             review = programme_reviews.get(uuid)
-            stream = station["url_resolved"] or station["url"]
-            status, rank, reviewed_on = "candidate", None, None
+            stream = station.get("url_resolved") or station.get("url")
+            if not stream:
+                continue
+            status, rank, reviewed_on = "candidate", candidate_rank, None
             evidence = evidence or f"{api_root}/json/stations/byuuid/{uuid}"
             notes = f"{reason}. Radio Browser name: {station['name']}"
             if review and review["stream_url"] == stream:
-                status, rank = review["status"], int(review["rank"]) if review["rank"] else None
+                status, rank = review["status"], int(review["rank"]) if review["rank"] else candidate_rank
                 reviewed_on, evidence, notes = review["reviewed_on"], review["evidence_url"], review["notes"]
             elif review:
                 print(f"Review needed: {programme['name']} UUID {uuid} changed URL")
                 notes += f". Reviewed URL: {review['stream_url']}"
+            elif official and official["url"] == stream:
+                status, evidence = "approved", official["source_url"]
+                reviewed_on = official.get("retrieved_on")
+                notes = "Exact stream URL published by the broadcaster for this programme"
             db.execute("""
                 INSERT INTO stream_matches (
                     programme_id, radio_browser_uuid, rank, status, reviewed_on,
                     evidence_url, stream_url, notes
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, (programme_id, uuid, rank, status, reviewed_on, evidence, stream, notes))
-    print(f"No Radio Browser candidate for {unmatched} of {len(programmes)} programmes")

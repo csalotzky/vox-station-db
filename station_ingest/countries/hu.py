@@ -233,6 +233,7 @@ class HungaryImporter:
             official = self.config["official_streams"].get(programme_id)
             if official:
                 player = {"url": official["source_url"], "retrieved_on": official["retrieved_on"]}
+                programmes[programme_id]["official_stream"] = {**official, "retrieved_on": player["retrieved_on"]}
                 db.execute("UPDATE programmes SET website_url = ? WHERE programme_id = ?",
                            (official["source_url"], programme_id))
                 add_source(db, "programme", programme_id, "website_url", official["source_url"],

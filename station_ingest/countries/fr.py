@@ -189,6 +189,15 @@ class FranceImporter:
                 aliases = ["franceinfo"]
             if slug.startswith("ici-"):
                 aliases.append(f"France Bleu {name.split(' ', 1)[1]}")
+            aliases.extend({
+                "ici-bearn-bigorre": ["France Bleu Béarn"],
+                "ici-normandie-calvados-orne": ["France Bleu Basse Normandie"],
+                "ici-normandie-seine-maritime-eure": ["France Bleu Haute Normandie"],
+            }.get(slug, []))
+            if " et " in name.lower():
+                aliases.append(re.sub(r"\bet\b", "&", name, flags=re.I))
+            if " & " in name:
+                aliases.append(name.replace(" & ", " et "))
             programmes[programme_id] = {"name": name, "aliases": aliases}
             db.execute("""
                 INSERT INTO programmes (programme_id, name, country_code, aliases)

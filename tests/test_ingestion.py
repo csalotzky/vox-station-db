@@ -1,5 +1,6 @@
 from contextlib import closing
 from base64 import b64encode
+from io import BytesIO
 import json
 from pathlib import Path
 import sqlite3
@@ -8,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from station_ingest.countries.at import coordinate, register_rows
+from station_ingest.benchmark import choose
 from station_ingest.countries.cz import pi_codes
 from station_ingest.countries.fi import HEADER, register_rows as finland_rows
 from station_ingest.countries.fr import ARCOM_DETAIL, ARCOM_HEADER, programme_transmitters
@@ -71,6 +73,21 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(radio_label("ORF Hitradio Ö3 (128k HLS)"), "orf hitradio o3")
         self.assertEqual(radio_label("ORF Ö1 Campus | HQ"), "orf o1 campus")
         self.assertEqual(radio_label("radio 88.6"), "radio 88 6")
+        self.assertEqual(radio_label("Chérie FM HD"), "cherie fm")
+        self.assertEqual(radio_label("Chérie FM HD2"), "cherie fm hd2")
+
+    def test_benchmark_checks_returned_uuid_against_the_shortlist(self):
+        uuid = "00000000-0000-4000-8000-000000000001"
+        candidates = [{"uuid": uuid}]
+        for answer, expected in ((uuid, ("candidate", uuid)), (None, ("abstained", None)),
+                                 ("other", ("invalid", None))):
+            payload = {"choices": [{"message": {"content": json.dumps({"uuid": answer})}}]}
+            with patch("station_ingest.benchmark.build_opener") as opener:
+                opener.return_value.open.return_value = BytesIO(json.dumps(payload).encode())
+                actual = choose("http://example.test/v1/chat/completions", "model", "test-key", {}, candidates, 5)
+                self.assertEqual(actual, expected)
+                request = opener.return_value.open.call_args.args[0]
+                self.assertEqual(json.loads(request.data)["reasoning_effort"], "off")
 
     def test_ctu_keeps_exact_pi_alternatives_and_missing_codes(self):
         self.assertEqual(pi_codes("2A3C/ 233C"), ("2A3C", "233C"))
