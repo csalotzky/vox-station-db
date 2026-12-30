@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from station_ingest.countries.at import coordinate, register_rows
 from station_ingest.countries.cz import pi_codes
+from station_ingest.countries.fi import HEADER, register_rows as finland_rows
 from station_ingest.countries.lt import erp_watts
 from station_ingest.matching import radio_label
 from station_ingest.pipeline import build
@@ -79,3 +80,15 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(erp_watts("30,0"), 1000)
         self.assertAlmostEqual(erp_watts("21,7"), 147.9108388)
         self.assertIsNone(erp_watts("10–14,0"))
+
+    def test_digita_uses_the_regional_pi_for_its_frequency(self):
+        labels = ["OHJELMAVERKKO", "I Yle Radio 1"] + [""] * 12
+        ps = ["RDS-tunnus PS", "YLE YKSI", "", "YLESUOMI"] + [""] * 10
+        pi = ["RDS PI koodi", "6201", "", "6203"] + [""] * 10
+        station = ["Fixture", "87,9", "", "94,7", "Yle Radio Suomi Kemi", "YLESUOMI", "6C03"] + [""] * 7
+        with patch("station_ingest.countries.fi.read_grid",
+                   return_value=([labels, ps, pi, HEADER, station], "Tilanne 7.1.2025")):
+            edition, rows = finland_rows({})
+        self.assertEqual(edition, "2025-01-07")
+        self.assertEqual([(row["hz"], row["pi"], row["network_pi"]) for row in rows],
+                         [(87_900_000, "6201", "6201"), (94_700_000, "6C03", "6203")])

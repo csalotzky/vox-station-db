@@ -1,0 +1,21 @@
+{
+  "register_url": "https://www.digita.fi/app/uploads/2025/01/Yleisradion-radiokanavien-kayttamat-PI-ja-PS-koodit.pdf",
+  "ecc": {
+    "value": "E1",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 3, Finland, PI country nibble 6",
+    "retrieved_on": "2026-12-30"
+  },
+  "aliases": {
+    "Yle Radio 1": ["Yle Radio 1 Hifi"],
+    "Yle Radio Extrem": ["Yle X3M"],
+    "Yle Sámi Radio": ["Yle Sámi", "Yle Saame"],
+    "Yle Radio Suomi Oulu": ["Yle Radio Suomi, Oulu Radio"],
+    "Yle Radio Suomi Seinäjoki": ["Yle radio Suomi Etelä-pohjanmaa"],
+    "Yle Radio Suomi Vaasa": ["Yle radio Suomi Pohjanmaa"],
+    "Yle Radio Vega Västnyland": ["Yle Vega Västnyland"],
+    "Yle Radio Vega Åboland": ["Yle Vega Åboland"],
+    "Yle Radio Vega Österbotten": ["Yle Vega Österbotten"],
+    "Yle Radio Vega Östnyland": ["Yle Vega Östnyland"]
+  }
+}

@@ -1,5 +1,6 @@
 """Fetch documents and retain raw responses for offline builds."""
 
+from base64 import b64encode
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
@@ -24,11 +25,16 @@ def temporary_sibling(target):
 def download(url):
     request = Request(url, headers={"User-Agent": "vox-station-db (github.com/csalotzky/vox-station-db)"})
     with urlopen(request, timeout=20) as response:
-        return {
+        body = response.read()
+        source = {
             "url": response.url,
             "retrieved_on": datetime.now(timezone.utc).date().isoformat(),
-            "content": response.read().decode(response.headers.get_content_charset() or "utf-8-sig"),
         }
+        if body.startswith(b"%PDF-"):
+            source.update(encoding="base64", content=b64encode(body).decode("ascii"))
+        else:
+            source["content"] = body.decode(response.headers.get_content_charset() or "utf-8-sig")
+        return source
 
 
 def read_snapshot(path, required_sources):
