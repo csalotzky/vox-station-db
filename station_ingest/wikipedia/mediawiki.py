@@ -124,7 +124,7 @@ def category_pages(transport, category):
                     if level < category.depth and name not in visited:
                         visited.add(name)
                         queue.append((name, level + 1))
-                elif item.get("ns") == 0:
+                elif item.get("ns") == 0 or (lang == "es" and item.get("ns") == 104):
                     pages.setdefault(item["pageid"], Member(lang, item["pageid"], name))
             if "continue" not in data:
                 break

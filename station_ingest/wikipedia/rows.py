@@ -8,6 +8,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
 import re
+from typing import TYPE_CHECKING
 
 from .classify import cell_at, classify_table, combine_status, row_evidence
 from .columns import map_columns
@@ -16,6 +17,10 @@ from .values import (
     clean_name, clean_ps, dab_channel, is_no_value, parse_eid, parse_erp, parse_frequencies, parse_number, parse_pi,
     parse_polarization, parse_sid,
 )
+
+
+if TYPE_CHECKING:
+    from .mediawiki import PageRecord
 
 
 @dataclass
@@ -55,6 +60,7 @@ class CandidateRow:
     quarantined: bool = False
     frequencies_hz: list = field(default_factory=list)
     context: tuple = ()
+    pi_source: "PageRecord | None" = None
 
 
 @dataclass

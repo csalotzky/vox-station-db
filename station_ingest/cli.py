@@ -12,12 +12,14 @@ from .countries.cz import CzechiaImporter
 from .countries.de import GermanyImporter
 from .countries.dk import DenmarkImporter
 from .countries.ee import EstoniaImporter
+from .countries.es import SpainImporter
 from .countries.fi import FinlandImporter
 from .countries.fr import FranceImporter
 from .countries.gb import UnitedKingdomImporter
 from .countries.hu import HungaryImporter
 from .countries.ie import IrelandImporter
 from .countries.lt import LithuaniaImporter
+from .countries.ru import RussiaImporter
 from .countries.tr import TurkeyImporter
 from .countries.us import UnitedStatesImporter
 from .pipeline import build, fetch
@@ -29,8 +31,10 @@ IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
     "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter, "CH": SwitzerlandImporter,
     "US": UnitedStatesImporter, "FR": FranceImporter, "DE": GermanyImporter, "EE": EstoniaImporter, "DK": DenmarkImporter,
-    "GB": UnitedKingdomImporter, "TR": TurkeyImporter,
-    "BE": lambda root: WikipediaImporter(root, "BE"),
+    "GB": UnitedKingdomImporter, "TR": TurkeyImporter, "ES": SpainImporter,
+    "RU": RussiaImporter,
+    **{code: (lambda root, code=code: WikipediaImporter(root, code))
+       for code in ("BE", "IT", "LU", "LV", "NL", "PL", "RS", "SI")},
 }
 
 

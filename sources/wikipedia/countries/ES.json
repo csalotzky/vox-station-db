@@ -1,0 +1,54 @@
+{
+  "country_code": "ES",
+  "role": "primary",
+  "comment": "Recursively review Spanish, English and Catalan station categories and Spanish, German and English transmitter categories.",
+  "categories": [
+    {
+      "lang": "es",
+      "title": "Categoría:Torres de comunicaciones de España",
+      "depth": 100
+    },
+    {
+      "lang": "de",
+      "title": "Kategorie:Sendeanlage in Spanien",
+      "depth": 100,
+      "exclude_title_patterns": [
+        "^Fernsehturm (von Jakutsk|Jekaterinburg)$"
+      ]
+    },
+    {
+      "lang": "en",
+      "title": "Category:Communication towers in Spain",
+      "depth": 100
+    },
+    {
+      "lang": "es",
+      "title": "Categoría:Emisoras de radio de España",
+      "depth": 100
+    },
+    {
+      "lang": "en",
+      "title": "Category:Radio stations in Spain",
+      "depth": 100,
+      "exclude_title_patterns": [
+        "^Radio Maria$"
+      ]
+    },
+    {
+      "lang": "ca",
+      "title": "Categoria:Emissores de ràdio en català",
+      "depth": 100,
+      "exclude_title_patterns": [
+        "^Ràdio Nacional d.Andorra$"
+      ]
+    }
+  ],
+  "streams": {},
+  "ecc": {
+    "pi_prefix": "E",
+    "value": "E2",
+    "url": "https://www.etsi.org/deliver/etsi_ts/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Table 3, Spain, Country Id E (mainland ECC E2; Canaries have ECC E0)",
+    "retrieved_on": "2026-12-30"
+  }
+}

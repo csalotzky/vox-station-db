@@ -145,3 +145,11 @@ Fetch saves the Ofcom VHF and DAB CSVs and the GB Radio Browser catalogue in `.c
 FM uses the larger of the reported horizontal and vertical ERP values in each in-use and licensed pair. The individual values, grid reference and switched PIs are kept as field evidence. A switched PI requires independent identification of the local opt-out to enter the radio export. DAB stores the supplied EId, audio SIds, standalone data SIds, ERP and site coordinates. TII and aerial height are kept as field evidence. The radio export includes only audio SIds with a stream candidate.
 
 Contains Ofcom data © Ofcom. [Ofcom open data](https://www.ofcom.org.uk/about-ofcom/our-research/opendata).
+
+### Spain (ES)
+
+Run `python -m station_ingest fetch --country ES` and `python -m station_ingest build --country ES`. Fetch walks the Spanish, English and Catalan radio station category trees and the Spanish, German and English transmitter category trees and follows Spanish frequency annexes. The build reuses the saved Radio Browser catalogue and the exact Wikipedia revisions named in the snapshot.
+
+The import accepts structured tables and explicitly labelled network PI codes associated with an FM frequency list. The network article supplies the PI and the list supplies the frequency and locality. A locality without a named transmitting site has no inferred coordinates. Wikipedia PIs stay unverified. The official RNE frequency register lists ERP and frequency but has no PI or programme column.
+
+The verified partial build processed 53 articles and produced 296 FM transmissions, including 283 with PI. Radio Browser matched 8 of 15 programmes. The radio export contains four PI and UUID pairs for Cadena Dial (`E237`), iCat (`E233`), Los 40 (`E235`) and RPA (`EA86`). The two national services use nationwide streams when matching the network name.

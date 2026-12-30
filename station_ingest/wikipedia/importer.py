@@ -99,12 +99,17 @@ class WikipediaImporter:
             programmes = {entry["id"]: {"name": entry["name"], "aliases": list(entry["aliases"].values())}
                           for entry in build.programmes.values()}
             import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [],
+                           national_ids=self.national_stream_ids(programmes),
                            relaxed_names=self.country.streams.get("relaxed_name"),
                            shared_pi=self.country.streams.get("shared_pi"))
         validate_fm_sources(db, self.country_code, count, FM_SOURCE_FIELDS)
         with temporary_sibling(self.report_path) as temporary:
             temporary.write_text(report.render(), encoding="utf-8")
         return count
+
+    @staticmethod
+    def national_stream_ids(programmes):
+        return ()
 
     # Parsing ------------------------------------------------------------------------------------
 
@@ -277,7 +282,8 @@ class Build:
             """, (entry["id"], entry["name"], self.cc, entry["lat"], entry["lon"]))
             for record, candidate in entry["records"]:
                 where = f"{record.lang}:{record.title}"
-                self.source("transmitter_site", entry["id"], "name", record.title, record, f"{where}, article title")
+                self.source("transmitter_site", entry["id"], "name", candidate.raw.get("site_id", record.title),
+                            record, candidate.locators.get("site_id", f"{where}, article title"))
                 if candidate.site_lat is not None:
                     point = f"{candidate.site_lat}, {candidate.site_lon}"
                     for field in ("latitude_deg", "longitude_deg"):
@@ -343,7 +349,7 @@ class Build:
         rows = (
             ("frequency_hz", raw.get("frequency_hz"), locators.get("frequency_hz")),
             ("programme_id", raw.get("programme"), locators.get("programme")),
-            ("site_id", record.title, f"{where}, article title"),
+            ("site_id", raw.get("site_id", record.title), locators.get("site_id", f"{where}, article title")),
             ("rds_ps", raw.get("rds_ps"), locators.get("rds_ps")),
             ("erp_w", raw.get("erp_w"), locators.get("erp_w")),
             ("erp_max_w", raw.get("erp_max_w"), locators.get("erp_max_w")),
@@ -355,7 +361,8 @@ class Build:
             self.source("fm_transmission", transmission_id, field, value, record, locator)
         for column in ("pi", "pi_switched"):
             if column in raw and (candidate.pi or candidate.pi_pattern):
-                self.source("fm_transmission", transmission_id, "pi", raw[column], record, locators.get(column))
+                self.source("fm_transmission", transmission_id, "pi", raw[column],
+                            candidate.pi_source or record, locators.get(column))
         self.source("programme", unit["programme_id"], "name", raw.get("programme"), record, locators.get("programme"))
         if candidate.region:
             self.source("programme", unit["programme_id"], "region", raw.get("region"), record, locators.get("region"))

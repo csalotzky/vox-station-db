@@ -1,0 +1,206 @@
+{
+  "language": "ca",
+  "comment": "Catalan frequency, programme, RDS and DAB table headings.",
+  "columns": {
+    "frequency_hz": [
+      "Frequency",
+      "Frequencies",
+      "Freq",
+      "Freqüència",
+      "Freqüències",
+      "Freqüència (MHz)",
+      "FM (MHz)",
+      "MHz"
+    ],
+    "programme": [
+      "Service",
+      "Station",
+      "Programme",
+      "Program",
+      "Radio station",
+      "Emissora",
+      "Emissora de ràdio",
+      "Programa",
+      "Servei",
+      "Nom"
+    ],
+    "pi": [
+      "RDS PI",
+      "PI",
+      "PI code",
+      "RDS PI code",
+      "Codi PI",
+      "Codi PI RDS",
+      "Identificació de programa"
+    ],
+    "rds_ps": [
+      "RDS PS",
+      "PS",
+      "Indicatiu RDS",
+      "Nom PS"
+    ],
+    "erp_w": [
+      "ERP",
+      "kW",
+      "Power",
+      "Potència",
+      "Potència (kW)",
+      "Potència (W)",
+      "Potència ERP",
+      "PRA"
+    ],
+    "erp_max_w": [
+      "ERP max",
+      "Maximum ERP",
+      "Max ERP"
+    ],
+    "polarization": [
+      "Polarisation",
+      "Polarization",
+      "Pol",
+      "Polarització"
+    ],
+    "antenna_height_agl_m": [
+      "Antenna height",
+      "Antenna height AGL"
+    ],
+    "region": [
+      "Region",
+      "Regional programme",
+      "Regionalisation",
+      "Regió",
+      "Comarca"
+    ],
+    "sid": [
+      "SId",
+      "SID",
+      "Service ID"
+    ],
+    "eid": [
+      "EId",
+      "EID",
+      "Ensemble ID"
+    ],
+    "ensemble": [
+      "Multiplex",
+      "Ensemble",
+      "Operator",
+      "Múltiplex"
+    ],
+    "dab_channel": [
+      "Block",
+      "DAB block",
+      "Bloc",
+      "Canal DAB"
+    ],
+    "status": [
+      "Status",
+      "Estat"
+    ],
+    "end_date": [
+      "Closed",
+      "Switched off",
+      "End date"
+    ],
+    "elsewhere": [
+      "Broadcast from"
+    ],
+    "ignore": [
+      "UHF",
+      "System",
+      "A.G.",
+      "Transmitter",
+      "Notes",
+      "Note",
+      "Remarks",
+      "Channel",
+      "Directionality",
+      "Municipi",
+      "Localitat",
+      "Observacions"
+    ]
+  },
+  "regex_columns": {},
+  "no_value": [
+    "n/a",
+    "tbc",
+    "unknown",
+    "none"
+  ],
+  "polarization": {
+    "h": "horizontal",
+    "horizontal": "horizontal",
+    "v": "vertical",
+    "vertical": "vertical",
+    "h/v": "mixed",
+    "v/h": "mixed",
+    "hv": "mixed",
+    "mixed": "mixed",
+    "h+v": "mixed",
+    "c": "circular",
+    "circular": "circular"
+  },
+  "status_former_words": [
+    "former",
+    "formerly",
+    "closed",
+    "decommissioned",
+    "defunct",
+    "discontinued",
+    "switched off",
+    "historic",
+    "desapareguda",
+    "històric",
+    "antigues",
+    "fora de servei"
+  ],
+  "status_active_words": [
+    "channels listed by frequency",
+    "current",
+    "in service"
+  ],
+  "row_former_patterns": [
+    "\\(\\s*until\\b[^)]*\\)",
+    "\\(\\s*formerly[^)]*\\)",
+    "\\(\\s*closed[^)]*\\)",
+    "\\(\\s*switched off[^)]*\\)"
+  ],
+  "row_planned_patterns": [
+    "\\(\\s*planned[^)]*\\)",
+    "\\(\\s*proposed[^)]*\\)",
+    "\\bplanned\\b"
+  ],
+  "pi_switched_words": [
+    "regional",
+    "switched"
+  ],
+  "table_words": {
+    "other_site": [
+      "other transmitters",
+      "nearby transmitters",
+      "relays"
+    ],
+    "dab": [
+      "dab",
+      "digital radio"
+    ],
+    "tv": [
+      "television",
+      "dvb",
+      "tv",
+      "televisió",
+      "tdt"
+    ],
+    "am": [
+      "medium wave",
+      "long wave",
+      "short wave",
+      "am ",
+      "drm",
+      "ona mitjana",
+      "ona curta",
+      "ona llarga"
+    ]
+  },
+  "site_title_prefixes": []
+}
