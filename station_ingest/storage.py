@@ -34,7 +34,7 @@ def compare_streams(db, output):
             print(f"Catalogue URL changed: {programme} {uuid}")
 
 
-def validate_fm_sources(db, country_code, expected_count, transmission_fields):
+def validate_fm_sources(db, country_code, expected_count, transmission_fields, *, require_site=True):
     parameters = ", ".join("?" for _ in transmission_fields)
     has_missing_sources = db.execute(f"""
         SELECT transmission_id FROM fm_transmission_sources
@@ -43,8 +43,8 @@ def validate_fm_sources(db, country_code, expected_count, transmission_fields):
         HAVING COUNT(DISTINCT CASE WHEN record_type = 'fm_transmission'
             AND field_name IN ({parameters}) THEN field_name END) <> ?
         OR COUNT(CASE WHEN record_type = 'programme' AND field_name = 'name' THEN 1 END) = 0
-        OR COUNT(CASE WHEN record_type = 'transmitter_site' AND field_name = 'name' THEN 1 END) = 0
-    """, (country_code, *transmission_fields, len(transmission_fields))).fetchone()
+        OR (? AND COUNT(CASE WHEN record_type = 'transmitter_site' AND field_name = 'name' THEN 1 END) = 0)
+    """, (country_code, *transmission_fields, len(transmission_fields), require_site)).fetchone()
     sourced_transmissions = db.execute("""
         SELECT COUNT(DISTINCT transmission_id) FROM fm_transmission_sources WHERE country_code = ?
     """, (country_code,)).fetchone()[0]

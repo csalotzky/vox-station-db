@@ -4,6 +4,20 @@ from base64 import b64decode
 from contextlib import closing
 
 
+def read_pages(source):
+    try:
+        import pypdfium2 as pdfium
+    except ModuleNotFoundError as error:
+        raise ValueError("Install the PDF dependency with python -m pip install -r requirements-pdf.txt") from error
+    if source.get("encoding") != "base64":
+        raise ValueError(f"Expected a saved PDF from {source['url']}")
+    try:
+        with closing(pdfium.PdfDocument(b64decode(source["content"], validate=True))) as document:
+            return [page.get_textpage().get_text_range() for page in document]
+    except pdfium.PdfiumError as error:
+        raise ValueError(f"Could not read PDF from {source['url']}: {error}") from error
+
+
 def read_grid(source, *, expected_columns):
     try:
         import pypdfium2 as pdfium

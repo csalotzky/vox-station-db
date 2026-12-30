@@ -3,6 +3,99 @@
   "register_url": "https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json",
   "programme": "Sunshine Radio",
   "aliases": ["Radio Sunshine", "Sunshine Radio Schweiz", "Sunshine Radio (Switzerland)"],
+  "additional_licences": [
+    {
+      "id": "pilatus",
+      "url": "https://rtvdb.ofcomnet.ch/upload/Radio%20Pilauts%20Funkkonzesson.pdf",
+      "edition": "2021-02-08",
+      "programmes": {
+        "Radio Pilatus": [
+          "Pilatus"
+        ]
+      }
+    },
+    {
+      "id": "radio32",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio32_stand_10012023.pdf",
+      "edition": "2023-01-10",
+      "programmes": {
+        "Radio 32": []
+      }
+    },
+    {
+      "id": "central",
+      "url": "https://rtvdb.ofcomnet.ch/upload/ukw-funkkonzession_stand_10-02-2021.pdf",
+      "edition": "2021-02-10",
+      "programmes": {
+        "Radio Central": [
+          "Central"
+        ]
+      }
+    },
+    {
+      "id": "bnj",
+      "url": "https://rtvdb.ofcomnet.ch/upload/BNJ%20-%20UKW-Funkkonzession%20Stand%2008.12.2022.pdf",
+      "edition": "2022-12-08",
+      "programmes": {
+        "RJB - BNJ": [
+          "RJB-BNJ",
+          "RJB"
+        ],
+        "RFJ - BNJ": [
+          "RFJ-BNJ",
+          "RFJ"
+        ],
+        "RTN - BNJ": [
+          "RTN-BNJ",
+          "RTN"
+        ]
+      }
+    },
+    {
+      "id": "rottu",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_rottu_stand-010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Rottu Oberwallis": []
+      }
+    },
+    {
+      "id": "beo",
+      "url": "https://rtvdb.ofcomnet.ch/upload/funkkonzession_radio-beo_stand_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio BeO": [
+          "BeO"
+        ]
+      }
+    },
+    {
+      "id": "lfm",
+      "url": "https://rtvdb.ofcomnet.ch/upload/lfm_concession-de-radiocommunication-ouc_22122022.pdf",
+      "edition": "2022-12-22",
+      "programmes": {
+        "LFM": []
+      }
+    },
+    {
+      "id": "fribourg",
+      "url": "https://rtvdb.ofcomnet.ch/upload/concession-de-radiocommunication_radio-fribourg_010120.pdf",
+      "edition": "2020-01-01",
+      "programmes": {
+        "Radio Fribourg": [
+          "Fribourg"
+        ]
+      }
+    },
+    {
+      "id": "lac",
+      "url": "https://rtvdb.ofcomnet.ch/upload/Radio%20Lac%20-%20UKW-Funkkonzession%20Stand%2022.12.2022.pdf",
+      "edition": "2022-12-22",
+      "programmes": {
+        "Radio Lac": []
+      }
+    }
+  ],
   "ecc": {
     "value": "E1",
     "pi_prefix": "4",

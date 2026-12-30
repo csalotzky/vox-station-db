@@ -1,20 +1,16 @@
 """Import RTÉ Band II transmitters from ComReg's technical parameters workbook."""
 
-from base64 import b64decode
 from decimal import Decimal
-from io import BytesIO
 import json
 import re
-from xml.etree import ElementTree
-from zipfile import BadZipFile, ZipFile
 
 from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
+from ..xlsx import worksheet_rows
 
 
-NS = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 SHEET = "Broadcast Technical Parameters"
 COLUMNS = {
     "site": "Station Name",
@@ -32,33 +28,7 @@ COLUMNS = {
 
 
 def register_rows(source):
-    if source.get("encoding") != "base64":
-        raise ValueError("Expected a binary ComReg workbook snapshot")
-    try:
-        with ZipFile(BytesIO(b64decode(source["content"], validate=True))) as workbook:
-            sheets = ElementTree.fromstring(workbook.read("xl/workbook.xml"))
-            if [sheet.get("name") for sheet in sheets.findall(".//s:sheet", NS)] != [SHEET]:
-                raise ValueError(f"Expected the ComReg worksheet {SHEET}")
-            shared = []
-            if "xl/sharedStrings.xml" in workbook.namelist():
-                strings = ElementTree.fromstring(workbook.read("xl/sharedStrings.xml"))
-                shared = ["".join(node.text or "" for node in item.findall(".//s:t", NS)) for item in strings]
-            grid = ElementTree.fromstring(workbook.read("xl/worksheets/sheet1.xml"))
-        raw_rows = []
-        for row in grid.findall("s:sheetData/s:row", NS):
-            cells = {}
-            for cell in row.findall("s:c", NS):
-                column = cell.attrib["r"].rstrip("0123456789")
-                value = cell.findtext("s:v", default="", namespaces=NS)
-                if cell.get("t") == "s":
-                    value = shared[int(value)]
-                elif cell.get("t") == "inlineStr":
-                    value = "".join(node.text or "" for node in cell.findall("s:is//s:t", NS))
-                cells[column] = value.strip()
-            raw_rows.append((row.attrib["r"], cells))
-    except (BadZipFile, ElementTree.ParseError, IndexError, KeyError) as error:
-        raise ValueError(f"Invalid ComReg workbook at {source['url']}") from error
-
+    raw_rows = worksheet_rows(source, SHEET)
     if not raw_rows:
         raise ValueError("Empty ComReg worksheet")
     header = raw_rows[0][1]
