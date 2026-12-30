@@ -1,0 +1,30 @@
+{
+  "register_url": "https://data.ctu.gov.cz/sites/default/files/imports/import_rozhlas/prehled_rozhlasovych_kmitoctu.csv",
+  "ecc": {
+    "pi_prefix": "2",
+    "value": "E2",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 3, Czech Republic, PI country nibble 2",
+    "retrieved_on": "2026-12-30"
+  },
+  "aliases": {
+    "ČRo 1": ["ČRo Radiožurnál", "Radiožurnál"],
+    "ČRo 2": ["ČRo Dvojka", "Dvojka"],
+    "ČRo 3": ["ČRo Vltava", "Vltava"],
+    "ČRo Dvojka": ["Dvojka"],
+    "ČRo Radiožurnál": ["Radiožurnál"],
+    "ČRo Vltava": ["Vltava", "Čro3 Vltava", "Čro Vltava Flac"],
+    "ČRo Brno": ["Český rozhlas Brno"],
+    "ČRo Region Brno": ["Český rozhlas Brno"],
+    "ČRo Region Hradec Králové": ["Český rozhlas Hradec Králové"],
+    "ČRo Region Karlovy Vary": ["Český rozhlas Karlovy Vary"],
+    "ČRo Region Liberec": ["Český rozhlas Liberec"],
+    "ČRo Region Olomouc": ["ČRo Olomouc"],
+    "ČRo Region Ostrava": ["ČRo Ostrava"],
+    "ČRo Region Plzeň": ["Český rozhlas Plzeň"],
+    "ČRo Region Sever": ["ČRo Sever"],
+    "ČRo Region Střední Čechy": ["Český rozhlas Střední Čechy"],
+    "ČRo Region SČ": ["Český rozhlas Střední Čechy"],
+    "ČRo Region Vysočina": ["ČRo Vysočina"]
+  }
+}

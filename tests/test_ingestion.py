@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from station_ingest.countries.at import coordinate, register_rows
+from station_ingest.countries.cz import pi_codes
 from station_ingest.matching import radio_label
 from station_ingest.pipeline import build
 
@@ -66,3 +67,9 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(radio_label("ORF Hitradio Ö3 (128k HLS)"), "orf hitradio o3")
         self.assertEqual(radio_label("ORF Ö1 Campus | HQ"), "orf o1 campus")
         self.assertEqual(radio_label("radio 88.6"), "radio 88 6")
+
+    def test_ctu_keeps_exact_pi_alternatives_and_missing_codes(self):
+        self.assertEqual(pi_codes("2A3C/ 233C"), ("2A3C", "233C"))
+        self.assertEqual(pi_codes("2431/2431"), ("2431",))
+        self.assertEqual(pi_codes(""), (None,))
+        self.assertEqual(pi_codes("2Av33C"), (None,))
