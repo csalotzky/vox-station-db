@@ -7,9 +7,9 @@
   ],
   "ecc": {
     "pi_prefix": "9",
-    "value": "E0",
+    "value": "E4",
     "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
-    "locator": "ETSI TS 101 756 V2.1.1, country identification table, Slovenia, PI nibble 9 (table number and page not verified against the document)",
+    "locator": "Page 10, Table 3, Slovenia, PI country nibble 9 (ECC E4, Country Id 9)",
     "retrieved_on": "2026-12-30"
   }
 }

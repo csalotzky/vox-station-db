@@ -19,6 +19,7 @@ from .countries.ie import IrelandImporter
 from .countries.lt import LithuaniaImporter
 from .countries.us import UnitedStatesImporter
 from .pipeline import build, fetch
+from .wikipedia.importer import WikipediaImporter
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +27,7 @@ IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
     "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter, "CH": SwitzerlandImporter,
     "US": UnitedStatesImporter, "FR": FranceImporter, "DE": GermanyImporter, "EE": EstoniaImporter, "DK": DenmarkImporter,
+    "BE": lambda root: WikipediaImporter(root, "BE"),
 }
 
 

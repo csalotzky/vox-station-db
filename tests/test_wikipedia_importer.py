@@ -311,7 +311,7 @@ class PinnedCorpusTests(unittest.TestCase):
         pis = [(pi, ecc) for pi, ecc in db.execute("SELECT pi, ecc FROM fm_transmissions WHERE pi IS NOT NULL")]
         self.assertTrue(any(pi >> 12 == 9 for pi, _ in pis))
         for pi, ecc in pis:
-            self.assertEqual(ecc, 0xE0 if pi >> 12 == 9 else None)
+            self.assertEqual(ecc, 0xE4 if pi >> 12 == 9 else None)
 
 
 SLOVENIA = {"Sender Krvavec", "Sender Pohorje", "Sender Kum", "Sender Trdinov Vrh", "Sender Brvogi", "Sender Cerovec",
