@@ -51,6 +51,7 @@ class Country:
     overrides: dict = field(default_factory=dict)
     comment: str = ""
     streams: dict = None
+    neighbours: list = field(default_factory=list)
 
 
 def read_json(path):
@@ -149,7 +150,7 @@ def parse_override(where, value):
 
 
 def parse_country(value, where="country"):
-    check_keys(where, value, ("country_code", "role", "categories"), ("comment", "ecc", "overrides", "streams"))
+    check_keys(where, value, ("country_code", "role", "categories"), ("comment", "ecc", "overrides", "streams", "neighbours"))
     if not isinstance(value["country_code"], str) or not re.fullmatch(r"[A-Z]{2}", value["country_code"]):
         raise ValueError(f"{where}: country_code must be an ISO 3166-1 alpha-2 code")
     if value["role"] not in ROLES:
@@ -172,8 +173,18 @@ def parse_country(value, where="country"):
     ecc = value.get("ecc", {})
     if ecc:
         check_keys(f"{where}.ecc", ecc, ("pi_prefix", "value", "url", "locator"), ("retrieved_on",))
-        if not re.fullmatch(r"[0-9A-Fa-f]", ecc["pi_prefix"]) or not re.fullmatch(r"[0-9A-Fa-f]{2}", ecc["value"]):
-            raise ValueError(f"{where}.ecc: pi_prefix is one hexadecimal digit and value two")
+        if not re.fullmatch(r"[0-9A-Fa-f]+", ecc["pi_prefix"]) or not re.fullmatch(r"[0-9A-Fa-f]{2}", ecc["value"]):
+            raise ValueError(f"{where}.ecc: pi_prefix is one or more hexadecimal digits (every one maps to the ECC) and value two")
+    neighbours = value.get("neighbours", [])
+    if not isinstance(neighbours, list) or (neighbours and not ecc):
+        raise ValueError(f"{where}: neighbours is a list and needs the country's own ecc")
+    for number, neighbour in enumerate(neighbours, 1):
+        label = f"{where}.neighbours[{number}]"
+        check_keys(label, neighbour, ("country", "pi_prefix", "value", "url", "locator"), ("retrieved_on",))
+        if not re.fullmatch(r"[0-9A-Fa-f]+", neighbour["pi_prefix"]) or not re.fullmatch(r"[0-9A-Fa-f]{2}", neighbour["value"]):
+            raise ValueError(f"{label}: pi_prefix is hexadecimal digits and value two")
+        if set(neighbour["pi_prefix"].upper()) & set(ecc["pi_prefix"].upper()):
+            raise ValueError(f"{label}: a digit of the country's own ecc cannot belong to a neighbour")
     overrides = value.get("overrides", {})
     if not isinstance(overrides, dict):
         raise ValueError(f"{where}: overrides must be an object")
@@ -203,7 +214,7 @@ def parse_country(value, where="country"):
             check_list(f"{where}.streams.relaxed_name.generic_words", relaxed["generic_words"])
             check_list(f"{where}.streams.relaxed_name.state_names", relaxed["state_names"])
     return Country(value["country_code"], value["role"], categories, ecc, overrides, value.get("comment", ""),
-                   streams)
+                   streams, neighbours)
 
 
 def load_country(path):

@@ -149,15 +149,21 @@ class Build:
         add_source(self.db, record_type, record_id, field, value,
                    {"url": record.permalink, "retrieved_on": record.retrieved_on}, locator, "wikipedia", evidence_type)
 
-    def ecc_for(self, number):
-        """ECC from the first nibble of a PI or SId, only when the country config says which nibble."""
-        ecc = self.country.ecc
-        if ecc and f"{number:04X}"[0] == ecc["pi_prefix"].upper():
-            return int(ecc["value"], 16)
+    def ecc_entry(self, number):
+        """The ECC entry of a PI or SId: the country's own for its digit, a listed neighbour's for the neighbour's digit."""
+        digit = f"{number:04X}"[0]
+        for entry in [self.country.ecc, *self.country.neighbours]:
+            if entry and digit in entry["pi_prefix"].upper():
+                return entry
         return None
 
-    def ecc_source(self, record_type, record_id):
-        ecc = self.country.ecc
+    def ecc_for(self, number):
+        """ECC from the first nibble of a PI or SId, only when the country config says which nibble."""
+        entry = self.ecc_entry(number)
+        return int(entry["value"], 16) if entry else None
+
+    def ecc_source(self, record_type, record_id, number):
+        ecc = self.ecc_entry(number)
         add_source(self.db, record_type, record_id, "ecc", ecc["value"],
                    {"url": ecc["url"], "retrieved_on": ecc["retrieved_on"]}, ecc["locator"], "standard", "derived")
 
@@ -168,8 +174,13 @@ class Build:
         entry = self.programmes.get(key)
         if entry is None:
             suffix = f"-{slug(region)}" if region else ""
-            entry = self.programmes[key] = {"id": f"{self.prefix}-programme-{slug(name)}{suffix}", "name": name,
-                                            "region": region, "aliases": {}}
+            programme_id = base = f"{self.prefix}-programme-{slug(name)}{suffix}"
+            taken = {entry["id"] for entry in self.programmes.values()}
+            number = 1
+            while programme_id in taken:  # "Rai Radio 1" in Lombardei and a page's "Rai Radio 1 (Lombardei)" slug alike
+                number += 1
+                programme_id = f"{base}-{number}"
+            entry = self.programmes[key] = {"id": programme_id, "name": name, "region": region, "aliases": {}}
         for variant in (name, link_title):
             if variant and name_key(variant) != name_key(entry["name"]):
                 entry["aliases"].setdefault(name_key(variant), variant)
@@ -288,6 +299,8 @@ class Build:
             used.add(transmission_id)
             pi = int(unit["pi"], 16) if unit["pi"] else None
             ecc = self.ecc_for(pi) if pi is not None else None
+            if pi is not None and ecc is None and self.country.ecc:
+                self.report.flags[f"no_ecc_for_pi_digit_{unit['pi'][0].upper()}"] += 1
             chosen = [entry for entry in entries if entry[0].pi == unit["pi"]] if unit["pi"] else entries
             role = next((entry[0].pi_role for entry in chosen if entry[0].pi_role not in {None, "unknown"}), None) \
                 or ("unknown" if unit["pi"] else None)
@@ -311,7 +324,7 @@ class Build:
             for candidate, record in entries:
                 self.fm_sources(transmission_id, unit, candidate, record)
             if ecc is not None:
-                self.ecc_source("fm_transmission", transmission_id)
+                self.ecc_source("fm_transmission", transmission_id, pi)
             for candidate, record in entries:
                 if candidate.pi_pattern and (unit["programme_id"], candidate.pi_pattern) not in ranges:
                     ranges.add((unit["programme_id"], candidate.pi_pattern))
@@ -403,6 +416,6 @@ class Build:
                                          ("programme_id", candidate.raw.get("programme"), "programme")):
                 self.source("dab_service", service_id, field, value, record, candidate.locators.get(column))
             if ecc is not None:
-                self.ecc_source("dab_service", service_id)
+                self.ecc_source("dab_service", service_id, candidate.sid)
             self.source("programme", programme["id"], "name", candidate.raw.get("programme"), record,
                         candidate.locators.get("programme"))

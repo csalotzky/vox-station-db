@@ -219,6 +219,11 @@ class SyntheticTests(unittest.TestCase):
         self.assertEqual(programmes[0][0], "be-programme-radio-a-nord")
         self.assertEqual(json.loads(programmes[0][2]), [])
 
+    def test_two_programme_spellings_with_the_same_slug_get_different_ids(self):
+        db, _ = self.wiki(ukw_page(["98,5", "Radio A", "", "", "Nord"], ["99,5", "Radio A (Nord)", "", "", ""])).build()
+        ids = [row[0] for row in db.execute("SELECT programme_id FROM programmes ORDER BY programme_id")]
+        self.assertEqual(ids, ["be-programme-radio-a-nord", "be-programme-radio-a-nord-2"])
+
     def test_dab_table_with_service_ids_is_imported(self):
         html = ("<h2>Frequenzen und Programme</h2><h3>Digitaler Hörfunk (DAB)</h3>" + table(
             ["Multiplex", "EId", "Block", "Programm", "SId", "Polarisation"],

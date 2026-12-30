@@ -58,6 +58,25 @@ def match_official(candidate, officials):
     return found[0], "matched"
 
 
+def match_by_frequency_and_pi(candidate, officials):
+    """The ``fill_rows`` match for official lists without site coordinates: equal frequency and equal PI.
+
+    Returns ``(official, reason)``. ``official`` is set only when exactly one official transmission has the
+    candidate's frequency and PI. Reasons: matched, several_matches, no_pi, other_pi (an official row has the
+    frequency but another PI or none) and no_match.
+    """
+    if not candidate.pi:
+        return None, "no_pi"
+    pi = int(candidate.pi, 16)
+    same_frequency = [official for official in officials if official.frequency_hz == candidate.frequency_hz]
+    found = [official for official in same_frequency if official.pi == pi]
+    if len(found) > 1:
+        return None, "several_matches"
+    if found:
+        return found[0], "matched"
+    return None, "other_pi" if same_frequency else "no_match"
+
+
 def candidate_values(candidate):
     return {"erp_w": candidate.erp_w, "erp_max_w": candidate.erp_max_w, "polarization": candidate.polarization,
             "antenna_height_agl_m": candidate.antenna_height_agl_m,
@@ -76,26 +95,32 @@ class FillDecision:
 def decide(role, candidate, officials, *, fill_pi=False):
     """What a Wikipedia candidate may do for a country with an official source.
 
-    ``fill_rows``: a candidate without a match is added, a matched one changes nothing.
     ``fill_fields``: a matched candidate supplies only the fields the official row lacks and never
     adds a transmission. A disagreement is reported, never applied; an unclear match is listed.
+    ``fill_rows`` (decided 2026-12-30) matches by frequency and PI only, see ``match_by_frequency_and_pi``: a
+    unique match enriches the official row like ``fill_fields``, a candidate with a PI and no match is added as a
+    new transmission (reason ``other_pi`` when an official row has that frequency with another PI, to review),
+    several matches change nothing, and a candidate without a PI never matches and never adds a row.
     With ``fill_pi`` a matched candidate with an exact PI also supplies ``pi`` when the official row has none
     (a country whose official source publishes no PI, such as Denmark); a PI pattern is never used.
     """
     if role not in {"fill_rows", "fill_fields"}:
         raise ValueError(f"{role} does not combine Wikipedia with an official source")
-    official, reason = match_official(candidate, officials)
-    if reason == "several_matches":
-        return FillDecision("unmatched", reason)
-    if official is None:
-        return FillDecision("add_row" if role == "fill_rows" else "unmatched", reason)
+    if role == "fill_rows":
+        official, reason = match_by_frequency_and_pi(candidate, officials)
+        if official is None:
+            return FillDecision("add_row" if reason in {"no_match", "other_pi"} else "unmatched", reason)
+    else:
+        official, reason = match_official(candidate, officials)
+        if reason == "several_matches":
+            return FillDecision("unmatched", reason)
+        if official is None:
+            return FillDecision("unmatched", reason)
     values = candidate_values(candidate)
     disagreements = {name: (getattr(official, name), value) for name, value in values.items()
                      if value is not None and getattr(official, name) is not None
                      and getattr(official, name) != value
                      and (name not in {"latitude_deg", "longitude_deg"} or abs(getattr(official, name) - value) > 0.02)}
-    if role == "fill_rows":
-        return FillDecision("nothing", reason, official, None, disagreements)
     fields = {name: value for name, value in values.items() if value is not None and getattr(official, name) is None}
     if fill_pi and official.pi is None and candidate.pi:
         fields["pi"] = int(candidate.pi, 16)

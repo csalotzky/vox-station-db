@@ -1,6 +1,6 @@
 import unittest
 
-from station_ingest.wikipedia.fill import Official, decide, distance_km, match_official
+from station_ingest.wikipedia.fill import Official, decide, distance_km, match_by_frequency_and_pi, match_official
 from station_ingest.wikipedia.rows import CandidateRow
 from station_ingest.wikipedia.tables import PageInfo
 
@@ -53,10 +53,26 @@ class MatchTests(unittest.TestCase):
 
 
 class DecisionTests(unittest.TestCase):
-    def test_fill_rows_adds_only_unmatched_rows(self):
-        self.assertEqual(decide("fill_rows", candidate(), [official()]).action, "nothing")
-        self.assertEqual(decide("fill_rows", candidate(), []).action, "add_row")
-        self.assertEqual(decide("fill_rows", candidate(), [official("a"), official("b")]).action, "unmatched")
+    def test_fill_rows_matches_by_frequency_and_pi_and_adds_what_is_missing(self):
+        row = candidate(pi="6311")
+        at_site = official(pi=0x6311, latitude_deg=None, longitude_deg=None)  # no site coordinates needed
+        self.assertEqual(match_by_frequency_and_pi(row, [at_site])[1], "matched")
+        enriched = decide("fill_rows", candidate(pi="6311", erp_w=900.0), [at_site])
+        self.assertEqual((enriched.action, enriched.official.transmission_id), ("add_fields", "o1"))
+        self.assertEqual(enriched.fields, {"erp_w": 900.0, "latitude_deg": 50.0, "longitude_deg": 6.0})
+        self.assertEqual(decide("fill_rows", row, []).action, "add_row")
+        self.assertEqual(decide("fill_rows", row, []).reason, "no_match")
+        other = decide("fill_rows", row, [official(pi=0x6312)])
+        self.assertEqual((other.action, other.reason), ("add_row", "other_pi"))
+        without_pi = decide("fill_rows", row, [official(pi=None)])
+        self.assertEqual((without_pi.action, without_pi.reason), ("add_row", "other_pi"))
+        several = decide("fill_rows", row, [official("a", pi=0x6311), official("b", pi=0x6311)])
+        self.assertEqual((several.action, several.reason), ("unmatched", "several_matches"))
+
+    def test_fill_rows_never_uses_a_row_without_pi(self):
+        decision = decide("fill_rows", candidate(), [official(pi=0x6311)])
+        self.assertEqual((decision.action, decision.reason), ("unmatched", "no_pi"))
+        self.assertEqual(decide("fill_rows", candidate(), []).action, "unmatched")
 
     def test_fill_fields_never_adds_a_transmission(self):
         self.assertEqual(decide("fill_fields", candidate(erp_w=1000.0), []).action, "unmatched")

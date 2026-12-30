@@ -193,7 +193,7 @@ class DenmarkImporter:
     def fill_from_wikipedia(self, db, snapshot):
         parsed, report = self.wikipedia.parse(snapshot)
         build = Build(db, self.wikipedia.country, report)
-        used = apply_fill(db, build, parsed)
+        used = apply_fill(db, build, parsed).used
         for pi, in db.execute("SELECT DISTINCT pi FROM fm_transmissions WHERE pi_verification = 'unverified' ORDER BY pi"):
             names = series_for(pi, self.series)
             report.notes.append(f"PI {pi:04X}: " + (f"fits the SLKS series of {', '.join(names)}" if names else
