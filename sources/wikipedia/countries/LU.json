@@ -2,6 +2,21 @@
   "country_code": "LU",
   "role": "primary",
   "comment": "The ILR list of Luxembourg radio transmitters (41 FM transmitters) has no PI and only place names, so for now Wikipedia is the only PI source and is primary; the role against the ILR list is not decided. Every PI from Wikipedia stays unverified.",
+  "streams": {
+    "relaxed_name": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ],
+      "state_names": []
+    },
+    "shared_pi": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ]
+    }
+  },
   "categories": [
     {
       "lang": "de",
