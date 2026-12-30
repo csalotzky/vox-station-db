@@ -2,6 +2,12 @@
   "country_code": "BE",
   "role": "primary",
   "comment": "No official Belgian transmitter list is in this repository, so Wikipedia is the primary source. Every PI from Wikipedia stays unverified.",
+  "streams": {
+    "relaxed_name": {
+      "generic_words": ["radio", "fm", "vrt", "rtbf"],
+      "state_names": ["Vlaanderen", "Flandern", "Wallonie", "Brussel", "Bruxelles"]
+    }
+  },
   "categories": [
     {"lang": "de", "title": "Kategorie:Sendeanlage in Belgien", "depth": 1}
   ],

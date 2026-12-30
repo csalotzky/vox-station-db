@@ -35,6 +35,17 @@ def ukw_page(*rows, sub="Analoger Hörfunk (UKW)"):
         UKW_HEADER, [list(row) + [""] * (len(UKW_HEADER) - len(row)) for row in rows])
 
 
+def radio_snapshot(country):
+    stations = [{"stationuuid": "00000000-0000-0000-0000-000000000001", "name": "Qmusic", "countrycode": country,
+                 "url": "https://stream.example/qmusic", "url_resolved": ""},
+                {"stationuuid": "00000000-0000-0000-0000-000000000002", "name": "Unrelated", "countrycode": country,
+                 "url": "https://stream.example/other", "url_resolved": ""},
+                {"stationuuid": "00000000-0000-0000-0000-000000000003", "name": "RTBF Musiq 3", "countrycode": country,
+                 "url": "https://stream.example/musiq3", "url_resolved": ""}]
+    return {"url": "https://de1.api.radio-browser.info/json/stations", "retrieved_on": "2026-12-30",
+            "content": json.dumps(stations)}
+
+
 class Wiki:
     """An importer over a temporary cache holding synthetic or pinned article records."""
 
@@ -59,8 +70,11 @@ class Wiki:
                                    "2026-12-30"))
 
     def snapshot(self):
-        return {"wikipedia": {"url": self.importer.source_urls["wikipedia"], "retrieved_on": "2026-12-30",
-                              "content": json.dumps(manifest(self.records))}}
+        snapshot = {"wikipedia": {"url": self.importer.source_urls["wikipedia"], "retrieved_on": "2026-12-30",
+                                  "content": json.dumps(manifest(self.records))}}
+        if self.importer.uses_radio_browser:
+            snapshot["radio_browser"] = radio_snapshot(self.importer.country_code)
+        return snapshot
 
     def build(self):
         db = sqlite3.connect(":memory:")
@@ -263,8 +277,9 @@ class FetchTests(unittest.TestCase):
             snapshot = importer.fetch_sources()
         self.assertEqual(set(snapshot), {"wikipedia"})
         self.assertEqual(json.loads(snapshot["wikipedia"]["content"])[0]["revid"], 50)
-        self.assertFalse(importer.uses_radio_browser)
+        self.assertTrue(importer.uses_radio_browser)
         importer.check_sources(snapshot)
+        snapshot["radio_browser"] = radio_snapshot("BE")
         # The snapshot works through the unchanged pipeline.
         snapshot_path, output = holder.directory / "be.json", holder.directory / "be.sqlite"
         write_snapshot(snapshot_path, snapshot)
@@ -302,6 +317,19 @@ class PinnedCorpusTests(unittest.TestCase):
             pipeline.build([(wiki.importer, snapshot_path)], output, SCHEMA)
         with closing(sqlite3.connect(output)) as built:
             self.assertEqual(built.execute("SELECT COUNT(*) FROM fm_overview").fetchone()[0], 28)
+
+    def test_belgian_programmes_get_stream_candidates_from_the_catalogue(self):
+        wiki = Wiki(self, "BE", pinned(BELGIUM))
+        db, _ = wiki.build()
+        matches = db.execute("""
+            SELECT programme.name, match.radio_browser_uuid, match.notes FROM stream_matches match
+            JOIN programmes programme USING (programme_id) ORDER BY programme.name
+        """).fetchall()
+        self.assertEqual([(name, uuid) for name, uuid, _ in matches],
+                         [("Musiq'3", "00000000-0000-0000-0000-000000000003"),
+                          ("Qmusic", "00000000-0000-0000-0000-000000000001")])
+        self.assertTrue(matches[0][2].startswith("relaxed name match"))
+        self.assertFalse(matches[1][2].startswith("relaxed name match"))
 
     def test_slovenian_articles_build_with_their_own_ecc_prefix(self):
         wiki = Wiki(self, "SI", pinned(SLOVENIA))

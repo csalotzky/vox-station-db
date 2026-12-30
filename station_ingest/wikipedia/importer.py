@@ -11,7 +11,9 @@ from hashlib import sha1
 import json
 from pathlib import Path
 
+from ..matching import import_streams
 from ..normalization import name_key
+from ..radio_browser import radio_catalogue
 from ..snapshots import temporary_sibling
 from ..storage import add_source, validate_fm_sources
 from .config import load_country, load_language, load_settings
@@ -41,7 +43,10 @@ def combine_statuses(statuses):
 
 
 class WikipediaImporter:
-    uses_radio_browser = False
+    """Importer for Wikipedia transmitter articles.
+
+    A country configuration with a "streams" object also matches its programmes to the Radio Browser catalogue.
+    """
 
     def __init__(self, root, country_code, transport=None, cache_root=None):
         root = Path(root)
@@ -54,6 +59,7 @@ class WikipediaImporter:
             raise ValueError(f"{country_code}.json describes {self.country.country_code}")
         self.languages = {category.lang: load_language(base / "languages" / f"{category.lang}.json")
                           for category in self.country.categories}
+        self.uses_radio_browser = self.country.streams is not None
         self.cache = Cache(cache_root or root / self.settings.cache_dir)
         lang = self.country.categories[0].lang
         self.source_urls = {"wikipedia": f"https://{lang}.wikipedia.org/w/api.php"}
@@ -85,7 +91,14 @@ class WikipediaImporter:
             raise ValueError(f"{self.country_code}: only the primary role is wired, not {self.country.role}")
         parsed, report = self.parse(snapshot)
         self.report = report
-        count = Build(db, self.country, report).run(parsed)
+        build = Build(db, self.country, report)
+        count = build.run(parsed)
+        if self.uses_radio_browser:
+            catalogue = snapshot["radio_browser"]
+            programmes = {entry["id"]: {"name": entry["name"], "aliases": list(entry["aliases"].values())}
+                          for entry in build.programmes.values()}
+            import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [],
+                           relaxed_names=self.country.streams.get("relaxed_name"))
         validate_fm_sources(db, self.country_code, count, FM_SOURCE_FIELDS)
         with temporary_sibling(self.report_path) as temporary:
             temporary.write_text(report.render(), encoding="utf-8")

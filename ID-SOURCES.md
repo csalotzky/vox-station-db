@@ -16,7 +16,7 @@ Where each country's official sources give the identifiers the radio matches on:
 | Austria | [RTR frequency register API](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json), [field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · `Analoger Hörfunk`, FM band, `funkst_rds`, [RTR DAB multiplex directory](https://www.rtr.at/medien/service/verzeichnisse/mux/MUX.de.html) | FM: full register (public and private); DAB: 8 multiplexes, partial SId and bitrate coverage | — | FM ✅ · DAB ✅ | FM ✅ · DAB ✅ | FM 59/71 matched, 0 approved<br>DAB 46/72 matched, 0 approved |
 | Azerbaijan | — | — | — | ❌ | ❌ | — |
 | Belarus | — | — | — | ❌ | ❌ | — |
-| Belgium | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Belgien>), the only source (role primary) | ✅ | ✅ | none yet: the Wikipedia importer has no Radio Browser step (0/25) |
+| Belgium | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Belgien>), the only source (role primary) | ✅ | ✅ | FM 18/25 matched, 0 approved (17 exact name, 1 relaxed name) |
 | Bosnia and Herzegovina | — | — | — | ❌ | ❌ | — |
 | Bulgaria | — | — | — | ❌ | ❌ | — |
 | Croatia | — | — | — | ❌ | ❌ | — |
@@ -62,7 +62,7 @@ Where each country's official sources give the identifiers the radio matches on:
 | United Kingdom | [Ofcom TxParams VHF CSV](https://www.ofcom.org.uk/tv-radio-and-on-demand/coverage-and-transmitters/radio-tech-parameters) · PI code, switched PI | Full register (on-air FM transmitters) | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_the_United_Kingdom>) | ❌ | ❌ | — |
 | Vatican City | — | — | — | ❌ | ❌ | — |
 
-The Wikipedia importer (`station_ingest/wikipedia`) expands a category and its subcategories, caches each article revision and reads the transmitter tables; it is registered only for Belgium so far (`python -m station_ingest fetch --country BE`). The other Wikipedia links are entry points only. [Wikipedia contributors](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The Wikipedia importer (`station_ingest/wikipedia`) expands a category and its subcategories, caches each article revision and reads the transmitter tables; it is registered only for Belgium so far (`python -m station_ingest fetch --country BE`). A country configuration with a `streams` object also matches the programmes to the Radio Browser catalogue; Belgium does. The other Wikipedia links are entry points only. [Wikipedia contributors](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Run `python -m station_ingest fetch --country DE --country CH --country EE` to cache the sources. Build each country separately to write its SQLite file under `.cache/`. Switzerland and Estonia use the PDF dependency from `requirements-pdf.txt`.
 
@@ -116,7 +116,7 @@ Offline build of the saved snapshots, 2026-12-30. Unit: programmes, FM transmiss
 | Lithuania | 46 | 342 | 342 | 46 | — | E2 |
 | United States | 11161 facilities | 11161 | 11161 | 11011 | — | A0 |
 
-Belgium comes from Wikipedia tables only: 17 of its 28 transmissions have no PI because the tables do not list one, and 6 of the 12 cached articles contain no FM number. Programme names are table labels, not matched to Radio Browser.
+Belgium comes from Wikipedia tables only: 17 of its 28 transmissions have no PI because the tables do not list one, and 6 of the 12 cached articles contain no FM number. Programme rows are table labels (25 rows, 23 names); 18 have a Radio Browser candidate. Of the 9 distinct (ECC, PI) pairs, 6 reach the radio file.
 
 Estonia, Finland and Switzerland are not counted here: their builds need the optional PDF dependency, which was not installed for this overview.
 
