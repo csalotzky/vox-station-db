@@ -8,7 +8,7 @@ See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching,
 
 ## Database viewer
 
-The [static viewer](docs/index.html) opens a local SQLite file in the browser. Choose a table and use the country, PI, and verification filters where supported. The viewer keeps the database file in the browser.
+The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/vox-station-db.sqlite` automatically. The file contains the empty [station schema](schema.sql) until a dataset is published. Choose a table and use the country, PI, and verification filters where supported. The [local file mode](https://csalotzky.github.io/vox-station-db/?local=1) keeps your SQLite file in the browser.
 
 In the repository's GitHub Pages settings, select **Deploy from a branch**, then **main** and **/docs**. The viewer bundles [sql.js 1.17.0](https://github.com/sql-js/sql.js/releases/tag/v1.17.0) under its [MIT licence](docs/vendor/sql.js/LICENSE).
 

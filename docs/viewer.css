@@ -47,6 +47,8 @@ p { margin: .4rem 0 0; }
   font-weight: 600;
 }
 
+.file-picker[hidden] { display: none; }
+
 .filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));

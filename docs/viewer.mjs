@@ -88,9 +88,10 @@ function renderPage() {
     results.tBodies[0].replaceChildren(body);
     results.hidden = false;
     tableScroll.scrollTop = 0;
+    const filtered = countrySelect.value || pi !== null || verificationSelect.value;
     resultStatus.textContent = total
       ? `${offset + 1}–${offset + rows.length} of ${total.toLocaleString()} rows`
-      : 'No matching rows.';
+      : (filtered ? 'No matching rows.' : 'No rows in this table.');
     previous.disabled = offset === 0;
     next.disabled = offset + pageSize >= total;
   } catch (error) {
@@ -135,17 +136,14 @@ function selectTable() {
   }
 }
 
-fileInput.addEventListener('change', async () => {
-  const [file] = fileInput.files;
-  if (!file) return;
-
+async function loadDatabase(label, readBytes) {
   setError();
   const previousStatus = fileStatus.textContent;
-  fileStatus.textContent = `Opening ${file.name}…`;
+  fileStatus.textContent = `Opening ${label}…`;
   fileInput.disabled = true;
   let loadedDatabase;
   try {
-    const bytes = new Uint8Array(await file.arrayBuffer());
+    const bytes = new Uint8Array(await readBytes());
     const header = new TextDecoder().decode(bytes.subarray(0, 16));
     if (header !== 'SQLite format 3\0') throw new Error('Choose a valid SQLite database file.');
 
@@ -163,19 +161,35 @@ fileInput.addEventListener('change', async () => {
     db = loadedDatabase;
     loadedDatabase = undefined;
     tables = loadedTables;
-    fileStatus.textContent = file.name;
+    fileStatus.textContent = label;
     fillSelect(tableSelect, tables, 'Select a table');
     tableSelect.value = tables.find(name => name === 'fm_transmissions') ?? tables[0] ?? '';
     selectTable();
   } catch (error) {
     loadedDatabase?.close();
     fileStatus.textContent = previousStatus;
-    setError(`Could not open ${file.name}. ${error.message}`);
+    setError(`Could not open ${label}. ${error.message}`);
+    if (!db) clearResults('Database unavailable.');
   } finally {
     fileInput.value = '';
     fileInput.disabled = false;
   }
-});
+}
+
+if (new URLSearchParams(location.search).get('local') === '1') {
+  fileInput.closest('.file-picker').hidden = false;
+  fileStatus.textContent = 'Open a local SQLite file to browse its tables.';
+  fileInput.addEventListener('change', () => {
+    const [file] = fileInput.files;
+    if (file) void loadDatabase(file.name, () => file.arrayBuffer());
+  });
+} else {
+  void loadDatabase('Published database', async () => {
+    const response = await fetch(new URL('./vox-station-db.sqlite', import.meta.url));
+    if (!response.ok) throw new Error(`Download returned HTTP ${response.status}.`);
+    return response.arrayBuffer();
+  });
+}
 
 tableSelect.addEventListener('change', selectTable);
 for (const [control, event] of [[countrySelect, 'change'], [piInput, 'input'], [verificationSelect, 'change']]) {
