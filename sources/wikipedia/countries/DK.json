@@ -2,6 +2,7 @@
   "country_code": "DK",
   "role": "fill_fields",
   "comment": "The Danish frequency register has no PI and names only licence holders, so Wikipedia fills the PI, the station name and missing values for transmissions it matches exactly. Every PI from Wikipedia stays unverified.",
+  "streams": {"shared_pi": {"generic_words": ["radio", "fm", "dr"]}},
   "categories": [
     {"lang": "de", "title": "Kategorie:Sendeanlage in Dänemark", "depth": 1}
   ],

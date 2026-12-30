@@ -99,7 +99,8 @@ class WikipediaImporter:
             programmes = {entry["id"]: {"name": entry["name"], "aliases": list(entry["aliases"].values())}
                           for entry in build.programmes.values()}
             import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [],
-                           relaxed_names=self.country.streams.get("relaxed_name"))
+                           relaxed_names=self.country.streams.get("relaxed_name"),
+                           shared_pi=self.country.streams.get("shared_pi"))
         validate_fm_sources(db, self.country_code, count, FM_SOURCE_FIELDS)
         with temporary_sibling(self.report_path) as temporary:
             temporary.write_text(report.render(), encoding="utf-8")

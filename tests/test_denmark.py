@@ -78,6 +78,24 @@ class DenmarkTests(unittest.TestCase):
         notes = adapter.wikipedia.report_path.read_text(encoding="utf-8")
         self.assertIn("Sender Test", notes)
 
+    def test_only_programmes_named_from_wikipedia_get_stream_candidates(self):
+        root = Path(__file__).resolve().parents[1]
+        adapter = DenmarkImporter(root)
+        wiki = Wiki(self, "DK")
+        wiki.add("Sender Test", ukw_page(["94,3", "Qmusic", "", "9619", "", "20", "V"]), qid="Q1", lat=55.1, lon=14.7)
+        adapter.wikipedia = wiki.importer
+        snapshot = {"register": self.register(("H1 - 1", "Qmusic", "94,3", "POINT (14.7 55.1)"),
+                                              ("H2 - 1", "Qmusic", "95,3", "POINT (15.7 55.1)")), **wiki.snapshot()}
+        self.assertTrue(adapter.uses_radio_browser)
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.executescript((root / "schema.sql").read_text(encoding="utf-8"))
+            adapter.populate(db, snapshot)
+            matched = db.execute("""
+                SELECT programme.name, match.radio_browser_uuid FROM stream_matches AS match
+                JOIN programmes AS programme USING (programme_id)
+            """).fetchall()
+        self.assertEqual(matched, [("Qmusic", "00000000-0000-0000-0000-000000000001")])
+
     def test_register_alone_still_builds_without_wikipedia(self):
         root = Path(__file__).resolve().parents[1]
         adapter = DenmarkImporter(root)

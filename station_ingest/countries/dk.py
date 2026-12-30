@@ -203,7 +203,8 @@ class DenmarkImporter:
                           for entry in used.values()}
             catalogue = snapshot["radio_browser"]
             import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, "DK"), [],
-                           relaxed_names=self.wikipedia.country.streams.get("relaxed_name"))
+                           relaxed_names=self.wikipedia.country.streams.get("relaxed_name"),
+                           shared_pi=self.wikipedia.country.streams.get("shared_pi"))
         with temporary_sibling(self.wikipedia.report_path) as temporary:
             temporary.write_text(report.render(), encoding="utf-8")
         print(f"Wikipedia DK: {report.imported['Wikipedia rows matched']} official transmissions matched, "
