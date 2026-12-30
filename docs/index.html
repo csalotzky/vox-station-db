@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VOX Station DB Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script defer src="vendor/sql.js/sql-wasm.js"></script>
+  <script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>VOX Station DB Viewer</h1>
+        <p id="file-status" role="status">Open a local SQLite file to browse its tables.</p>
+        <p id="error" role="alert" hidden></p>
+      </div>
+      <div class="file-picker">
+        <label for="database">SQLite file</label>
+        <input id="database" type="file" accept=".sqlite,.sqlite3,.db,application/vnd.sqlite3">
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Table filters">
+      <label>Table
+        <select id="table" disabled></select>
+      </label>
+      <label>Country
+        <select id="country" disabled></select>
+      </label>
+      <label>PI (hex)
+        <input id="pi" type="text" maxlength="6" placeholder="All" autocomplete="off" spellcheck="false" aria-describedby="pi-help" disabled>
+        <span id="pi-help" class="field-help"></span>
+      </label>
+      <label><span id="verification-label">Verification</span>
+        <select id="verification" disabled></select>
+      </label>
+    </section>
+
+    <section class="results" aria-label="Table results">
+      <div class="results-bar">
+        <p id="result-status" role="status">No table selected.</p>
+        <div class="pagination">
+          <button id="previous" type="button" disabled>Previous</button>
+          <button id="next" type="button" disabled>Next</button>
+        </div>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Table data">
+        <table id="results-table" hidden>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,194 @@
+import { cellText, listTables, openTable, pageSize, parsePi, sourceLink } from './viewer-data.mjs';
+
+const fileInput = document.querySelector('#database');
+const fileStatus = document.querySelector('#file-status');
+const errorMessage = document.querySelector('#error');
+const tableSelect = document.querySelector('#table');
+const countrySelect = document.querySelector('#country');
+const piInput = document.querySelector('#pi');
+const piHelp = document.querySelector('#pi-help');
+const verificationSelect = document.querySelector('#verification');
+const verificationLabel = document.querySelector('#verification-label');
+const resultStatus = document.querySelector('#result-status');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const results = document.querySelector('#results-table');
+const tableScroll = document.querySelector('.table-scroll');
+
+let sqlitePromise;
+let db;
+let tables = [];
+let table;
+let offset = 0;
+
+function setError(message = '') {
+  errorMessage.textContent = message;
+  errorMessage.hidden = !message;
+}
+
+function fillSelect(select, values, placeholder) {
+  select.replaceChildren(new Option(placeholder, ''), ...values.map(value => new Option(value, value)));
+  select.disabled = values.length === 0;
+}
+
+function clearResults(message) {
+  resultStatus.textContent = message;
+  results.tBodies[0].replaceChildren();
+  results.hidden = true;
+  previous.disabled = true;
+  next.disabled = true;
+}
+
+function renderPage() {
+  if (!table) {
+    clearResults('No table selected.');
+    return;
+  }
+
+  let pi;
+  try {
+    pi = parsePi(piInput.value);
+    piHelp.textContent = '';
+    piInput.removeAttribute('aria-invalid');
+  } catch (error) {
+    piHelp.textContent = error.message;
+    piInput.setAttribute('aria-invalid', 'true');
+    clearResults('Invalid PI filter.');
+    return;
+  }
+
+  try {
+    const { rows, total } = table.readPage({
+      country: countrySelect.value,
+      pi,
+      verification: verificationSelect.value,
+    }, offset);
+
+    const body = document.createDocumentFragment();
+    for (const row of rows) {
+      const tr = document.createElement('tr');
+      row.forEach((value, index) => {
+        const td = tr.insertCell();
+        const label = cellText(table.columns[index], value);
+        const href = sourceLink(value);
+        if (href) {
+          const link = document.createElement('a');
+          link.href = href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = label;
+          td.append(link);
+        } else {
+          td.textContent = label;
+        }
+      });
+      body.append(tr);
+    }
+
+    results.tBodies[0].replaceChildren(body);
+    results.hidden = false;
+    tableScroll.scrollTop = 0;
+    resultStatus.textContent = total
+      ? `${offset + 1}–${offset + rows.length} of ${total.toLocaleString()} rows`
+      : 'No matching rows.';
+    previous.disabled = offset === 0;
+    next.disabled = offset + pageSize >= total;
+  } catch (error) {
+    clearResults(`Unable to read rows. ${error.message}`);
+  }
+}
+
+function selectTable() {
+  table = undefined;
+  offset = 0;
+  fillSelect(countrySelect, [], 'All');
+  fillSelect(verificationSelect, [], 'All');
+  verificationLabel.textContent = 'Verification';
+  piInput.value = '';
+  piInput.disabled = true;
+  piHelp.textContent = '';
+  piInput.removeAttribute('aria-invalid');
+
+  if (!tableSelect.value) {
+    clearResults(tables.length ? 'No table selected.' : 'This database has no tables.');
+    return;
+  }
+
+  try {
+    table = openTable(db, tableSelect.value, tables);
+    fillSelect(countrySelect, table.countries, 'All');
+    fillSelect(verificationSelect, table.verificationStates, 'All');
+    verificationLabel.textContent = table.verificationLabel;
+    piInput.disabled = !table.hasPi;
+
+    const head = document.createElement('tr');
+    for (const column of table.columns) {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = column;
+      head.append(th);
+    }
+    results.tHead.replaceChildren(head);
+    renderPage();
+  } catch (error) {
+    clearResults(`Unable to open table. ${error.message}`);
+  }
+}
+
+fileInput.addEventListener('change', async () => {
+  const [file] = fileInput.files;
+  if (!file) return;
+
+  setError();
+  const previousStatus = fileStatus.textContent;
+  fileStatus.textContent = `Opening ${file.name}…`;
+  fileInput.disabled = true;
+  let loadedDatabase;
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const header = new TextDecoder().decode(bytes.subarray(0, 16));
+    if (header !== 'SQLite format 3\0') throw new Error('Choose a valid SQLite database file.');
+
+    const SQL = await (sqlitePromise ??= window.initSqlJs({
+      locateFile: filename => new URL(`./vendor/sql.js/${filename}`, import.meta.url).href,
+    }).catch(error => {
+      sqlitePromise = undefined;
+      throw error;
+    }));
+    loadedDatabase = new SQL.Database(bytes);
+    loadedDatabase.run('PRAGMA trusted_schema = OFF; PRAGMA query_only = ON;');
+    const loadedTables = listTables(loadedDatabase);
+
+    db?.close();
+    db = loadedDatabase;
+    loadedDatabase = undefined;
+    tables = loadedTables;
+    fileStatus.textContent = file.name;
+    fillSelect(tableSelect, tables, 'Select a table');
+    tableSelect.value = tables.find(name => name === 'fm_transmissions') ?? tables[0] ?? '';
+    selectTable();
+  } catch (error) {
+    loadedDatabase?.close();
+    fileStatus.textContent = previousStatus;
+    setError(`Could not open ${file.name}. ${error.message}`);
+  } finally {
+    fileInput.value = '';
+    fileInput.disabled = false;
+  }
+});
+
+tableSelect.addEventListener('change', selectTable);
+for (const [control, event] of [[countrySelect, 'change'], [piInput, 'input'], [verificationSelect, 'change']]) {
+  control.addEventListener(event, () => {
+    offset = 0;
+    renderPage();
+  });
+}
+previous.addEventListener('click', () => {
+  offset = Math.max(0, offset - pageSize);
+  renderPage();
+});
+next.addEventListener('click', () => {
+  offset += pageSize;
+  renderPage();
+});

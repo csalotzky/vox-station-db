@@ -4,6 +4,14 @@ A small table that tells a VOX radio which [Radio Browser](https://www.radio-bro
 
 Status: the layout below is designed, nothing is implemented yet.
 
+See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching, and the data retained for DX.
+
+## Database viewer
+
+The [static viewer](docs/index.html) opens a local SQLite file in the browser. Choose a table and use the country, PI, and verification filters where supported. The viewer keeps the database file in the browser.
+
+In the repository's GitHub Pages settings, select **Deploy from a branch**, then **main** and **/docs**. The viewer bundles [sql.js 1.17.0](https://github.com/sql-js/sql.js/releases/tag/v1.17.0) under its [MIT licence](docs/vendor/sql.js/LICENSE).
+
 ## Use in the radio
 
 - The file is at most 512 KB (524288 bytes, room for 26213 rows) and is stored in flash as it is.
