@@ -65,6 +65,6 @@ typedef struct              // 20 bytes, sorted by ecc, then code
 
 Run `python scripts/export_radio.py` after the database has changed, then commit `vox-station-db.bin`. It takes every FM transmission with a PI and a stream match that is not rejected, approved matches first, and reads the file back before it writes it. `data_version` is the day of the export (`--version` sets another one); the radio downloads only a newer one.
 
-The table has no DAB rows yet, the database holds FM only.
+The Austria adapter imports FM and DAB+ with the same fetch and build commands. The local build includes the current DAB lineup and exports audio services with a sourced 16-bit SId, an ECC and a stream match. The published database is an earlier FM snapshot.
 
 Not decided: the licence of the data.

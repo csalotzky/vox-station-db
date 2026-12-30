@@ -115,3 +115,44 @@ FROM fm_overview AS fm
 JOIN fm_transmissions AS transmission USING (transmission_id)
 JOIN programmes AS programme USING (programme_id)
 LEFT JOIN stream_matches AS match USING (programme_id);
+
+CREATE TABLE dab_ensembles (
+    ensemble_id TEXT PRIMARY KEY NOT NULL,
+    country_code TEXT NOT NULL,
+    name TEXT NOT NULL,
+    operator TEXT,
+    eid INTEGER CHECK (eid BETWEEN 1 AND 65535)
+);
+
+CREATE TABLE dab_transmitters (
+    transmitter_id TEXT PRIMARY KEY NOT NULL,
+    ensemble_id TEXT NOT NULL REFERENCES dab_ensembles,
+    site_id TEXT NOT NULL REFERENCES transmitter_sites,
+    channel TEXT NOT NULL,
+    frequency_hz INTEGER NOT NULL,
+    erp_max_w REAL,
+    polarization TEXT,
+    UNIQUE (ensemble_id, site_id, channel)
+);
+
+CREATE TABLE dab_services (
+    service_id TEXT PRIMARY KEY NOT NULL,
+    ensemble_id TEXT NOT NULL REFERENCES dab_ensembles,
+    programme_id TEXT REFERENCES programmes,
+    name TEXT NOT NULL,
+    operator TEXT,
+    service_type TEXT NOT NULL CHECK (service_type IN ('audio', 'data')),
+    sid INTEGER,
+    ecc INTEGER CHECK (ecc BETWEEN 0 AND 255),
+    bitrate_kbps INTEGER CHECK (bitrate_kbps > 0),
+    additional_services TEXT,
+    CHECK ((service_type = 'audio' AND programme_id IS NOT NULL AND (sid IS NULL OR sid BETWEEN 1 AND 65535))
+        OR (service_type = 'data' AND programme_id IS NULL AND (sid IS NULL OR sid BETWEEN 65536 AND 4294967295)))
+);
+
+CREATE VIEW dab_overview AS
+SELECT ensemble.country_code, ensemble.name AS ensemble, ensemble.eid,
+       service.service_id, service.programme_id, service.name, service.operator,
+       service.service_type, service.sid, service.ecc, service.bitrate_kbps, service.additional_services
+FROM dab_services AS service
+JOIN dab_ensembles AS ensemble USING (ensemble_id);

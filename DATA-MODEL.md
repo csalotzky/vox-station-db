@@ -6,7 +6,7 @@ The first release maps FM RDS `(ECC, PI)` to Radio Browser station UUIDs. The bu
 
 | Data | Format |
 | --- | --- |
-| Source lists | Keep country-specific Wikipedia URL CSVs in `sources/wikipedia/` and official source links in [PI-SOURCES.md](PI-SOURCES.md). |
+| Source lists | Keep official sources and direct Wikipedia category links in [PI-SOURCES.md](PI-SOURCES.md). |
 | Imported and normalized records | Build a single SQLite database locally. It supports joins across programmes, frequencies, sites, and UUIDs. Country codes allow country-level imports and exports. |
 | Curated Radio Browser matches | Keep `stream_matches` and any `fm_lookup_preferences` as CSVs in Git. Preserve stable programme IDs so a reimport can reuse approved and rejected matches. |
 | Radio release | Export the lookup rows as CSV for the generator, then publish the compact binary described in the [README](README.md). |
@@ -149,3 +149,17 @@ For Rádió 7, Radio Browser lists `http://netradio.radio7.hu:8300/stream.mp3`. 
 Keep each frequency and site association even when many transmitters share the same PI. A future receiver can use the tuned frequency, PI, and ECC to find candidate transmitters. Given the receiver location and the site coordinates, it can calculate distance and bearing. ERP, polarization, and antenna height are available for ranking when the source supplies them. A later extension can store antenna radiation patterns per transmission.
 
 Several transmitters can share all three lookup values. The DX view should retain those candidates and their evidence. Distance and power can inform the ranking, especially when the receiver has a location fix.
+
+## DAB+
+
+| Table | Fields |
+| --- | --- |
+| dab_ensembles | ensemble_id, country_code, name, operator, eid |
+| dab_transmitters | transmitter_id, ensemble_id, site_id, channel, frequency_hz, erp_max_w, polarization |
+| dab_services | service_id, ensemble_id, programme_id, name, operator, service_type, sid, ecc, bitrate_kbps, additional_services |
+
+The internal ensemble key links services to all multiplex transmitters. The optional broadcast EId must come from an explicit source. Sites use the shared transmitter table, including its coordinates. ERP is stored in watts and frequencies in hertz. The service table stores audio SIds as 16-bit values and standalone data SIds as 32-bit values. The additional services field holds JSON with the source's PAD and other service indicators. Missing source values remain NULL. Field provenance is in record_sources.
+
+FM and DAB reuse a programme when the official programme name and broadcaster agree or a reviewed name mapping identifies the same feed. Regional variants keep distinct programmes. Both technologies use the programme's stream_matches records and their existing review states.
+
+The radio export includes audio only, with a sourced 16-bit SId, ECC and an eligible stream match. When FM and DAB share an ECC, code and UUID, the binary uses both source bits on one row.

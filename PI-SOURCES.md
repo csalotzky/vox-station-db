@@ -4,67 +4,71 @@
 
 **Full register** covers all FM transmitters in the stated licensing or on-air register. Individual entries may lack PI. **Partial** covers a subset of services. **Unconfirmed** means completeness is unknown. — means no source is listed.
 
-| Country | Official sources | Official FM coverage | Wikipedia CSVs |
-| --- | --- | --- | --- |
-| Albania | — | — | — |
-| Andorra | — | — | — |
-| Armenia | — | — | — |
-| Austria | [RTR frequency register API](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json), [field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · `Analoger Hörfunk`, FM band, `funkst_rds` | Full register (public and private FM assignments) | [AT.csv](sources/wikipedia/AT.csv) |
-| Azerbaijan | — | — | — |
-| Belarus | — | — | — |
-| Belgium | — | — | [BE.csv](sources/wikipedia/BE.csv) |
-| Bosnia and Herzegovina | — | — | — |
-| Bulgaria | — | — | — |
-| Croatia | — | — | — |
-| Cyprus | — | — | — |
-| Czechia | [ČTÚ radio transmitters catalogue](https://data.ctu.gov.cz/dataset/rozhlasove-vysilace/resource/1a58715c-6968-4226-84c9-8fad635fe99e), [CSV export](https://data.ctu.gov.cz/sites/default/files/imports/import_rozhlas/prehled_rozhlasovych_kmitoctu.csv), [extended dataset](https://data.ctu.gov.cz/dataset/vyzarovaci-diagramy-anten-vydanych-individualnich-opravneni-rozhlasovych-televiznich) · `FM Final Lic`, `PI KÓD RDS` | Full register (licensed FM transmitters) | [CZ.csv](sources/wikipedia/CZ.csv) |
-| Denmark | [SLKS local FM PI registry (XLSX)](https://slks.dk/fileadmin/user_upload/0_SLKS/Dokumenter/Medier/Radio/2017/kommerciel_radio/Udbud_af_kommerciel_lokalradio/Lister/PIkoder20171219.xlsx) · assigned PI code ranges by network (2017) | Partial (local commercial FM networks) | [DK.csv](sources/wikipedia/DK.csv) |
-| Estonia | [TTJA FM register](https://ttja.ee/sites/default/files/documents/2025-07/FMraadio_2025.07.04.pdf), [TTJA measurements](https://ttja.ee/sites/default/files/documents/2026-08/Lisa%204-%20MENETLUSTOIMINGU%20PROTOKOLL%20Paldiski-Pakri%20FM-DAB%20ringh%C3%A4%C3%A4ling%20m%C3%B5%C3%B5tmised%2005.02.26.pdf) · [reviewed observations](sources/ee-ttja-measurements.csv) | Partial (four observed PI and frequency pairs) | [EE.csv](sources/wikipedia/EE.csv) |
-| Finland | [Digita Yle FM PI and PS codes (PDF)](https://www.digita.fi/app/uploads/2025/01/Yleisradion-radiokanavien-kayttamat-PI-ja-PS-koodit.pdf) | Partial (Yle public-service FM only) | [FI.csv](sources/wikipedia/FI.csv) |
-| France | [Arcom FM transmitter lists](https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios), [CSA RDS allocations](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000018681709), [Arcom ici allocations](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050853640), [JORF XML downloads](https://www.data.gouv.fr/datasets/jorf-les-donnees-de-ledition-lois-et-decrets-du-journal-officiel) | Partial (national services, the ici network and selected local allocations) | [FR.csv](sources/wikipedia/FR.csv) |
-| Georgia | — | — | [GE.csv](sources/wikipedia/GE.csv) |
-| Germany | [Public Value Audio](https://www.die-medienanstalten.de/aufgaben/vielfaltssicherung/public-value/) · [V3 workbook](https://www.die-medienanstalten.de/fileadmin/user_upload/die_medienanstalten/Aufgaben/Vielfaltssicherung/Public_Value/Listungen_2026/Gesamtdokument_Public_Value_Audio_V3.xlsx), 27 November 2026 | Partial (listed Public Value FM services with unambiguous PI and frequency rows) | [DE.csv](sources/wikipedia/DE.csv) |
-| Greece | — | — | [GR.csv](sources/wikipedia/GR.csv) · general tower category |
-| Hungary | NMHH FM transmitter HTML tables with PI codes · [national public service](https://nmhh.hu/cikk/185578/URHFM_radioallomasok__orszagos_kozszolgalati_halozatok), [national commercial](https://nmhh.hu/cikk/196119/URHFM_radioallomasok__orszagos_kereskedelmi_halozat), [regional](https://nmhh.hu/cikk/185577/URHFM_radioallomasok__korzeti), [local](https://nmhh.hu/cikk/183544/URHFM_radioallomasok__helyi), [small community](https://nmhh.hu/cikk/185576/URHFM_radioallomasok__kiskozossegi) | Full register across the five lists (each covers the category named in its link) | [HU.csv](sources/wikipedia/HU.csv) |
-| Iceland | — | — | [IS.csv](sources/wikipedia/IS.csv) · general tower category |
-| Ireland | [ComReg Radio Broadcast Technical Parameters (XLSX)](https://www.comreg.ie/media/2023/09/Broadcast-Technical-Parameters.xlsx) · RTÉ Band II, `RDS Hex:Title` | Partial (RTÉ public-service FM only) | [IE.csv](sources/wikipedia/IE.csv) |
-| Italy | — | — | [IT.csv](sources/wikipedia/IT.csv) |
-| Kazakhstan | — | — | [KZ.csv](sources/wikipedia/KZ.csv) |
-| Kosovo | — | — | [XK.csv](sources/wikipedia/XK.csv) · category pending |
-| Latvia | — | — | [LV.csv](sources/wikipedia/LV.csv) · general tower category |
-| Liechtenstein | — | — | [LI.csv](sources/wikipedia/LI.csv) |
-| Lithuania | [RRT FM frequency register](https://rrt.lt/veiklos-sritys/elektroniniai-rysiai/radijo-spektras/radijas-ir-televizija) · `RDS PI kodas` | Full register (planned and assigned FM frequencies) | [LT.csv](sources/wikipedia/LT.csv) |
-| Luxembourg | — | — | [LU.csv](sources/wikipedia/LU.csv) |
-| Malta | — | — | [MT.csv](sources/wikipedia/MT.csv) · general tower category |
-| Moldova | — | — | [MD.csv](sources/wikipedia/MD.csv) |
-| Monaco | — | — | [MC.csv](sources/wikipedia/MC.csv) · category pending |
-| Montenegro | — | — | [ME.csv](sources/wikipedia/ME.csv) · category pending |
-| Netherlands | — | — | [NL.csv](sources/wikipedia/NL.csv) |
-| North Macedonia | — | — | [MK.csv](sources/wikipedia/MK.csv) · category pending |
-| Norway | — | — | [NO.csv](sources/wikipedia/NO.csv) |
-| Poland | — | — | [PL.csv](sources/wikipedia/PL.csv) |
-| Portugal | — | — | [PT.csv](sources/wikipedia/PT.csv) · category pending |
-| Romania | — | — | [RO.csv](sources/wikipedia/RO.csv) |
-| Russia | [Russian Radio Academy FM PI registration database](https://radiords.ru/poisk-pi/) | Unconfirmed (registered PI codes) | [RU.csv](sources/wikipedia/RU.csv) |
-| San Marino | — | — | [SM.csv](sources/wikipedia/SM.csv) · category pending |
-| Serbia | — | — | [RS.csv](sources/wikipedia/RS.csv) · general tower category |
-| Slovakia | — | — | [SK.csv](sources/wikipedia/SK.csv) |
-| Slovenia | — | — | [SI.csv](sources/wikipedia/SI.csv) |
-| Spain | — | — | [ES.csv](sources/wikipedia/ES.csv) |
-| Sweden | Teracom FM RDS codes · [original PDF URL](https://www.teracom.se/globalassets/rds-koder-i-det-svenska-fm-natet2.pdf) (404) | Unconfirmed (linked PDF unavailable) | [SE.csv](sources/wikipedia/SE.csv) |
-| Switzerland | [BAKOM licence annexes by date and programme](sources/ch-bakom.json), [current transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json), [broadcaster directory](https://www.bakom.admin.ch/de/informationen-ueber-radio-und-fernsehveranstalter) | Partial (licence sites matched to current FM entries) | [CH.csv](sources/wikipedia/CH.csv) |
-| Türkiye | — | — | [TR.csv](sources/wikipedia/TR.csv) |
-| Ukraine | — | — | [UA.csv](sources/wikipedia/UA.csv) |
-| United Kingdom | [Ofcom TxParams VHF CSV](https://www.ofcom.org.uk/tv-radio-and-on-demand/coverage-and-transmitters/radio-tech-parameters) · PI code, switched PI | Full register (on-air FM transmitters) | [GB.csv](sources/wikipedia/GB.csv) |
-| Vatican City | — | — | — |
+✅ complete · 🟡 partial · ❌ no implementation or no approvals. Counts are distinct programmes per technology from a local offline build of the configured country snapshots. Pending means at least one candidate and no approved UUID. Programmes without candidates are included in the total.
 
-Wikipedia CSVs list article or category URLs. Expand categories recursively, deduplicate articles, and read the FM table's programme and RDS PI columns. [Wikipedia contributors](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+| Country | Official sources | Official coverage | Wikipedia | Fetch | Build | UUID approval |
+| --- | --- | --- | --- | --- | --- | --- |
+| Albania | — | — | — | ❌ | ❌ | ❌ |
+| Andorra | — | — | — | ❌ | ❌ | ❌ |
+| Armenia | — | — | — | ❌ | ❌ | ❌ |
+| Austria | [RTR frequency register API](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json), [field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · `Analoger Hörfunk`, FM band, `funkst_rds`, [RTR DAB multiplex directory](https://www.rtr.at/medien/service/verzeichnisse/mux/MUX.de.html) | FM: full register (public and private); DAB: 8 multiplexes, partial SId and bitrate coverage | — | FM ✅ · DAB ✅ | FM ✅ · DAB ✅ | FM ❌ 0/71 approved, 57 pending<br>DAB ❌ 0/72 approved, 35 pending |
+| Azerbaijan | — | — | — | ❌ | ❌ | ❌ |
+| Belarus | — | — | — | ❌ | ❌ | ❌ |
+| Belgium | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Belgien>) | ❌ | ❌ | ❌ |
+| Bosnia and Herzegovina | — | — | — | ❌ | ❌ | ❌ |
+| Bulgaria | — | — | — | ❌ | ❌ | ❌ |
+| Croatia | — | — | — | ❌ | ❌ | ❌ |
+| Cyprus | — | — | — | ❌ | ❌ | ❌ |
+| Czechia | [ČTÚ radio transmitters catalogue](https://data.ctu.gov.cz/dataset/rozhlasove-vysilace/resource/1a58715c-6968-4226-84c9-8fad635fe99e), [CSV export](https://data.ctu.gov.cz/sites/default/files/imports/import_rozhlas/prehled_rozhlasovych_kmitoctu.csv), [extended dataset](https://data.ctu.gov.cz/dataset/vyzarovaci-diagramy-anten-vydanych-individualnich-opravneni-rozhlasovych-televiznich) · `FM Final Lic`, `PI KÓD RDS` | Full register (licensed FM transmitters) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Tschechien>) | ✅ | ✅ | ❌ 0/93 approved, 57 pending |
+| Denmark | [SLKS local FM PI registry (XLSX)](https://slks.dk/fileadmin/user_upload/0_SLKS/Dokumenter/Medier/Radio/2017/kommerciel_radio/Udbud_af_kommerciel_lokalradio/Lister/PIkoder20171219.xlsx) · assigned PI code ranges by network (2017) | Partial (local commercial FM networks) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_D%C3%A4nemark>) | ❌ | ❌ | ❌ |
+| Estonia | [TTJA FM register](https://ttja.ee/sites/default/files/documents/2025-07/FMraadio_2025.07.04.pdf), [TTJA measurements](https://ttja.ee/sites/default/files/documents/2026-08/Lisa%204-%20MENETLUSTOIMINGU%20PROTOKOLL%20Paldiski-Pakri%20FM-DAB%20ringh%C3%A4%C3%A4ling%20m%C3%B5%C3%B5tmised%2005.02.26.pdf) · [reviewed observations](sources/ee-ttja-measurements.csv) | Partial (four observed PI and frequency pairs) | [en category](<https://en.wikipedia.org/wiki/Category:Communication_towers_in_Estonia>) | ✅ | ✅ | ❌ 0/4 approved, 3 pending |
+| Finland | [Digita Yle FM PI and PS codes (PDF)](https://www.digita.fi/app/uploads/2025/01/Yleisradion-radiokanavien-kayttamat-PI-ja-PS-koodit.pdf) | Partial (Yle public-service FM only) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Finnland>) | ✅ | ✅ | ❌ 0/29 approved, 23 pending |
+| France | [Arcom FM transmitter lists](https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios), [CSA RDS allocations](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000018681709), [Arcom ici allocations](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050853640), [JORF XML downloads](https://www.data.gouv.fr/datasets/jorf-les-donnees-de-ledition-lois-et-decrets-du-journal-officiel) | Partial (national services, the ici network and selected local allocations) | [fr category](<https://fr.wikipedia.org/wiki/Cat%C3%A9gorie:%C3%89metteur_de_radiofr%C3%A9quences_en_France>) | ✅ | ✅ | ❌ 0/72 approved, 63 pending |
+| Georgia | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Communication_towers_in_Georgia_(country)>) | ❌ | ❌ | ❌ |
+| Germany | [Public Value Audio](https://www.die-medienanstalten.de/aufgaben/vielfaltssicherung/public-value/) · [V3 workbook](https://www.die-medienanstalten.de/fileadmin/user_upload/die_medienanstalten/Aufgaben/Vielfaltssicherung/Public_Value/Listungen_2026/Gesamtdokument_Public_Value_Audio_V3.xlsx), 27 November 2026 | Partial (listed Public Value FM services with unambiguous PI and frequency rows) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Deutschland>) | ✅ | ✅ | ❌ 0/273 approved, 218 pending |
+| Greece | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Griechenland>) | ❌ | ❌ | ❌ |
+| Hungary | NMHH FM transmitter HTML tables with PI codes · [national public service](https://nmhh.hu/cikk/185578/URHFM_radioallomasok__orszagos_kozszolgalati_halozatok), [national commercial](https://nmhh.hu/cikk/196119/URHFM_radioallomasok__orszagos_kereskedelmi_halozat), [regional](https://nmhh.hu/cikk/185577/URHFM_radioallomasok__korzeti), [local](https://nmhh.hu/cikk/183544/URHFM_radioallomasok__helyi), [small community](https://nmhh.hu/cikk/185576/URHFM_radioallomasok__kiskozossegi) | Full register across the five lists (each covers the category named in its link) | [hu category](<https://hu.wikipedia.org/wiki/Kateg%C3%B3ria:Magyarorsz%C3%A1g_ad%C3%B3tornyai>) | ✅ | ✅ | 🟡 3/148 approved, 110 pending |
+| Iceland | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Towers_in_Iceland>) | ❌ | ❌ | ❌ |
+| Ireland | [ComReg Radio Broadcast Technical Parameters (XLSX)](https://www.comreg.ie/media/2023/09/Broadcast-Technical-Parameters.xlsx) · RTÉ Band II, `RDS Hex:Title` | Partial (RTÉ public-service FM only) | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_Ireland>) | ✅ | ✅ | ❌ 0/4 approved, 4 pending |
+| Italy | — | — | [it category](<https://it.wikipedia.org/wiki/Categoria:Torri_di_trasmissione_d%27Italia>) | ❌ | ❌ | ❌ |
+| Kazakhstan | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Kasachstan>) | ❌ | ❌ | ❌ |
+| Kosovo | — | — | — | ❌ | ❌ | ❌ |
+| Latvia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Lettland>) | ❌ | ❌ | ❌ |
+| Liechtenstein | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Liechtenstein>) | ❌ | ❌ | ❌ |
+| Lithuania | [RRT FM frequency register](https://rrt.lt/veiklos-sritys/elektroniniai-rysiai/radijo-spektras/radijas-ir-televizija) · `RDS PI kodas` | Full register (planned and assigned FM frequencies) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Litauen>) | ✅ | ✅ | ❌ 0/46 approved, 39 pending |
+| Luxembourg | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Luxemburg>) | ❌ | ❌ | ❌ |
+| Malta | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Towers_in_Malta>) | ❌ | ❌ | ❌ |
+| Moldova | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_Moldova>) | ❌ | ❌ | ❌ |
+| Monaco | — | — | — | ❌ | ❌ | ❌ |
+| Montenegro | — | — | — | ❌ | ❌ | ❌ |
+| Netherlands | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_den_Niederlanden>) | ❌ | ❌ | ❌ |
+| North Macedonia | — | — | — | ❌ | ❌ | ❌ |
+| Norway | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Norwegen>) | ❌ | ❌ | ❌ |
+| Poland | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Polen>) · [pl category](<https://pl.wikipedia.org/wiki/Kategoria:Radiowe_centra_nadawcze_w_Polsce>) | ❌ | ❌ | ❌ |
+| Portugal | — | — | — | ❌ | ❌ | ❌ |
+| Romania | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_Romania>) | ❌ | ❌ | ❌ |
+| Russia | [Russian Radio Academy FM PI registration database](https://radiords.ru/poisk-pi/) | Unconfirmed (registered PI codes) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Russland>) · [ru category](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A2%D0%B5%D0%BB%D0%B5%D0%B1%D0%B0%D1%88%D0%BD%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8>) | ❌ | ❌ | ❌ |
+| San Marino | — | — | — | ❌ | ❌ | ❌ |
+| Serbia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Serbien>) | ❌ | ❌ | ❌ |
+| Slovakia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Slowakei>) | ❌ | ❌ | ❌ |
+| Slovenia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>) | ❌ | ❌ | ❌ |
+| Spain | — | — | [es category](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Torres_de_comunicaciones_de_Espa%C3%B1a>) | ❌ | ❌ | ❌ |
+| Sweden | Teracom FM RDS codes · [original PDF URL](https://www.teracom.se/globalassets/rds-koder-i-det-svenska-fm-natet2.pdf) (404) | Unconfirmed (linked PDF unavailable) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Schweden>) | ❌ | ❌ | ❌ |
+| Switzerland | [BAKOM licence annexes by date and programme](sources/ch-bakom.json), [current transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json), [broadcaster directory](https://www.bakom.admin.ch/de/informationen-ueber-radio-und-fernsehveranstalter) | Partial (licence sites matched to current FM entries) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Schweiz>) | ✅ | ✅ | ❌ 0/12 approved, 10 pending |
+| Türkiye | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_T%C3%BCrkei>) | ❌ | ❌ | ❌ |
+| Ukraine | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Radio_masts_and_towers_in_Ukraine>) | ❌ | ❌ | ❌ |
+| United Kingdom | [Ofcom TxParams VHF CSV](https://www.ofcom.org.uk/tv-radio-and-on-demand/coverage-and-transmitters/radio-tech-parameters) · PI code, switched PI | Full register (on-air FM transmitters) | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_the_United_Kingdom>) | ❌ | ❌ | ❌ |
+| Vatican City | — | — | — | ❌ | ❌ | ❌ |
+
+Wikipedia links are entry points for the future shared grabber, which will expand categories recursively and deduplicate articles. [Wikipedia contributors](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Run `python -m station_ingest fetch --country DE --country CH --country EE` to cache the sources. Build each country separately to write its SQLite file under `.cache/`. Switzerland and Estonia use the PDF dependency from `requirements-pdf.txt`.
 
+- **Austria DAB.** The current RTR directory supplies the lineups, including [MUX I](https://data.rtr.at/api/v2/mux/MUX%20I%20) and [MUX III](https://data.rtr.at/api/v2/mux/MUX%20III%20). The six regional RTR tables supply technical service fields where they match the current lineup. The nationwide entries have no SId or bitrate in the current directory. The frequency register supplies DAB sites, channels and ERP. EId stays empty when absent from the source.
 - **Germany.** The consolidated worksheet identifies the FM areas. The importer reads their regional sheets, which the workbook gives precedence. It keeps a single distinct PI with each listed FM frequency and skips rows with multiple distinct PI codes. Source records cite the regional sheet and row. Sites are unspecified. Workbook redistribution terms remain unconfirmed, so derived data stays in the local build.
 - **Switzerland.** Licence annex pages give historical values. The register match uses programme, frequency, normalized site name and Swiss grid coordinates within 100 m. Current listings require an unambiguous site match. PI remains unverified against present on-air readings. [BAKOM register reuse metadata](https://opendata.swiss/en/dataset/schweizerische-radio-und-fernsehsender) · [Swiss Copyright Act, Article 5](https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/en)
 - **Estonia.** The supplement records four readings reviewed against the TTJA instrument screenshots. Only the listed programme and frequency pairs are assigned PI. The separate TTJA FM register supplies the transmitter site. [Estonian Public Information Act, § 3¹](https://www.riigiteataja.ee/en/akt/522032022002)
+
 
 ## North America
 

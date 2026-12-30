@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADER = struct.Struct("<4sHHIII")  # magic, format, reserved, data_version, row_count, crc32
 ROW = struct.Struct("<BBH16s")      # ecc, sources, code, uuid
 SOURCE_FM = 1
+SOURCE_DAB = 2
 MAX_SIZE = 524288
 
 # The radio takes the first row of a code: reviewed matches go first, then the candidates found by name
@@ -28,9 +29,28 @@ ORDER BY fm.ecc, fm.pi, review, first_rank, match.radio_browser_uuid
 
 
 def read_rows(database):
-    connection = sqlite3.connect(f"file:{database.as_posix()}?mode=ro", uri=True)
+    connection = sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)
     try:
-        return [(ecc, SOURCE_FM, pi, uuid.UUID(station).bytes) for ecc, pi, station, _, _ in connection.execute(QUERY)]
+        combined = {}
+        sources = [(SOURCE_FM, QUERY)]
+        if connection.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'dab_services'").fetchone():
+            sources.append((SOURCE_DAB, """
+                SELECT dab.ecc, dab.sid, match.radio_browser_uuid,
+                       MIN(CASE match.status WHEN 'approved' THEN 0 ELSE 1 END),
+                       MIN(COALESCE(match.rank, 1000000))
+                FROM dab_services AS dab
+                JOIN stream_matches AS match USING (programme_id)
+                WHERE dab.service_type = 'audio' AND dab.sid BETWEEN 1 AND 65535
+                  AND dab.ecc IS NOT NULL AND match.status IN ('approved', 'candidate')
+                GROUP BY dab.ecc, dab.sid, match.radio_browser_uuid
+            """))
+        for flag, query in sources:
+            for ecc, code, station, review, rank in connection.execute(query):
+                flags, old_review, old_rank = combined.get((ecc, code, station), (0, review, rank))
+                combined[ecc, code, station] = (flags | flag, min(review, old_review), min(rank, old_rank))
+        ordered = sorted(combined.items(), key=lambda item: (*item[0][:2], *item[1][1:], item[0][2]))
+        return [(ecc, flags, code, uuid.UUID(station).bytes)
+                for (ecc, code, station), (flags, _, _) in ordered]
     finally:
         connection.close()
 

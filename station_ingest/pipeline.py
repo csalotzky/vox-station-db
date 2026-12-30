@@ -17,7 +17,7 @@ class CountryImporter(Protocol):
     output_path: Path
 
     def check_sources(self, snapshot: dict) -> None:
-        """Check that the configured FM inputs can be parsed before saving them."""
+        """Check that the configured broadcast inputs can be parsed before saving them."""
         ...
 
     def populate(self, db: sqlite3.Connection, snapshot: dict) -> int:
@@ -30,7 +30,7 @@ def fetch(importer: CountryImporter, snapshot_path: Path):
     snapshot["radio_browser"], catalogue_size = fetch_catalogue(importer.country_code)
     importer.check_sources(snapshot)
     write_snapshot(snapshot_path, snapshot)
-    print(f"Cached {len(importer.source_urls)} FM sources and {catalogue_size} Radio Browser records in {snapshot_path}")
+    print(f"Cached {len(importer.source_urls)} broadcast sources and {catalogue_size} Radio Browser records in {snapshot_path}")
 
 
 def build(inputs: list[tuple[CountryImporter, Path]], output: Path, schema: Path):

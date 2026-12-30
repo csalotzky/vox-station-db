@@ -41,5 +41,14 @@
     "Ö2 Vorarlberg": ["ORF Radio Vorarlberg", "Radio Vorarlberg"],
     "Ö2 Wien": ["ORF Radio Wien", "Radio Wien"],
     "Ö3": ["ORF Hitradio Ö3", "Hitradio Ö3"]
+  },
+  "dab_fm_names": {
+    "radio klassik Stephansdom": ["Kirchliche Stiftung Radio Stephansdom", "Klassik Stephansdom", "Kirchliche Stiftung Radio Stephansdom"],
+    "Radio Superfly": ["Superfly Radio GmbH", "Superfly", "Superfly Radio GmbH"],
+    "Antenne Salzburg MUX": ["Antenne Salzburg GmbH", "Antenne Salzburg", "Antenne Salzburg GmbH"],
+    "Life Radio": ["Life Radio GmbH & Co KG", "Life Radio (Oberösterreich)", "Life Radio GmbH & Co.KG."],
+    "Life Radio Tirol": ["Regionalradio Tirol GmbH", "Life Radio (Tirol)", "Regionalradio Tirol GmbH"],
+    "Radio Soundportal (MUX)": ["Soundportal Graz GmbH", "Soundportal", "Soundportal Graz GmbH"],
+    "Radio Grün Weiß (MUX)": ["Radio Grün Weiß GmbH", "Grün Weiß", "Radio Grün Weiß GmbH"]
   }
 }

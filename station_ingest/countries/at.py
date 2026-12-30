@@ -9,12 +9,13 @@ from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
+from . import at_dab
 
 
 FM_TYPE = "Analoger Hörfunk"
 
 
-def register_rows(source):
+def frequency_register(source):
     payload = json.loads(source["content"], parse_float=Decimal)
     if not isinstance(payload, dict) or payload.get("status") != 200:
         raise ValueError(f"RTR returned an unsuccessful response from {source['url']}")
@@ -22,8 +23,14 @@ def register_rows(source):
     total = (payload.get("version") or {}).get("total_rows")
     if not isinstance(rows, list) or not rows or (total is not None and total != len(rows)):
         raise ValueError(f"Incomplete RTR register from {source['url']}")
+    return list(enumerate(rows))
+
+
+def register_rows(source, rows=None):
+    if rows is None:
+        rows = frequency_register(source)
     selected = [
-        (index, row) for index, row in enumerate(rows)
+        (index, row) for index, row in rows
         if row["programm_typ"] == FM_TYPE and Decimal("87.5") <= row["funkst_frequenz"] <= 108
     ]
     if not selected:
@@ -52,16 +59,21 @@ class AustriaImporter:
 
     def __init__(self, root):
         self.config = json.loads((root / "sources/at-rtr.json").read_text(encoding="utf-8"))
-        self.source_urls = {"rtr": self.config["register_url"]}
+        self.source_urls = {"rtr": self.config["register_url"], **at_dab.source_urls()}
         self.snapshot_path = root / ".cache/at-rtr.json"
         self.output_path = root / ".cache/at-rtr.sqlite"
 
     def check_sources(self, snapshot):
-        register_rows(snapshot["rtr"])
+        source = snapshot["rtr"]
+        register = frequency_register(source)
+        register_rows(source, register)
+        list(at_dab.read_muxes({**snapshot, "register_rows": register}))
 
     def populate(self, db, snapshot):
         source = snapshot["rtr"]
-        rows = register_rows(source)
+        register = frequency_register(source)
+        rows = register_rows(source, register)
+        fm_programmes = {}
         catalogue = snapshot["radio_browser"]
         stations = radio_catalogue(catalogue, self.country_code)
         programmes = {}
@@ -75,25 +87,8 @@ class AustriaImporter:
             operators[name].add(operator)
         sites = set()
         pi_patterns = set()
-        for index, row in rows:
-            locator = f"data[{index}], {row['funkst_name']}, {row['funkst_frequenz']} MHz"
-            name, operator = row["programm_liste"], row["veranstalter_name"]
-            programme_id = f"at-programme-{slug(name)}-{slug(operator)}"
-            if programme_id not in programmes:
-                areas = coverage[name, operator]
-                region = min(areas) if len(areas) == 1 else None
-                aliases = self.config["aliases"].get(name, [])
-                programmes[programme_id] = {"name": name, "aliases": aliases}
-                if len(operators[name]) > 1:
-                    programmes[programme_id]["catalogue_states"] = states[name, operator]
-                db.execute("""
-                    INSERT INTO programmes (programme_id, name, country_code, region, aliases)
-                    VALUES (?, ?, 'AT', ?, ?)
-                """, (programme_id, name, region, json.dumps(aliases, ensure_ascii=False)))
-                add_source(db, "programme", programme_id, "name", name, source, f"{locator}, programm_liste")
-                if region:
-                    add_source(db, "programme", programme_id, "region", region, source, f"{locator}, gebiet_name")
 
+        def add_site(row, locator):
             site_name, locality = row["funkst_name"], row["funkst_standort"]
             north, east = row["funkst_nord"], row["funkst_ost"]
             site_key = " ".join((row["funkst_bundesland"], site_name, locality or "", north, east))
@@ -111,6 +106,31 @@ class AustriaImporter:
                     if row[column]:
                         add_source(db, "transmitter_site", site_id, field, row[column], source, f"{locator}, {column}")
                 sites.add(site_id)
+
+            return site_id
+
+        for index, row in rows:
+            locator = f"data[{index}], {row['funkst_name']}, {row['funkst_frequenz']} MHz"
+            name, operator = row["programm_liste"], row["veranstalter_name"]
+            programme_id = f"at-programme-{slug(name)}-{slug(operator)}"
+            fm_programmes[name_key(name), name_key(operator)] = programme_id
+            if programme_id not in programmes:
+                areas = coverage[name, operator]
+                region = min(areas) if len(areas) == 1 else None
+                aliases = self.config["aliases"].get(name, [])
+                programmes[programme_id] = {"name": name, "aliases": aliases}
+                if len(operators[name]) > 1:
+                    programmes[programme_id]["catalogue_states"] = states[name, operator]
+                db.execute("""
+                    INSERT INTO programmes (programme_id, name, country_code, region, aliases)
+                    VALUES (?, ?, 'AT', ?, ?)
+                """, (programme_id, name, region, json.dumps(aliases, ensure_ascii=False)))
+                add_source(db, "programme", programme_id, "name", name, source, f"{locator}, programm_liste")
+                if region:
+                    add_source(db, "programme", programme_id, "region", region, source, f"{locator}, gebiet_name")
+
+            site_id = add_site(row, locator)
+            site_name = row["funkst_name"]
 
             hz = frequency_hz(str(row["funkst_frequenz"]))
             transmission_id = f"{site_id}-{hz}"
@@ -151,6 +171,7 @@ class AustriaImporter:
                 add_source(db, "fm_pi_range", range_id, "pi_pattern", raw_pi, source, f"{locator}, funkst_rds")
                 pi_patterns.add((programme_id, raw_pi))
 
+        at_dab.populate(db, {**snapshot, "register_rows": register}, add_site, programmes, fm_programmes, self.config)
         import_streams(db, programmes, catalogue["url"], stations, [])
         validate_fm_sources(db, self.country_code, len(rows),
                             ("frequency_hz", "erp_max_w", "pi", "polarization", "programme_id", "site_id"))
