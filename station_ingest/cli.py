@@ -14,6 +14,7 @@ from .countries.dk import DenmarkImporter
 from .countries.ee import EstoniaImporter
 from .countries.fi import FinlandImporter
 from .countries.fr import FranceImporter
+from .countries.gb import UnitedKingdomImporter
 from .countries.hu import HungaryImporter
 from .countries.ie import IrelandImporter
 from .countries.lt import LithuaniaImporter
@@ -27,6 +28,7 @@ IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
     "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter, "CH": SwitzerlandImporter,
     "US": UnitedStatesImporter, "FR": FranceImporter, "DE": GermanyImporter, "EE": EstoniaImporter, "DK": DenmarkImporter,
+    "GB": UnitedKingdomImporter,
     "BE": lambda root: WikipediaImporter(root, "BE"),
 }
 
@@ -42,12 +44,17 @@ def main(argv=None):
                         help="country to import; repeat to build one database (default: HU)")
     parser.add_argument("--snapshot", type=Path, help="saved source responses")
     parser.add_argument("--output", type=Path, help="SQLite output for build")
+    parser.add_argument("--ofcom-dir", type=Path, help="directory with the two Ofcom CSVs for GB fetch")
     args = parser.parse_args(argv)
     countries = list(dict.fromkeys(args.country or ["HU"]))
     if args.snapshot and len(countries) > 1:
         parser.error("--snapshot is only available for one country at a time")
+    if args.ofcom_dir and (args.command != "fetch" or countries != ["GB"]):
+        parser.error("--ofcom-dir requires fetch --country GB")
     try:
         importers = [IMPORTERS[country](ROOT) for country in countries]
+        if args.ofcom_dir:
+            importers[0].source_dir = args.ofcom_dir
         inputs = [(importer, args.snapshot or importer.snapshot_path) for importer in importers]
         if args.command == "fetch":
             for importer, snapshot_path in inputs:

@@ -62,7 +62,7 @@ Stream candidates are Radio Browser matches (status candidate or approved); appr
 | Switzerland | [BAKOM licence annexes by date and programme](sources/ch-bakom.json), [current transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json), [broadcaster directory](https://www.bakom.admin.ch/de/informationen-ueber-radio-und-fernsehveranstalter) | Partial (licence sites matched to current FM entries) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Schweiz>) | fill_rows: fetched (all 59 pages), built offline on the earlier BAKOM build; uncommitted | 220 (111 official + 109 added) | 220 (100%) | 52 (13 official, +39) | 55 (12 official, +43) | 37 of 55 (was 10 of 12) | — (not imported) | yes, E1 | Wikipedia part: 4 official transmissions enriched (power), 109 added, 39 listed for review; uncommitted
 | Türkiye | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_T%C3%BCrkei>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
 | Ukraine | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Radio_masts_and_towers_in_Ukraine>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
-| United Kingdom | [Ofcom TxParams VHF CSV](https://www.ofcom.org.uk/tv-radio-and-on-demand/coverage-and-transmitters/radio-tech-parameters) · PI code, switched PI | Full register (on-air FM transmitters) | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_the_United_Kingdom>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
+| United Kingdom | [Ofcom TxParams VHF and DAB CSVs](https://www.ofcom.org.uk/tv-radio-and-on-demand/coverage-and-transmitters/radio-tech-parameters) | Full published on-air FM and DAB register | — | Not needed | 2,091 | 2,054 (98.2%) | 531 | 1,720 across FM/DAB | 677 of 1,720 | 2,360 of 2,360 ensemble/audio service entries | E1 for country digit C | Built from official CSV snapshots; 1,415 DAB transmitters; 291 FM PIs and 414 DAB SIds in the radio export |
 | Vatican City | — | — | — | — | — | — | — | — | — | — | — | not started |
 
 The Wikipedia importer (`station_ingest/wikipedia`) expands a category and its subcategories, caches each article revision and reads the transmitter tables; it is registered only for Belgium so far (`python -m station_ingest fetch --country BE`). A country configuration with a `streams` object also matches the programmes to the Radio Browser catalogue; Belgium does. The other Wikipedia links are entry points only. [Wikipedia contributors](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -147,7 +147,7 @@ Fetched on 2026-12-30: Denmark, Belgium, Estonia, Germany (223 of 380 pages), Fr
 | 27 | Sweden | primary | de: Kategorie:Sendeanlage in Schweden | exists | unknown |
 | 28 | Türkiye | primary | de: Kategorie:Sendeanlage in der Türkei | exists | unknown |
 | 29 | Ukraine | primary | en: Category:Radio masts and towers in Ukraine | exists | unknown |
-| 30 | United Kingdom | primary | en: Category:Transmitter sites in the United Kingdom | exists | unknown |
+| 30 | United Kingdom | not needed | — | — | Ofcom covers FM and DAB |
 
 Italy: the owner found one German article, [Sendeanlage Monte Serra](https://de.wikipedia.org/wiki/Sendeanlage_Monte_Serra), so Italy can start from the German wiki (the Italian dictionary is missing); the owner also found [Sender Gossensass](https://de.wikipedia.org/wiki/Sender_Gossensass), an Italian site that broadcasts Austrian programmes: such rows carry Austrian PIs (nibble A, ECC E0) on Italian ground, so they belong to the Austrian programmes but to an Italian site; how to store them is open. Both pages were fetched on 2026-12-30, see the Italy section. Denmark and Belgium are already fetched. Austria and Estonia need none (see the table). Several categories have subcategories per region (Germany by state); the depth is chosen when the country configuration is written, after one cheap listing request.
 
@@ -249,6 +249,7 @@ Source: ETSI TS 101 756 V2.1.1, page 10, Table 3 (Table 6 on page 12 for the Uni
 | Lithuania | C | E2 | verified |
 | Slovenia | 9 | E4 | verified; corrected from E0 on 2026-12-30; importer not registered yet |
 | Switzerland | 4 | E1 | verified in the table; not built here |
+| United Kingdom | C | E1 | verified against ETSI TS 101 756 Table 3; FM PIs and DAB audio SIds |
 | United States | 1 to 9, A, B, D, E | A0 | matches Table 6; US PIs are normally derived from call letters, so A0 is a formal label only (not shown by the PDF) |
 | Denmark | 9 | E1 | verified against Table 3 (Denmark, Country Id 9); derived only for the PIs Wikipedia supplies |
 | Kazakhstan | D | E3 | verified in the table ("Kazakhstan KAZ E3 D"); no importer |

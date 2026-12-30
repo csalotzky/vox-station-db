@@ -132,3 +132,16 @@ Fetch requests the official Radio/TV CSV export for 87.5–108 MHz and the Germa
 Wideband retransmissions and frequency intervals are excluded. The build records licence holders as provisional labels per assignment until a source identifies each programme. The reviewed links in `sources/dk-slks-links.json` add only SLKS allocation patterns in `fm_pi_ranges`.
 
 Wikipedia has the role `fill_fields` (`sources/wikipedia/countries/DK.json`). A Wikipedia FM row that matches exactly one official transmission (same frequency, site within 2 km) gives it the PI with its ECC (`unverified`, the article revision is the source), the values the register leaves empty (`erp_w`, `polarization`) and the station name, which replaces the licence holder as the programme name (one programme per name and region). A row without a match, with several matches or with a value that differs from the register is listed in `.cache/wikipedia-dk-report.txt` and changes nothing; no transmission is added. The report also says whether each PI fits an SLKS series (`sources/dk-slks-series.json`, the list of revision 20171219: `v` is one hexadecimal digit from 4 to F). Radio Browser matching for the named programmes is enabled by a `streams` object in `DK.json` and is not enabled yet.
+
+### United Kingdom
+
+```sh
+python -m station_ingest fetch --country GB
+python -m station_ingest build --country GB
+```
+
+Fetch saves the Ofcom VHF and DAB CSVs and the GB Radio Browser catalogue in `.cache/gb-ofcom.json`. Build uses that snapshot offline and writes `.cache/gb-ofcom.sqlite`. If Ofcom returns a browser challenge, download both CSVs from the [TxParams page](https://www.ofcom.org.uk/tv-radio-and-on-demand/coverage-and-transmitters/radio-tech-parameters) as `txparamsvhf.csv` and `txparamsdab.csv` in the same folder and run `python -m station_ingest fetch --country GB --ofcom-dir /path/to/folder`.
+
+FM uses the larger of the reported horizontal and vertical ERP values in each in-use and licensed pair. The individual values, grid reference and switched PIs are kept as field evidence. A switched PI requires independent identification of the local opt-out to enter the radio export. DAB stores the supplied EId, audio SIds, standalone data SIds, ERP and site coordinates. TII and aerial height are kept as field evidence. The radio export includes only audio SIds with a stream candidate.
+
+Contains Ofcom data © Ofcom. [Ofcom open data](https://www.ofcom.org.uk/about-ofcom/our-research/opendata).
