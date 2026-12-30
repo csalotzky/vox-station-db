@@ -5,6 +5,7 @@ from pathlib import Path
 import sqlite3
 
 from .countries.at import AustriaImporter
+from .countries.ch import SwitzerlandImporter
 from .countries.cz import CzechiaImporter
 from .countries.fi import FinlandImporter
 from .countries.hu import HungaryImporter
@@ -16,7 +17,7 @@ from .pipeline import build, fetch
 ROOT = Path(__file__).resolve().parents[1]
 IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
-    "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter,
+    "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter, "CH": SwitzerlandImporter,
 }
 
 

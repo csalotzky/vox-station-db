@@ -1,6 +1,6 @@
 # Python ingestion
 
-The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, plus Digita's Finnish Yle and ComReg's Irish RTÉ transmitter tables. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
+The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, plus Digita's Finnish Yle, ComReg's Irish RTÉ and BAKOM's Swiss Sunshine Radio transmitter data. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
 
 ## Run the Hungarian build
 
@@ -33,10 +33,12 @@ python -m station_ingest fetch --country FI
 python -m station_ingest build --country FI
 python -m station_ingest fetch --country IE
 python -m station_ingest build --country IE
-python -m station_ingest build --country HU --country AT --country CZ --country LT --country FI --country IE
+python -m station_ingest fetch --country CH
+python -m station_ingest build --country CH
+python -m station_ingest build --country HU --country AT --country CZ --country LT --country FI --country IE --country CH
 ```
 
-Single-country builds for Austria, Czechia, Lithuania, Finland and Ireland write `.cache/at-rtr.sqlite`, `.cache/cz-ctu.sqlite`, `.cache/lt-rrt.sqlite`, `.cache/fi-digita.sqlite` and `.cache/ie-comreg.sqlite` respectively. The corresponding saved snapshots use the same names with a `.json` extension. The combined build uses the six saved snapshots and updates the database served by the viewer. The PDF dependency is required only for a build or fetch that includes Finland.
+Single-country builds for Austria, Czechia, Lithuania, Finland, Ireland and Switzerland write `.cache/at-rtr.sqlite`, `.cache/cz-ctu.sqlite`, `.cache/lt-rrt.sqlite`, `.cache/fi-digita.sqlite`, `.cache/ie-comreg.sqlite` and `.cache/ch-bakom.sqlite` respectively. The corresponding saved snapshots use the same names with a `.json` extension. The combined build uses the seven saved snapshots and updates the database served by the viewer. Builds and fetches that include Finland or Switzerland require the PDF dependency.
 
 The Austrian importer reads the [RTR JSON register](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json) and selects analogue rows in the FM band. It converts the published maximum ERP to watts and WGS84 coordinates to decimal degrees. Four-digit hexadecimal PIs go into `fm_transmissions.pi`. RTR expressions such as `A9v3FF` are retained in `fm_pi_ranges` and the transmission's source records. Only exact PIs are eligible for VOX lookup. [RTR field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · [RTR guidance on maximum ERP](https://www.rtr.at/medien/service/frequenzbuecher/HinweiseFrequenzbuch.de.html)
 
@@ -47,6 +49,8 @@ The Lithuanian importer reads the [RRT frequency table](https://rrt.lt/veiklos-s
 The Finnish importer reads [Digita's Yle frequency, PI and PS table](https://www.digita.fi/app/uploads/2025/01/Yleisradion-radiokanavien-kayttamat-PI-ja-PS-koodit.pdf), dated 7 January 2025. It reads the PDF grid to preserve empty cells. Regional rows use their own listed PI and PS. The source records retain the corresponding network-wide PI where it differs. The table covers Yle and supplies site names without coordinates or ERP.
 
 The Irish importer reads [ComReg's Radio Broadcast Technical Parameters workbook](https://www.comreg.ie/media/2023/09/Broadcast-Technical-Parameters.xlsx). It imports RTÉ Band II rows and reads PI from `RDS Hex:Title`. It keeps each licensed frequency's coordinates, site elevation, ERP in watts, polarization and antenna height. Source records cite the worksheet row and column.
+
+The Swiss importer matches the regular transmitters in the [2021 Sunshine Radio licence annex](https://rtvdb.ofcomnet.ch/upload/Sunshine%20Radio%20-%20UKW-Funkkonzession%20Stand%2010-02-2021.pdf) against the [BAKOM transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json) by site, coordinates, programme and frequency. The annex supplies the PI and licensed maximum ERP, with a page link for each transmitter. The PI stays `unverified` pending current PI evidence.
 
 ## Build stages
 

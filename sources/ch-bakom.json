@@ -1,0 +1,13 @@
+{
+  "licence_url": "https://rtvdb.ofcomnet.ch/upload/Sunshine%20Radio%20-%20UKW-Funkkonzession%20Stand%2010-02-2021.pdf",
+  "register_url": "https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json",
+  "programme": "Sunshine Radio",
+  "aliases": ["Radio Sunshine", "Sunshine Radio Schweiz", "Sunshine Radio (Switzerland)"],
+  "ecc": {
+    "value": "E1",
+    "pi_prefix": "4",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 3, Switzerland, PI country nibble 4",
+    "retrieved_on": "2026-12-30"
+  }
+}
