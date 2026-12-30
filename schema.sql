@@ -67,6 +67,7 @@ CREATE TABLE stream_matches (
     status TEXT NOT NULL,
     reviewed_on TEXT,
     evidence_url TEXT,
+    stream_url TEXT,
     notes TEXT,
     PRIMARY KEY (programme_id, radio_browser_uuid)
 );
@@ -100,3 +101,15 @@ JOIN record_sources AS source ON
     (source.record_type = 'fm_transmission' AND source.record_id = fm.transmission_id)
     OR (source.record_type = 'programme' AND source.record_id = programme.programme_id)
     OR (source.record_type = 'transmitter_site' AND source.record_id = site.site_id);
+
+CREATE VIEW fm_stream_matches AS
+SELECT fm.programme_name, fm.site_name, fm.country_code, fm.frequency_hz, fm.pi, fm.ecc,
+       match.radio_browser_uuid, COALESCE(match.status, 'unmatched') AS status,
+       match.stream_url,
+       'https://www.radio-browser.info/history/' || match.radio_browser_uuid AS radio_browser_url,
+       COALESCE(match.evidence_url, programme.website_url) AS evidence_url,
+       match.reviewed_on, match.notes
+FROM fm_overview AS fm
+JOIN fm_transmissions AS transmission USING (transmission_id)
+JOIN programmes AS programme USING (programme_id)
+LEFT JOIN stream_matches AS match USING (programme_id);

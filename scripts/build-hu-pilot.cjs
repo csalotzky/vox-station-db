@@ -13,7 +13,41 @@ const registers = {
 const countryTable = 'https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10';
 const publicServiceRegister = nmhh + '/cikk/257356/Kozszolgalati_jegyzek_2026';
 const regionalDecision = nmhh + '/dokumentum/262871/427_2026_fm_4_radio_kft.pdf#page=15';
+const mariaPlayer = 'https://www.mariaradio.hu/MRPlayer.html';
 const retrievedOn = '2026-12-30';
+
+const streamMatches = [
+  {
+    programme: 'kossuth', uuid: '48acbf47-f731-4c22-91b2-385d2fbb76c9', rank: 1,
+    stream: 'https://mr-stream.connectmedia.hu/4736/mr1.mp3',
+    evidence: 'https://mediaklikk.hu/kossuth/',
+    notes: 'Exact match to the primary live URL in the MédiaKlikk player configuration.',
+  },
+  {
+    programme: 'retro', uuid: '98b22cd2-0ec8-4bb1-a5f6-f168de7548b5', rank: 1,
+    stream: 'https://icast.connectmedia.hu/5001/live.mp3',
+    evidence: 'https://www.retroradio.hu/',
+    notes: 'Radio Browser links the official website. The stream response identifies itself as Retro Radio.',
+  },
+  {
+    programme: 'bajai', uuid: '68d7bfb0-bab1-43dd-8501-30c544fbbf29', rank: 1,
+    stream: 'https://s03.diazol.hu:7002/live.mp3',
+    evidence: 'https://bajairadio.hu/elo-adas',
+    notes: 'The stream headers identify Bajai Radio and link bajairadio.hu.',
+  },
+  {
+    programme: 'radio-7', uuid: '9629f94a-0601-11e8-ae97-52543be04c81',
+    stream: 'http://netradio.radio7.hu:8300/stream.mp3',
+    evidence: 'https://www.radio7.hu/',
+    notes: 'The Radio Browser stream uses a Radio 7 subdomain. The current official player uses https://a9.asurahosting.com/listen/radio7/radio.mp3. The two feeds were not confirmed equivalent.',
+  },
+  {
+    programme: 'maria', uuid: '9627fc3e-0601-11e8-ae97-52543be04c81',
+    stream: 'http://honlap.mariaradio.hu:8000/mr',
+    evidence: mariaPlayer,
+    notes: 'The directory uses the broadcaster’s legacy hostname. The official Budapest player uses https://stream.mariaradio.hu:8000/mr. The two endpoints were not confirmed equivalent.',
+  },
+];
 
 const rows = [
   {
@@ -158,6 +192,18 @@ async function build() {
     source('programme', 'hu-maria-regio', null,
       'Carries its own daily programme from 17:50 to 19:50 and carries Mária Rádió during the other 22 hours.',
       regionalDecision, 'Decision 427/2026, page 15, sections 5.2 and 5.4–5.7');
+    db.run("UPDATE programmes SET website_url = ? WHERE programme_id = 'hu-maria-regio'", [mariaPlayer]);
+    source('programme', 'hu-maria-regio', 'website_url', mariaPlayer, mariaPlayer,
+      'Official player, Zalaegerszeg selector', 'broadcaster', 'reported');
+    source('programme', 'hu-maria-regio', null, 'https://stream.mariaradio.hu:8000/mr_zalaegerszeg',
+      mariaPlayer, 'Official player, Zalaegerszeg selector and stream configuration', 'broadcaster', 'reported');
+    for (const match of streamMatches) {
+      db.run(`INSERT INTO stream_matches (
+        programme_id, radio_browser_uuid, rank, status, reviewed_on, evidence_url, stream_url, notes
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [`hu-${match.programme}`, match.uuid, match.rank ?? null, match.rank ? 'approved' : 'candidate',
+        retrievedOn, match.evidence, match.stream, match.notes]);
+    }
     db.run('COMMIT');
     if (db.exec('PRAGMA foreign_key_check').length) throw new Error('Invalid foreign key');
     writeFileSync(resolve(root, 'docs/vox-station-db.sqlite'), db.export());

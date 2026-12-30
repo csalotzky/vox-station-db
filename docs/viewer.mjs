@@ -14,6 +14,7 @@ const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const results = document.querySelector('#results-table');
 const tableScroll = document.querySelector('.table-scroll');
+const pageParams = new URLSearchParams(location.search);
 
 let sqlitePromise;
 let db;
@@ -163,7 +164,8 @@ async function loadDatabase(label, readBytes) {
     tables = loadedTables;
     fileStatus.textContent = label;
     fillSelect(tableSelect, tables, 'Select a table');
-    tableSelect.value = ['fm_overview', 'fm_transmissions'].find(name => tables.includes(name))
+    tableSelect.value = [pageParams.get('table'), 'fm_overview', 'fm_transmissions']
+      .find(name => tables.includes(name))
       ?? tables[0] ?? '';
     selectTable();
   } catch (error) {
@@ -177,7 +179,7 @@ async function loadDatabase(label, readBytes) {
   }
 }
 
-if (new URLSearchParams(location.search).get('local') === '1') {
+if (pageParams.get('local') === '1') {
   fileInput.closest('.file-picker').hidden = false;
   fileStatus.textContent = 'Open a local SQLite file to browse its tables.';
   fileInput.addEventListener('change', () => {
@@ -186,7 +188,9 @@ if (new URLSearchParams(location.search).get('local') === '1') {
   });
 } else {
   void loadDatabase('Published database', async () => {
-    const response = await fetch(new URL('./vox-station-db.sqlite', import.meta.url));
+    const databaseUrl = new URL('./vox-station-db.sqlite', import.meta.url);
+    databaseUrl.search = new URL(import.meta.url).search;
+    const response = await fetch(databaseUrl, { cache: 'no-store' });
     if (!response.ok) throw new Error(`Download returned HTTP ${response.status}.`);
     return response.arrayBuffer();
   });

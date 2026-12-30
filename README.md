@@ -12,6 +12,8 @@ The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/
 
 The pilot stores published maximum ERP in `erp_max_w` and frequency-plan coordinates as coordinated site locations. The source locators identify the historical reports and plans. For other countries, start with the station register and collect ERP when it is readily available there or in a linked official table. Rebuild the curated pilot with `node scripts/build-hu-pilot.cjs`.
 
+The [FM stream matches](https://csalotzky.github.io/vox-station-db/?table=fm_stream_matches) view shows Radio Browser UUIDs and the review status for each transmission. Mária Rádió Régió has a separate Zalaegerszeg option in the official player, recorded in `fm_transmission_sources`. The pilot found no Radio Browser UUID for that feed.
+
 In the repository's GitHub Pages settings, select **Deploy from a branch**, then **main** and **/docs**. The viewer bundles [sql.js 1.17.0](https://github.com/sql-js/sql.js/releases/tag/v1.17.0) under its [MIT licence](docs/vendor/sql.js/LICENSE).
 
 ## Use in the radio

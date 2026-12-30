@@ -108,6 +108,7 @@ Check whether disagreements come from different dates, regional feeds, or switch
 | `status` | Text | `candidate`, `approved`, or `rejected`. |
 | `reviewed_on` | Date text, optional | Date of the latest review in `YYYY-MM-DD` format. |
 | `evidence_url` | Text, optional | Official station page or stream used to verify the match. |
+| `stream_url` | Text, optional | Resolved Radio Browser stream URL at the time of review. |
 | `notes` | Text, optional | Evidence or explanation for the decision. |
 
 ### `fm_lookup_preferences`
