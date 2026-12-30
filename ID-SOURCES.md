@@ -16,7 +16,7 @@ Where each country's official sources give the identifiers the radio matches on:
 | Austria | [RTR frequency register API](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json), [field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · `Analoger Hörfunk`, FM band, `funkst_rds`, [RTR DAB multiplex directory](https://www.rtr.at/medien/service/verzeichnisse/mux/MUX.de.html) | FM: full register (public and private); DAB: 8 multiplexes, partial SId and bitrate coverage | — | FM ✅ · DAB ✅ | FM ✅ · DAB ✅ | FM 59/71 matched, 0 approved<br>DAB 46/72 matched, 0 approved |
 | Azerbaijan | — | — | — | ❌ | ❌ | — |
 | Belarus | — | — | — | ❌ | ❌ | — |
-| Belgium | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Belgien>) | ❌ | ❌ | — |
+| Belgium | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Belgien>), the only source (role primary) | ✅ | ✅ | none yet: the Wikipedia importer has no Radio Browser step (0/25) |
 | Bosnia and Herzegovina | — | — | — | ❌ | ❌ | — |
 | Bulgaria | — | — | — | ❌ | ❌ | — |
 | Croatia | — | — | — | ❌ | ❌ | — |
@@ -53,7 +53,7 @@ Where each country's official sources give the identifiers the radio matches on:
 | San Marino | — | — | — | ❌ | ❌ | — |
 | Serbia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Serbien>) | ❌ | ❌ | — |
 | Slovakia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Slowakei>) | ❌ | ❌ | — |
-| Slovenia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>) | ❌ | ❌ | — |
+| Slovenia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>), configured (`sources/wikipedia/countries/SI.json`) but not registered in the command line | ❌ | ❌ | — |
 | Spain | — | — | [es category](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Torres_de_comunicaciones_de_Espa%C3%B1a>) | ❌ | ❌ | — |
 | Sweden | Teracom FM RDS codes · [original PDF URL](https://www.teracom.se/globalassets/rds-koder-i-det-svenska-fm-natet2.pdf) (404) | Unconfirmed (linked PDF unavailable) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Schweden>) | ❌ | ❌ | — |
 | Switzerland | [BAKOM licence annexes by date and programme](sources/ch-bakom.json), [current transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json), [broadcaster directory](https://www.bakom.admin.ch/de/informationen-ueber-radio-und-fernsehveranstalter) | Partial (licence sites matched to current FM entries) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Schweiz>) | ✅ | ✅ | 10/12 matched, 0 approved |
@@ -62,7 +62,7 @@ Where each country's official sources give the identifiers the radio matches on:
 | United Kingdom | [Ofcom TxParams VHF CSV](https://www.ofcom.org.uk/tv-radio-and-on-demand/coverage-and-transmitters/radio-tech-parameters) · PI code, switched PI | Full register (on-air FM transmitters) | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_the_United_Kingdom>) | ❌ | ❌ | — |
 | Vatican City | — | — | — | ❌ | ❌ | — |
 
-Wikipedia links are entry points for the future shared grabber, which will expand categories recursively and deduplicate articles. [Wikipedia contributors](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The Wikipedia importer (`station_ingest/wikipedia`) expands a category and its subcategories, caches each article revision and reads the transmitter tables; it is registered only for Belgium so far (`python -m station_ingest fetch --country BE`). The other Wikipedia links are entry points only. [Wikipedia contributors](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Run `python -m station_ingest fetch --country DE --country CH --country EE` to cache the sources. Build each country separately to write its SQLite file under `.cache/`. Switzerland and Estonia use the PDF dependency from `requirements-pdf.txt`.
 
@@ -106,6 +106,7 @@ Offline build of the saved snapshots, 2026-12-30. Unit: programmes, FM transmiss
 | Country | Programmes | FM transmissions | with PI | Distinct PI | DAB audio services with SId | ECC |
 | --- | --- | --- | --- | --- | --- | --- |
 | Austria | 123 | 1776 | 1776 (1133 exact, 643 from RTR PI patterns) | 94 | 30 of 80 (29 distinct ECC and SId) | E0 |
+| Belgium | 25 programme names | 28 (6 sites) | 11 | 9 | — (5 DAB tables have no SId) | E0 |
 | Czechia | 93 | 1409 | 1373 | 151 | — | E2 |
 | Denmark | 703 licences | 703 | 0 (5 SLKS PI patterns kept as ranges) | 0 | — | — |
 | France | 72 | 4768 | 4768 | 34 | — | E1 |
@@ -115,8 +116,31 @@ Offline build of the saved snapshots, 2026-12-30. Unit: programmes, FM transmiss
 | Lithuania | 46 | 342 | 342 | 46 | — | E2 |
 | United States | 11161 facilities | 11161 | 11161 | 11011 | — | A0 |
 
+Belgium comes from Wikipedia tables only: 17 of its 28 transmissions have no PI because the tables do not list one, and 6 of the 12 cached articles contain no FM number. Programme names are table labels, not matched to Radio Browser.
+
 Estonia, Finland and Switzerland are not counted here: their builds need the optional PDF dependency, which was not installed for this overview.
 
 ### Austria: RTR PI expressions
 
 The RTR register field `funkst_rds` is described only as "RDS-PI Code". For 323 of the 1456 FM rows it holds a six-character expression such as `A4v3FF` instead of a four-digit code (6 programmes: Kronehit, 88.6, Servus Radio, Radio VM1, Radio VM 1 Wien, Radio Arabella). The importer reads it as two PIs, `A4FF` and `A3FF`: the letter `v` separates two alternatives for the second nibble. RTR does not define this; the reading was cross-checked on four transmitters against the German Wikipedia (Kronehit Mattersburg, Kronehit Aigen-Ulrichsberg, 88.6 Mattersburg, Servus Radio Schwaz), which list the same pairs. Each PI becomes its own FM transmission with `pi_verification` `unverified`, and the source record keeps the raw expression with the note that the PI is derived from the pattern. The shared helper is `station_ingest/pi_patterns.py`; only Austria uses it so far. Denmark's SLKS list has a different four-character shape (`9vE6`); its meaning is not verified and it is not decoded.
+
+## ECC verification
+
+Source: ETSI TS 101 756 V2.1.1, page 10, Table 3 (Table 6 on page 12 for the United States), checked on 2026-12-30 against the downloaded PDF. The table lists the DAB country identifier (Country Id) and the ECC. The importers use the first hexadecimal digit of the PI (or of the DAB SId) as that identifier. The PDF does not mention the RDS PI, so "PI nibble equals Country Id" is the RDS convention and is not proven by this document; the RDS standard (IEC 62106) would prove it. In the built databases every PI carries exactly the digit the table lists.
+
+| Country | PI or SId digit | ECC | Status |
+| --- | --- | --- | --- |
+| Austria | A | E0 | verified against Table 3; FM PIs and DAB SIds |
+| Belgium | 6 | E0 | verified against Table 3 |
+| Czechia | 2 | E2 | verified |
+| Estonia | 2 | E4 | verified in the table; ECC written on every row without a digit check; not built here |
+| Finland | 6 | E1 | verified in the table; written on every row without a digit check; not built here |
+| France | F | E1 | verified in the table; written on every row without a digit check (all 4768 PIs start with F) |
+| Germany | 1 and D | E0 | verified (Table 3 lists both digits) |
+| Hungary | B | E0 | verified (the source file cites "Table 1", the table is Table 3) |
+| Ireland | 2 | E3 | verified |
+| Lithuania | C | E2 | verified |
+| Slovenia | 9 | E4 | verified; corrected from E0 on 2026-12-30; importer not registered yet |
+| Switzerland | 4 | E1 | verified in the table; not built here |
+| United States | 1 to 9, A, B, D, E | A0 | matches Table 6; US PIs are normally derived from call letters, so A0 is a formal label only (not shown by the PDF) |
+| Denmark | none | none | no ECC is derived |
