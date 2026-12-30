@@ -2,6 +2,8 @@
 
 Where each country's official sources give the identifiers the radio matches on: the FM RDS PI code, the DAB service identifier (SId) with its ensemble, and the ECC that completes them. The ECC is not published by the registers; it is derived from the country digit of the PI (or taken from the DAB ensemble) with the ETSI TS 101 756 country table.
 
+The numbers below describe the saved snapshots of 2026-12-30 built offline with the repository at commit 7e421a7 (main, 2026-12-30). Units are named in each line: programme rows, FM transmissions, DAB services, or export rows.
+
 ## Europe
 
 **Full register** covers all FM transmitters in the stated licensing or on-air register. Individual entries may lack PI. **Partial** covers a subset of services. **Unconfirmed** means completeness is unknown. — means no source is listed.
@@ -69,7 +71,7 @@ Run `python -m station_ingest fetch --country DE --country CH --country EE` to c
 - **Austria DAB.** The current RTR directory supplies the lineups, including [MUX I](https://data.rtr.at/api/v2/mux/MUX%20I%20) and [MUX III](https://data.rtr.at/api/v2/mux/MUX%20III%20). The six regional RTR tables supply technical service fields where they match the current lineup. The nationwide entries have no SId or bitrate in the current directory. The frequency register supplies DAB sites, channels and ERP. EId stays empty when absent from the source.
 - **Germany.** The consolidated worksheet identifies the FM areas. The importer reads their regional sheets, which the workbook gives precedence. It keeps a single distinct PI with each listed FM frequency and skips rows with multiple distinct PI codes. Source records cite the regional sheet and row. Sites are unspecified. Workbook redistribution terms remain unconfirmed, so derived data stays in the local build.
 - **Switzerland.** Licence annex pages give historical values. The register match uses programme, frequency, normalized site name and Swiss grid coordinates within 100 m. Current listings require an unambiguous site match. PI remains unverified against present on-air readings. [BAKOM register reuse metadata](https://opendata.swiss/en/dataset/schweizerische-radio-und-fernsehsender) · [Swiss Copyright Act, Article 5](https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/en)
-- **Denmark.** Build imports individual FM frequency assignments. The register identifies licence holders; programme names and UUIDs require a separate source. SLKS ranges are attached only when licence, position, frequency, holder and locality match a reviewed network link. The variable `v` in the SLKS ranges represents hexadecimal 4 through F. Exact PI stays empty.
+- **Denmark.** Build imports individual FM frequency assignments. The register identifies licence holders; programme names and UUIDs require a separate source. SLKS ranges are attached only when licence, position, frequency, holder and locality match a reviewed network link. The variable `v` in the SLKS ranges is one hexadecimal digit from 4 to F (confirmed against the SLKS PDF legend, see "Denmark: SLKS series and Wikipedia"). Exact PI stays empty.
 - **Estonia.** The supplement records four readings reviewed against the TTJA instrument screenshots. Only the listed programme and frequency pairs are assigned PI. The separate TTJA FM register supplies the transmitter site. [Estonian Public Information Act, § 3¹](https://www.riigiteataja.ee/en/akt/522032022002)
 
 
@@ -109,6 +111,7 @@ Offline build of the saved snapshots, 2026-12-30. Unit: programmes, FM transmiss
 | Belgium | 25 programme names | 28 (6 sites) | 11 | 9 | — (5 DAB tables have no SId) | E0 |
 | Czechia | 93 | 1409 | 1373 | 151 | — | E2 |
 | Denmark | 703 licences | 703 | 0 (5 SLKS PI patterns kept as ranges) | 0 | — | — |
+| Estonia | 4 | 4 | 4 | 4 | — | E4 |
 | France | 72 | 4768 | 4768 | 34 | — | E1 |
 | Germany | 273 | 1405 | 1405 | 244 | — | E0 |
 | Hungary | 148 | 376 | 376 | 121 | — | E0 |
@@ -118,11 +121,33 @@ Offline build of the saved snapshots, 2026-12-30. Unit: programmes, FM transmiss
 
 Belgium comes from Wikipedia tables only: 17 of its 28 transmissions have no PI because the tables do not list one, and 6 of the 12 cached articles contain no FM number. Programme rows are table labels (25 rows, 23 names); 18 have a Radio Browser candidate. Of the 9 distinct (ECC, PI) pairs, 6 reach the radio file.
 
-Estonia, Finland and Switzerland are not counted here: their builds need the optional PDF dependency, which was not installed for this overview.
+Estonia is counted from the build made earlier with the PDF dependency (before the PI-digit check; the four rows start with 2). Finland and Switzerland are not counted: their builds need the optional PDF dependency, which is not installed.
 
 ### Austria: RTR PI expressions
 
 The RTR register field `funkst_rds` is described only as "RDS-PI Code". For 323 of the 1456 FM rows it holds a six-character expression such as `A4v3FF` instead of a four-digit code (6 programmes: Kronehit, 88.6, Servus Radio, Radio VM1, Radio VM 1 Wien, Radio Arabella). The importer reads it as two PIs, `A4FF` and `A3FF`: the letter `v` separates two alternatives for the second nibble. RTR does not define this; the reading was cross-checked on four transmitters against the German Wikipedia (Kronehit Mattersburg, Kronehit Aigen-Ulrichsberg, 88.6 Mattersburg, Servus Radio Schwaz), which list the same pairs. Each PI becomes its own FM transmission with `pi_verification` `unverified`, and the source record keeps the raw expression with the note that the PI is derived from the pattern. The shared helper is `station_ingest/pi_patterns.py`; only Austria uses it so far. Denmark's SLKS list has a different four-character shape (`9vE6`); its meaning is not verified and it is not decoded.
+
+### Austria: export numbers
+
+What reaches the radio file (programmes with a stream candidate and an identifier): FM distinct (ECC, PI) 86, FM export rows (ECC, PI, UUID) 164; DAB audio SIds 16, DAB export rows 25; 189 export rows in total. Programme rows resolved by the export: 67 of 123 (61 before the PI pattern rule, with 54 FM codes). The alias "Klassik Radio" now also accepts "Radio Klassik" and "Radio Klassik Stephansdom" (the same station under its former name), so two programme rows share one stream UUID.
+
+### Czechia: findings
+
+The ČTÚ CSV has 994 FM rows. They become 1409 transmissions: 543 plain PIs, 415 slash pairs split into 830 rows, and 36 rows whose PI cell is empty in the source. There are 151 distinct PIs, all starting with 2, and no pattern or wildcard shapes. The 93 programme rows are spellings of the register name, not 93 stations: 38 PIs are used by more than one spelling (for example 2204 under 9 spellings of Evropa 2). Shared-PI carry (guards: every spelling of the PI group shares a brand word, and the spellings with candidates have one candidate set): 12 spellings gained a candidate, programme rows with a candidate 58 to 70 of 93; FM export codes 114 to 120, export rows 169 to 180. Four PI groups were blocked (210E, 243F, 2608, 2311). The carry is off for every other country; AT, DE, HU, LT, FR and IE were rebuilt and did not change.
+
+### Denmark: SLKS series and Wikipedia
+
+The SLKS list "Tildelte FM-RDS PI-koder" (revision 20171219) says: PI codes are in hexadecimal and the variable "v" can take values in the interval [4;F], so Bornholm 2 may use 9455, 9555, .., 9E55 and 9F55. A series such as 9vE6 therefore means the 12 PIs 94E6 to 9FE6. It is a network-level allocation of local radio (282 networks, 241 distinct series; a series may be used by another network by agreement). National networks such as DR are not in the list, and it does not say which of the 12 codes a transmitter uses. The register export has 703 transmissions at 700 sites, none with a PI; the programme rows are licence holders (98 distinct names), not station names.
+
+The German Wikipedia category "Sendeanlage in Dänemark" (depth 1, 11 requests): 9 pages, 6 with FM tables, 32 FM rows, 29 with a PI, 14 distinct PIs (DR, Nova, Radio4 fixed codes; DR P4 regional codes; local codes such as 9619 The Voice and 973F Radio 100). Dry run with the existing fill rules (frequency plus site within 2 km), nothing wired: 31 of 32 Wikipedia rows match exactly one of the 703 transmissions and 28 would receive a PI (4% of 703). Not done: the rule that fills the PI (the current rules do not fill it), the programme names, and Radio Browser matching.
+
+### Estonia: PI sources
+
+The TTJA FM register PDF (2025-07-04) lists about 187 FM rows and no PI. The four PIs come from readings in the TTJA measurement protocol (2026-02-05, PDF pages 11, 27, 29 and 98), so PI covers 4 of about 187 register rows. The English Wikipedia category "Communication towers in Estonia" (7 requests) has 5 pages with no FM table, no frequency and no PI or RDS mention, so it is no longer listed as a source. The Estonian-language Wikipedia was not checked.
+
+### Belgium: stream candidates
+
+Wikipedia is the only source: 28 FM transmissions at 6 sites, 11 with a PI (9 distinct, all starting with 6, ECC E0 verified against ETSI Table 3), 25 programme rows (23 names). Radio Browser matching: 18 of 25 programme rows have a candidate (17 by exact name, 1 by the relaxed tier: Musiq'3). Without a candidate (7 rows): VRT StuBru (catalogue name "Studio Brussel"), Joe FM twice (the catalogue has "Joe" and many JOE variants), La Première and Tipik (two hits each), Vivacité twice (seven regional hits). 6 of the 9 (ECC, PI) pairs reach the radio file. Hand aliases for these rows are proposed but not added.
 
 ## ECC verification
 
