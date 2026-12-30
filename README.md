@@ -6,11 +6,13 @@ The Hungarian FM pilot is available in SQLite. The radio export is planned.
 
 See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching, and the data retained for DX.
 
+The [Python ingestion pilot](INGESTION.md) defines the first automated build and its acceptance cases.
+
 ## Database viewer
 
 The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/vox-station-db.sqlite` automatically. The Hungarian pilot covers seven FM transmissions. Select `fm_transmission_sources` for field-level sources, the original values and the location of each value in its source. Use the country, PI, and verification filters to narrow either view. The [local file mode](https://csalotzky.github.io/vox-station-db/?local=1) keeps your SQLite file in the browser.
 
-The pilot stores published maximum ERP in `erp_max_w` and frequency-plan coordinates as coordinated site locations. The source locators identify the historical reports and plans. For other countries, start with the station register and collect ERP when it is readily available there or in a linked official table. Rebuild the curated pilot with `node scripts/build-hu-pilot.cjs`.
+The pilot stores published maximum ERP in `erp_max_w` and frequency-plan coordinates as coordinated site locations. The source locators identify the historical reports and plans. For other countries, start with the station register and collect ERP when it is readily available there or in a linked official table. See the [Python build commands](INGESTION.md#run-the-pilot) to rebuild the published database.
 
 The [FM stream matches](https://csalotzky.github.io/vox-station-db/?table=fm_stream_matches) view shows Radio Browser UUIDs and the review status for each transmission. Mária Rádió Régió has a separate Zalaegerszeg option in the official player, recorded in `fm_transmission_sources`. The pilot found no Radio Browser UUID for that feed.
 

@@ -1,0 +1,41 @@
+{
+  "registers": {
+    "public": "https://nmhh.hu/cikk/185578/URHFM_radioallomasok__orszagos_kozszolgalati_halozatok",
+    "commercial": "https://nmhh.hu/cikk/196119/URHFM_radioallomasok__orszagos_kereskedelmi_halozat",
+    "local": "https://nmhh.hu/cikk/183544/URHFM_radioallomasok__helyi",
+    "regional": "https://nmhh.hu/cikk/185577/URHFM_radioallomasok__korzeti"
+  },
+  "columns": {
+    "row": ["Sorszám"],
+    "site": ["Telephely"],
+    "mhz": ["Frekvencia (MHz)", "Fv. (MHz)", "Fv (MHz)"],
+    "pi": ["PI-kód"],
+    "polarization": ["Polarizáció"],
+    "programme": ["Műsor neve"],
+    "erp_max_w": ["ERP max (W)", "ERPmax (W)"]
+  },
+  "ecc": {
+    "pi_prefix": "B",
+    "value": "E0",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 1, Hungary, PI country nibble B",
+    "retrieved_on": "2026-12-30"
+  },
+  "programmes": {
+    "hu-kossuth": {"name": "Kossuth Rádió", "aliases": ["Kossuth", "MR1 Kossuth Rádió"]},
+    "hu-retro": {"name": "RETRO Rádió", "aliases": []},
+    "hu-bajai": {"name": "Bajai Rádió", "aliases": ["Bajai"]},
+    "hu-radio-7": {"name": "Rádió 7", "aliases": []},
+    "hu-maria": {"name": "Mária Rádió", "aliases": ["Radio Maria Hungary"]},
+    "hu-maria-regio": {"name": "Mária Rádió Régió", "aliases": ["Mária Rádió Zalaegerszeg", "Maria Radio Zalaeger"]}
+  },
+  "transmissions": [
+    {"register": "public", "programme_id": "hu-kossuth", "site_id": "hu-budapest-omk", "site": "Budapest", "frequency_hz": 107800000},
+    {"register": "public", "programme_id": "hu-kossuth", "site_id": "hu-kabhegy-kossuth", "site": "Kabhegy", "frequency_hz": 107200000},
+    {"register": "commercial", "programme_id": "hu-retro", "site_id": "hu-kabhegy-retro", "site": "Kab-hegy", "frequency_hz": 100500000},
+    {"register": "local", "programme_id": "hu-bajai", "site_id": "hu-baja", "site": "Baja", "frequency_hz": 89800000},
+    {"register": "local", "programme_id": "hu-radio-7", "site_id": "hu-hodmezovasarhely", "site": "Hódmezővásárhely", "frequency_hz": 97600000},
+    {"register": "regional", "programme_id": "hu-maria", "site_id": "hu-budapest-maria", "site": "Budapest", "frequency_hz": 88800000},
+    {"register": "regional", "programme_id": "hu-maria-regio", "site_id": "hu-varpalota", "site": "Várpalota", "frequency_hz": 90000000}
+  ]
+}

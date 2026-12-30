@@ -125,10 +125,24 @@ Add a row when a reviewed preference exists between programmes that share a look
 ## Radio Browser matching
 
 1. During the build, look up candidates using the programme name, aliases, and country. Compare the region when multiple feeds share a name.
-2. Verify candidates against the official station website or a stream URL published by the broadcaster when available. Keep uncertain candidates for review.
+2. Verify candidates against the broadcaster's published stream or other evidence identifying the programme carried by the endpoint. Use the equivalence checks below when the URLs differ.
 3. Record approvals and rejections in the curated CSV. Assign a unique rank within each programme's approved matches so the preferred stream sorts first.
 4. Build FM lookup rows from exact PI and ECC pairs with a verified PI assignment and an approved UUID match. Skip former transmissions. Within each key, order programmes by reviewed lookup preference, with unranked programmes following in stable ID order. Order each programme's UUIDs by match rank. Deduplicate identical `(ECC, PI, UUID)` rows while preserving that order, and flag unreviewed collisions across programmes.
 5. On the radio, resolve the selected UUID through Radio Browser to get the current stream URL. A changed URL can then be picked up without rebuilding the PI table.
+
+### Stream equivalence
+
+One programme can have several stream URLs and Radio Browser UUIDs. Relays, HTTPS proxies, and different encodings or bitrates can carry the same programme feed. Review and rank each UUID independently.
+
+Approve a match between different stream URLs when at least one of these checks establishes that they carry the same programme feed:
+
+- The URLs resolve to the same audio endpoint after following redirects or playlist links.
+- The broadcaster or its streaming provider identifies the endpoints as alternate URLs or relays for the same feed.
+- The endpoints publish matching programme metadata across multiple consecutive transitions. Allow for stream delay. For stations with regional opt-outs, verify the match during the opt-out as well.
+
+A matching station name, hostname, successful response, or single track is insufficient on its own. Record the evidence and review date. Keep the match as `candidate` while the equivalence is unresolved.
+
+Rádió 7 is a pilot example. Radio Browser lists `http://netradio.radio7.hu:8300/stream.mp3`. The [official player](https://www.radio7.hu/) uses `https://a9.asurahosting.com/listen/radio7/radio.mp3`. Both URLs respond with MP3, and their relationship is unverified. Keep the Radio Browser match as `candidate` until there is evidence that both carry the same feed.
 
 ## Data for DX
 
