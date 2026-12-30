@@ -1,7 +1,7 @@
 {
   "country_code": "NL",
   "role": "primary",
-  "comment": "No official Dutch transmitter list is in this repository, so Wikipedia is the primary source. The German article of the Roermond tower has an FM table with PI; the Dutch list of broadcast masts (nl) has frequency, name and coordinates per mast but no PI and its tables are not read yet. Every PI from Wikipedia stays unverified.",
+  "comment": "No official Dutch transmitter list was found, so Wikipedia is the primary source. The German articles of the transmitter sites (category Sendeanlage in den Niederlanden, 17 pages) carry FM tables, PI at Eys, Hulsberg and Roermond; the Dutch mast list and the Dutch mast articles have no PI. Every PI from Wikipedia stays unverified.",
   "streams": {
     "relaxed_name": {
       "generic_words": [
