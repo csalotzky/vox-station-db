@@ -29,19 +29,14 @@ def main(argv=None):
     parser.add_argument("command", choices=["fetch", "build"])
     parser.add_argument("--country", type=str.upper, choices=IMPORTERS, action="append",
                         help="country to import; repeat to build one database (default: HU)")
-    parser.add_argument("--pilot-only", action="store_true", help="limit the Hungarian run to the original seven transmissions")
     parser.add_argument("--snapshot", type=Path, help="saved source responses")
     parser.add_argument("--output", type=Path, help="SQLite output for build")
     args = parser.parse_args(argv)
     countries = list(dict.fromkeys(args.country or ["HU"]))
-    if args.pilot_only and countries != ["HU"]:
-        parser.error("--pilot-only is only available for HU")
     if args.snapshot and len(countries) > 1:
         parser.error("--snapshot is only available for one country at a time")
     try:
-        importers = [HungaryImporter(ROOT, pilot_only=True)] if args.pilot_only else [
-            IMPORTERS[country](ROOT) for country in countries
-        ]
+        importers = [IMPORTERS[country](ROOT) for country in countries]
         inputs = [(importer, args.snapshot or importer.snapshot_path) for importer in importers]
         if args.command == "fetch":
             for importer, snapshot_path in inputs:

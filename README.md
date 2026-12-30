@@ -6,7 +6,7 @@ The SQLite database covers the Hungarian NMHH, Austrian RTR, Czech ČTÚ and Lit
 
 See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching, and the data retained for DX.
 
-The [Python ingestion pilot](INGESTION.md) defines the first automated build and its acceptance cases.
+The [Python ingestion guide](INGESTION.md) covers source collection and offline builds.
 
 ## Database viewer
 
@@ -14,7 +14,7 @@ The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/
 
 The database stores published maximum ERP in `erp_max_w` and published ERP such as the Czech, Lithuanian and Irish values in `erp_w`. See the [combined Python build](INGESTION.md#run-the-combined-build) to rebuild the published database.
 
-The [FM stream matches](https://csalotzky.github.io/vox-station-db/?table=fm_stream_matches) view shows Radio Browser UUIDs and the review status for each transmission. Mária Rádió Régió has a separate Zalaegerszeg option in the official player, recorded in `fm_transmission_sources`. The pilot found no Radio Browser UUID for that feed.
+The [FM stream matches](https://csalotzky.github.io/vox-station-db/?table=fm_stream_matches) view shows Radio Browser UUIDs and the review status for each transmission. Mária Rádió Régió has a separate Zalaegerszeg option in the official player, recorded in `fm_transmission_sources`. That feed has no matching Radio Browser UUID.
 
 In the repository's GitHub Pages settings, select **Deploy from a branch**, then **main** and **/docs**. The viewer bundles [sql.js 1.17.0](https://github.com/sql-js/sql.js/releases/tag/v1.17.0) under its [MIT licence](docs/vendor/sql.js/LICENSE).
 

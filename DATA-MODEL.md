@@ -142,7 +142,7 @@ Approve a match between different stream URLs when at least one of these checks 
 
 A matching station name, hostname, successful response, or single track is insufficient on its own. Record the evidence and review date. Keep the match as `candidate` while the equivalence is unresolved.
 
-Rádió 7 is a pilot example. Radio Browser lists `http://netradio.radio7.hu:8300/stream.mp3`. The [official player](https://www.radio7.hu/) uses `https://a9.asurahosting.com/listen/radio7/radio.mp3`. Both URLs respond with MP3, and their relationship is unverified. Keep the Radio Browser match as `candidate` until there is evidence that both carry the same feed.
+For Rádió 7, Radio Browser lists `http://netradio.radio7.hu:8300/stream.mp3`. The [official player](https://www.radio7.hu/) uses `https://a9.asurahosting.com/listen/radio7/radio.mp3`. Both URLs respond with MP3, and their relationship is unverified. Keep the Radio Browser match as `candidate` until there is evidence that both carry the same feed.
 
 ## Data for DX
 

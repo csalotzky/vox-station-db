@@ -1,6 +1,6 @@
 # Python ingestion
 
-The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, transmitter data for Finland's Yle, Ireland's RTÉ and Switzerland's Sunshine Radio, US FM allocations from the FCC and NRSC, and French FM transmitters matched to published CSA and Arcom RDS allocations. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
+The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, transmitter data for Finland's Yle, Ireland's RTÉ and Switzerland's Sunshine Radio, US FM allocations from the FCC and NRSC, and French FM transmitters matched to published CSA and Arcom RDS allocations. It discovers Radio Browser candidates from cached inputs.
 
 ## Run the Hungarian build
 
@@ -13,11 +13,7 @@ python -m station_ingest build --country HU --output .cache/hu-nmhh.sqlite
 
 `fetch` saves the five HTML responses and the catalogue JSON in `.cache/hu-nmhh.json`. Run `build` by itself to reuse the snapshot offline. Both commands accept `--snapshot PATH` for a single country. The example uses a separate output file, which can be opened in the [local file viewer](https://csalotzky.github.io/vox-station-db/?local=1). The legacy default for a Hungary-only build is `docs/vox-station-db.sqlite`; use the combined build below to regenerate the published dataset.
 
-Add `--pilot-only` to both commands to run the original seven transmissions. This mode uses `.cache/hu-pilot.json` and writes `.cache/hu-pilot.sqlite` by default.
-
-The original `python scripts/hu_pilot.py` command still accepts the same arguments.
-
-The pilot configuration in [hu-pilot.json](sources/hu-pilot.json) contains the register URLs, column mapping, row selections and matching aliases. Reviewed stream decisions and the supplemental ERP, site and programme evidence are kept in [hu-pilot-stream-reviews.csv](sources/hu-pilot-stream-reviews.csv) and [hu-pilot-supplement.csv](sources/hu-pilot-supplement.csv).
+The Hungarian configuration in [hu-nmhh.json](sources/hu-nmhh.json) contains the register URLs, column mapping, reviewed row mappings and matching aliases. Stream reviews and supplemental ERP, site and programme evidence are kept in [hu-stream-reviews.csv](sources/hu-stream-reviews.csv) and [hu-supplement.csv](sources/hu-supplement.csv).
 
 ## Run the combined build
 
@@ -79,11 +75,10 @@ Register a country importer in [cli.py](station_ingest/cli.py). The importer dec
 
 Use the shared HTML reader and normalization functions where the source format fits. Keep source-specific column mappings, programme grouping and exceptions in the country importer. Use [matching.py](station_ingest/matching.py) to match the cached Radio Browser catalogue and apply saved reviews. A country can supply a candidate rule for feeds with specific evidence. Returning `None` uses name-based matching, and returning an empty mapping keeps the programme unmatched.
 
-## Seven-row reference cases
+## Hungarian matching checks
 
-| Case | Expected result on the reference snapshots |
+| Case | Expected result |
 | --- | --- |
-| FM extraction | Seven transmissions, six programmes and traceable source values for the FM fields. |
 | Kossuth Rádió | The two transmitters share one programme. All three Kossuth UUIDs in the reference catalogue are found. |
 | Rádió 7 | The legacy stream UUID stays `candidate` until evidence establishes equivalence. |
 | Mária Rádió Régió | The regional programme remains separate and has no approved UUID. The Budapest feed is not used as a fallback. |

@@ -37,7 +37,7 @@ def register_rows(html, columns):
             yield row
 
 
-def select_transmissions(config, snapshot, pilot_only):
+def select_transmissions(config, snapshot):
     rows = defaultdict(list)
     for register in config["registers"]:
         source_rows = list(register_rows(snapshot[register]["content"], config["columns"]))
@@ -59,25 +59,22 @@ def select_transmissions(config, snapshot, pilot_only):
     if errors:
         raise ValueError("Expected one NMHH row per selection:\n" + "\n".join(errors))
     programmes = dict(config["programmes"])
-    if pilot_only:
-        return selected, programmes
-
     def service_key(row):
         return name_key(row["programme"]), row["pi"].upper()
 
     reviewed_ids = {}
-    pilot_keys = set()
+    reviewed_keys = set()
     for target, row in selected:
         reviewed_ids[service_key(row)] = target["programme_id"]
-        pilot_keys.add((target["register"], name_key(row["programme"]), name_key(row["site"]),
-                        row["frequency_hz"]))
+        reviewed_keys.add((target["register"], name_key(row["programme"]), name_key(row["site"]),
+                           row["frequency_hz"]))
 
     hir_regions = {
         name_key(site): region
         for region in config["hir_fm"]["regions"] for site in region["sites"]
     }
     for key, matches in rows.items():
-        if key in pilot_keys:
+        if key in reviewed_keys:
             continue
         register = key[0]
         for row in matches:
@@ -203,18 +200,15 @@ def hir_fm_candidates(network, region, stations):
 class HungaryImporter:
     country_code = "HU"
 
-    def __init__(self, root, pilot_only=False):
+    def __init__(self, root):
         self.sources_dir = root / "sources"
-        self.config = json.loads((self.sources_dir / "hu-pilot.json").read_text(encoding="utf-8"))
-        self.pilot_only = pilot_only
-        if pilot_only:
-            self.config["registers"].pop("community")
+        self.config = json.loads((self.sources_dir / "hu-nmhh.json").read_text(encoding="utf-8"))
         self.source_urls = self.config["registers"]
-        self.snapshot_path = root / (".cache/hu-pilot.json" if pilot_only else ".cache/hu-nmhh.json")
-        self.output_path = root / (".cache/hu-pilot.sqlite" if pilot_only else "docs/vox-station-db.sqlite")
+        self.snapshot_path = root / ".cache/hu-nmhh.json"
+        self.output_path = root / "docs/vox-station-db.sqlite"
 
     def check_sources(self, snapshot):
-        select_transmissions(self.config, snapshot, self.pilot_only)
+        select_transmissions(self.config, snapshot)
 
     def country_candidates(self, programme_id, programme, stations):
         official = self.config["official_streams"].get(programme_id)
@@ -226,15 +220,15 @@ class HungaryImporter:
         return None
 
     def populate(self, db, snapshot):
-        selected, programmes = select_transmissions(self.config, snapshot, self.pilot_only)
+        selected, programmes = select_transmissions(self.config, snapshot)
         national_ids = {
             target["programme_id"] for target, _ in selected if target["register"] in {"public", "commercial"}
         }
         source = snapshot["radio_browser"]
         stations = radio_catalogue(source, self.country_code)
-        reviews = csv_rows(self.sources_dir / "hu-pilot-stream-reviews.csv")
+        reviews = csv_rows(self.sources_dir / "hu-stream-reviews.csv")
         import_fm(db, self.config, snapshot, selected, programmes)
-        apply_supplement(db, csv_rows(self.sources_dir / "hu-pilot-supplement.csv"))
+        apply_supplement(db, csv_rows(self.sources_dir / "hu-supplement.csv"))
         for programme_id in programmes:
             official = self.config["official_streams"].get(programme_id)
             if official:
