@@ -1,6 +1,6 @@
 # Python ingestion
 
-The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, transmitter data for Finland's Yle, Ireland's RTÉ and Switzerland's Sunshine Radio, and US FM allocations from the FCC and NRSC. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
+The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, transmitter data for Finland's Yle, Ireland's RTÉ and Switzerland's Sunshine Radio, US FM allocations from the FCC and NRSC, and trial data from French Arcom decisions. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
 
 ## Run the Hungarian build
 
@@ -37,10 +37,12 @@ python -m station_ingest fetch --country CH
 python -m station_ingest build --country CH
 python -m station_ingest fetch --country US
 python -m station_ingest build --country US
-python -m station_ingest build --country HU --country AT --country CZ --country LT --country FI --country IE --country CH --country US
+python -m station_ingest fetch --country FR
+python -m station_ingest build --country FR
+python -m station_ingest build --country HU --country AT --country CZ --country LT --country FI --country IE --country CH --country US --country FR
 ```
 
-Single-country builds for Austria, Czechia, Lithuania, Finland, Ireland, Switzerland and the United States write `.cache/at-rtr.sqlite`, `.cache/cz-ctu.sqlite`, `.cache/lt-rrt.sqlite`, `.cache/fi-digita.sqlite`, `.cache/ie-comreg.sqlite`, `.cache/ch-bakom.sqlite` and `.cache/us-fcc-nrsc.sqlite` respectively. The corresponding saved snapshots use the same names with a `.json` extension. The combined build uses the eight saved snapshots and updates the database served by the viewer. Builds and fetches that include Finland or Switzerland require the PDF dependency.
+Single-country builds for Austria, Czechia, Lithuania, Finland, Ireland, Switzerland, the United States and France write `.cache/at-rtr.sqlite`, `.cache/cz-ctu.sqlite`, `.cache/lt-rrt.sqlite`, `.cache/fi-digita.sqlite`, `.cache/ie-comreg.sqlite`, `.cache/ch-bakom.sqlite`, `.cache/us-fcc-nrsc.sqlite` and `.cache/fr-jorf.sqlite` respectively. The corresponding saved snapshots use the same names with a `.json` extension. The combined build uses the nine saved snapshots and updates the database served by the viewer. Builds and fetches that include Finland or Switzerland require the PDF dependency.
 
 The Austrian importer reads the [RTR JSON register](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json) and selects analogue rows in the FM band. It converts the published maximum ERP to watts and WGS84 coordinates to decimal degrees. Four-digit hexadecimal PIs go into `fm_transmissions.pi`. RTR expressions such as `A9v3FF` are retained in `fm_pi_ranges` and the transmission's source records. Only exact PIs are eligible for VOX lookup. [RTR field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · [RTR guidance on maximum ERP](https://www.rtr.at/medien/service/frequenzbuecher/HinweiseFrequenzbuch.de.html)
 
@@ -55,6 +57,8 @@ The Irish importer reads [ComReg's Radio Broadcast Technical Parameters workbook
 The Swiss importer matches the regular transmitters in the [2021 Sunshine Radio licence annex](https://rtvdb.ofcomnet.ch/upload/Sunshine%20Radio%20-%20UKW-Funkkonzession%20Stand%2010-02-2021.pdf) against the [BAKOM transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json) by site, coordinates, programme and frequency. The annex supplies the PI and licensed maximum ERP, with a page link for each transmitter. The PI stays `unverified` pending current PI evidence.
 
 The US importer matches [NRSC FM PI allocations](https://picodes.nrscstandards.org/fs_pi_codes_allocated.html) to the [FCC FM public file directory](https://publicfiles.fcc.gov/api/service/fm/facility/getall) by facility ID, call sign, community and frequency. It keeps matching active facilities in the 50 states and DC. The NRSC provides the published PI and transmitter coordinates. Each PI stays `unverified` pending evidence of the code used on air. FM translator allocations have their own NRSC table. The Radio Browser matcher uses the call sign and checks any FM frequency in the catalogue label.
+
+The French pilot reads the [JORF XML archives](https://echanges.dila.gouv.fr/OPENDATA/JORF/) listed in [fr-jorf.json](sources/fr-jorf.json). It imports temporary FM authorizations whose technical annex gives the site, frequency and exact PI. Article 1 names the service and Article 2 gives the validity period. Status reflects the licence evidence at snapshot time and stays `unknown` during the authorized period. The [Noël FM annex](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055168737) gives 50 W as generic power, stored in the source records.
 
 ## Build stages
 

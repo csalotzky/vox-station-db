@@ -2,7 +2,7 @@
 
 A small table that tells a VOX radio which [Radio Browser](https://www.radio-browser.info/) web stream belongs to an FM or DAB station. This repository builds it: the source data, the scripts and the released binary. The radio side (download, check, lookup) lives in [vox-core](https://github.com/csalotzky/vox-core).
 
-The SQLite database covers the Hungarian NMHH, Austrian RTR, Czech ČTÚ and Lithuanian RRT FM registers, Digita's Finnish Yle and ComReg's Irish RTÉ transmitter tables, BAKOM's Swiss Sunshine Radio data, and US FM allocations from the FCC and NRSC. The radio export is planned.
+The SQLite database covers the Hungarian NMHH, Austrian RTR, Czech ČTÚ and Lithuanian RRT FM registers, Digita's Finnish Yle and ComReg's Irish RTÉ transmitter tables, BAKOM's Swiss Sunshine Radio data, US FM allocations from the FCC and NRSC, and a French FM trial from Arcom decisions. The radio export is planned.
 
 See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching, and the data retained for DX.
 

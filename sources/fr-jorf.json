@@ -1,0 +1,11 @@
+{
+  "archives": [
+    "https://echanges.dila.gouv.fr/OPENDATA/JORF/JORF_20261201-005939.tar.gz"
+  ],
+  "ecc": {
+    "value": "E1",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 3, France, PI country nibble F",
+    "retrieved_on": "2026-12-30"
+  }
+}
