@@ -40,7 +40,21 @@
     "Ö2 Tirol": ["ORF Radio Tirol", "ORF Tirol", "Radio Tirol"],
     "Ö2 Vorarlberg": ["ORF Radio Vorarlberg", "Radio Vorarlberg"],
     "Ö2 Wien": ["ORF Radio Wien", "Radio Wien"],
-    "Ö3": ["ORF Hitradio Ö3", "Hitradio Ö3"]
+    "Ö3": ["ORF Hitradio Ö3", "Hitradio Ö3"],
+    "Radio SOL": ["Radio SOL international"],
+    "Austrian International Radio (AIR)": ["AIR-Radio"],
+    "City Jazz Radio": ["City Jazz"],
+    "NOSTALGIE": ["NOSTALGIE (AT)"],
+    "PIRATE RADIO": ["Pirate Radio Austria"],
+    "RADIO GÖD DER MUSIKSENDER": ["Radio GÖD"],
+    "XXXLutz - Das Radio": ["XXXLutz Radio"]
+  },
+  "relaxed_name": {
+    "generic_words": ["radio", "fm", "international", "das", "der", "die", "den", "musiksender", "österreich",
+                      "austria", "at", "mux", "dab", "hq", "hd", "mp3", "aac", "live", "stream", "online", "web",
+                      "channel", "sender", "und", "the", "of"],
+    "state_names": ["Wien", "Vienna", "Niederösterreich", "Oberösterreich", "Salzburg", "Tirol", "Vorarlberg",
+                    "Kärnten", "Steiermark", "Burgenland", "Nordburgenland", "Südburgenland"]
   },
   "dab_fm_names": {
     "radio klassik Stephansdom": ["Kirchliche Stiftung Radio Stephansdom", "Klassik Stephansdom", "Kirchliche Stiftung Radio Stephansdom"],

@@ -118,7 +118,7 @@ class AustriaImporter:
                 areas = coverage[name, operator]
                 region = min(areas) if len(areas) == 1 else None
                 aliases = self.config["aliases"].get(name, [])
-                programmes[programme_id] = {"name": name, "aliases": aliases}
+                programmes[programme_id] = {"name": name, "aliases": aliases, "states": states[name, operator]}
                 if len(operators[name]) > 1:
                     programmes[programme_id]["catalogue_states"] = states[name, operator]
                 db.execute("""
@@ -172,7 +172,7 @@ class AustriaImporter:
                 pi_patterns.add((programme_id, raw_pi))
 
         at_dab.populate(db, {**snapshot, "register_rows": register}, add_site, programmes, fm_programmes, self.config)
-        import_streams(db, programmes, catalogue["url"], stations, [])
+        import_streams(db, programmes, catalogue["url"], stations, [], relaxed_names=self.config.get("relaxed_name"))
         validate_fm_sources(db, self.country_code, len(rows),
                             ("frequency_hz", "erp_max_w", "pi", "polarization", "programme_id", "site_id"))
         return len(rows)

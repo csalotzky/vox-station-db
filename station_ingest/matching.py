@@ -108,6 +108,32 @@ def catalogue_candidates(programme, sites, frequencies, stations_by_label):
     return candidates
 
 
+RELAXED_REASON = "relaxed name match"
+
+
+def relaxed_tokens(label, ignored):
+    return set(radio_label(label).split()) - ignored
+
+
+def relaxed_hits(programme, station_tokens, ignored):
+    """Stations whose name words contain every distinctive word of the programme name.
+
+    Used only when the exact tier found nothing. One direction only: the programme's
+    words must be a subset of the station's words, with at least one word of four or
+    more letters, and the station's state must not contradict the programme's.
+    """
+    wanted = relaxed_tokens(programme["name"], ignored)
+    if not any(len(word) >= 4 and not word.isdigit() for word in wanted):
+        return []
+    states = programme.get("states")
+    hits = []
+    for station, tokens in station_tokens:
+        state = name_key(station.get("state") or "")
+        if wanted <= tokens and not (states and state and state not in states):
+            hits.append(station)
+    return hits
+
+
 def stream_key(url):
     parts = urlsplit(url)
     host = parts.hostname or ""
@@ -125,7 +151,13 @@ def stream_url_candidates(stations, urls, reason, evidence):
     }
 
 
-def import_streams(db, programmes, source_url, stations, reviews, *, national_ids=(), country_candidates=None):
+def import_streams(db, programmes, source_url, stations, reviews, *, national_ids=(), country_candidates=None,
+                   relaxed_names=None):
+    """Store stream candidates; return the programmes with several relaxed name hits.
+
+    relaxed_names enables the relaxed name tier for programmes without an exact
+    candidate: {"generic_words": [...], "state_names": [...]} are ignored name words.
+    """
     stations_by_name = defaultdict(list)
     stations_by_uuid = {}
     locations = defaultdict(set)
@@ -144,6 +176,14 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
             stations_by_name[compact(label)].append(station)
         stations_by_uuid[station["stationuuid"]] = station
 
+    ignored = set()
+    station_tokens = []
+    if relaxed_names:
+        for label in relaxed_names.get("generic_words", []) + relaxed_names.get("state_names", []):
+            ignored.update(name_key(label).split())
+        station_tokens = [(station, relaxed_tokens(station["name"], ignored)) for station in stations]
+    relaxed_unique, ambiguous = 0, []
+
     reviews_by_programme = defaultdict(dict)
     for review in reviews:
         reviews_by_programme[review["programme_id"]][review["radio_browser_uuid"]] = review
@@ -158,6 +198,13 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
         if candidates is None:
             localities = sites if programme_id not in national_ids else set()
             candidates = catalogue_candidates(programme, localities, frequencies[programme_id], stations_by_name)
+            if relaxed_names and not candidates:
+                hits = relaxed_hits(programme, station_tokens, ignored)
+                if len(hits) == 1:
+                    candidates[hits[0]["stationuuid"]] = (hits[0], RELAXED_REASON, None)
+                    relaxed_unique += 1
+                elif hits:
+                    ambiguous.append((programme_id, [hit["stationuuid"] for hit in hits]))
         programme_reviews = reviews_by_programme[programme_id]
         for uuid in programme_reviews:
             if uuid in stations_by_uuid:
@@ -175,10 +222,11 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
                     candidates[station["stationuuid"]] = (station, "Official programme stream", official["source_url"])
 
         def ordered_candidate(item):
-            uuid, (station, _, _) = item
+            uuid, (station, reason, _) = item
             score = relevance(programme, station, sites, accepted_frequencies)
             exact_stream = bool(official and (station.get("url_resolved") or station.get("url")) == official["url"])
-            return (-int(exact_stream), *(-value for value in score), -(station.get("votes") or 0), uuid)
+            return (-int(exact_stream), int(reason == RELAXED_REASON), *(-value for value in score),
+                    -(station.get("votes") or 0), uuid)
 
         for candidate_rank, (uuid, (station, reason, evidence)) in enumerate(
             sorted(candidates.items(), key=ordered_candidate), 1
@@ -208,3 +256,7 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
                     evidence_url, stream_url, notes
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """, (programme_id, uuid, rank, status, reviewed_on, evidence, stream, notes))
+    if relaxed_names:
+        print(f"Relaxed name match: {relaxed_unique} candidates added, "
+              f"{len(ambiguous)} ambiguous programmes without candidate")
+    return ambiguous
