@@ -21,7 +21,7 @@
 | Denmark | [SLKS local FM PI registry (XLSX)](https://slks.dk/fileadmin/user_upload/0_SLKS/Dokumenter/Medier/Radio/2017/kommerciel_radio/Udbud_af_kommerciel_lokalradio/Lister/PIkoder20171219.xlsx) · assigned PI code ranges by network (2017) | Partial (local commercial FM networks) | [DK.csv](sources/wikipedia/DK.csv) |
 | Estonia | — | — | [EE.csv](sources/wikipedia/EE.csv) |
 | Finland | [Digita Yle FM PI and PS codes (PDF)](https://www.digita.fi/app/uploads/2025/01/Yleisradion-radiokanavien-kayttamat-PI-ja-PS-koodit.pdf) | Partial (Yle public-service FM only) | [FI.csv](sources/wikipedia/FI.csv) |
-| France | [JORF XML downloads](https://www.data.gouv.fr/datasets/jorf-les-donnees-de-l-edition-lois-et-decrets-du-journal-officiel), [Noël FM technical annex](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055168737), [RDS programme allocations example](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054980048) · Licence Ouverte 2.0 | Partial (individual decisions, pilot covers Noël FM) | [FR.csv](sources/wikipedia/FR.csv) |
+| France | [Arcom FM transmitter lists](https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios), [CSA RDS allocations](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000018681709), [Arcom ici allocations](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050853640), [JORF XML downloads](https://www.data.gouv.fr/datasets/jorf-les-donnees-de-ledition-lois-et-decrets-du-journal-officiel) | Partial (national services, the ici network and selected local allocations) | [FR.csv](sources/wikipedia/FR.csv) |
 | Georgia | — | — | [GE.csv](sources/wikipedia/GE.csv) |
 | Germany | — | — | [DE.csv](sources/wikipedia/DE.csv) |
 | Greece | — | — | [GR.csv](sources/wikipedia/GR.csv) · general tower category |

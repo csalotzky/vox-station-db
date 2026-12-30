@@ -1,4 +1,5 @@
 from contextlib import closing
+from base64 import b64encode
 import json
 from pathlib import Path
 import sqlite3
@@ -9,6 +10,7 @@ from unittest.mock import patch
 from station_ingest.countries.at import coordinate, register_rows
 from station_ingest.countries.cz import pi_codes
 from station_ingest.countries.fi import HEADER, register_rows as finland_rows
+from station_ingest.countries.fr import ARCOM_DETAIL, ARCOM_HEADER, programme_transmitters
 from station_ingest.countries.lt import erp_watts
 from station_ingest.matching import radio_label
 from station_ingest.pipeline import build
@@ -80,6 +82,25 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(erp_watts("30,0"), 1000)
         self.assertAlmostEqual(erp_watts("21,7"), 147.9108388)
         self.assertIsNone(erp_watts("10–14,0"))
+
+    def test_arcom_matches_the_programme_and_scope_on_fm_only(self):
+        detail = ARCOM_DETAIL + "fixture"
+        link = b64encode(detail.encode()).decode()
+        header = "".join(f"<th>{label}</th>" for label in ARCOM_HEADER[:-1])
+        rows = [
+            ("FM", "88.0MHz", "Fixture (nationale)"),
+            ("FM", "88.1MHz", "Fixture (locale)"),
+            ("FM", "88.2MHz", "Fixture Nord (nationale)"),
+            ("DAB+", "190.640MHz (7B)", "Fixture (nationale)"),
+        ]
+        body = "".join(
+            f'<tr><td>{mode}</td><td>{frequency}</td><td>{label}</td>'
+            f'<td><a data-action-url="{link}" href="#">Fixture site</a></td></tr>'
+            for mode, frequency, label in rows
+        )
+        source = {"url": "https://example.test/fixture", "content": f"<table><tr>{header}</tr>{body}</table>"}
+        self.assertEqual(programme_transmitters(source, "Fixture", "nationale"),
+                         [(88_000_000, "88.0MHz", "Fixture", "Fixture site", detail)])
 
     def test_digita_uses_the_regional_pi_for_its_frequency(self):
         labels = ["OHJELMAVERKKO", "I Yle Radio 1"] + [""] * 12

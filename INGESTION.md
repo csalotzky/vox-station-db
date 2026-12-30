@@ -1,6 +1,6 @@
 # Python ingestion
 
-The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, transmitter data for Finland's Yle, Ireland's RTÉ and Switzerland's Sunshine Radio, US FM allocations from the FCC and NRSC, and trial data from French Arcom decisions. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
+The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT, transmitter data for Finland's Yle, Ireland's RTÉ and Switzerland's Sunshine Radio, US FM allocations from the FCC and NRSC, and French FM transmitters matched to published CSA and Arcom RDS allocations. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
 
 ## Run the Hungarian build
 
@@ -58,7 +58,9 @@ The Swiss importer matches the regular transmitters in the [2021 Sunshine Radio 
 
 The US importer matches [NRSC FM PI allocations](https://picodes.nrscstandards.org/fs_pi_codes_allocated.html) to the [FCC FM public file directory](https://publicfiles.fcc.gov/api/service/fm/facility/getall) by facility ID, call sign, community and frequency. It keeps matching active facilities in the 50 states and DC. The NRSC provides the published PI and transmitter coordinates. Each PI stays `unverified` pending evidence of the code used on air. FM translator allocations have their own NRSC table. The Radio Browser matcher uses the call sign and checks any FM frequency in the catalogue label.
 
-The French pilot reads the [JORF XML archives](https://echanges.dila.gouv.fr/OPENDATA/JORF/) listed in [fr-jorf.json](sources/fr-jorf.json). It imports temporary FM authorizations whose technical annex gives the site, frequency and exact PI. Article 1 names the service and Article 2 gives the validity period. Status reflects the licence evidence at snapshot time and stays `unknown` during the authorized period. The [Noël FM annex](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055168737) gives 50 W as generic power, stored in the source records.
+The French importer joins [Arcom's FM transmitter lists](https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios) to the reviewed programme allocations in [fr-arcom-programmes.csv](sources/fr-arcom-programmes.csv). The [2008 CSA allocation](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000018681709) is the default source. The [2024 ici allocation](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050853640) supplies the regional network's current programme names and codes. Other decisions are cited per programme. The join uses the exact normalized programme label, so local variants with different labels are skipped. The PI remains `unverified` for these transmitter rows until there is site-specific evidence. Each row links to the Arcom site page and cites the programme allocation separately.
+
+The importer also reads the [JORF XML archives](https://echanges.dila.gouv.fr/OPENDATA/JORF/) listed in [fr-jorf.json](sources/fr-jorf.json) for temporary FM authorizations that give the site, frequency and exact PI. The licence validity period is retained. The [Noël FM annex](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055168737) gives 50 W as generic power, stored in the source records.
 
 ## Build stages
 

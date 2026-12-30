@@ -1,16 +1,19 @@
-"""Import exact FM assignments from JORF technical annexes."""
+"""Join Arcom transmitter lists to official French RDS allocations."""
 
 from base64 import b64decode
 from collections import defaultdict
+import csv
 from datetime import date
 from io import BytesIO
 import json
 import re
 import tarfile
+from urllib.parse import unquote, urljoin
 from xml.etree import ElementTree
 
+from ..html_tables import TableReader
 from ..matching import import_streams
-from ..normalization import frequency_hz
+from ..normalization import frequency_hz, name_key
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
 
@@ -18,6 +21,48 @@ from ..storage import add_source, validate_fm_sources
 MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 FRENCH_DATE = re.compile(r"(\d{1,2})(?:er)? (" + "|".join(MONTHS) + r") (\d{4})")
 TECHNICAL_FIELD = re.compile(r"(Site|Fréquence|Code PI|Code PS|Puissance)\s*:\s*(.+)")
+ARCOM_HEADER = ["Diff Diffusion", "Fréq. Fréquence en MHz (bloc)", "Type Radio (type)",
+                "Émetteur Site de diffusion", ""]
+ARCOM_DETAIL = "/radio-et-audio-numerique/radio-fm-dab/emetteur/"
+
+
+class ArcomTableReader(TableReader):
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if self.depth == 1 and tag == "tr":
+            self.detail = ""
+        if self.depth == 1 and tag == "a":
+            encoded = dict(attrs).get("data-action-url")
+            if encoded:
+                path = unquote(b64decode(encoded, validate=True).decode("utf-8"))
+                if path.startswith(ARCOM_DETAIL):
+                    self.detail = path
+
+    def handle_endtag(self, tag):
+        if self.depth == 1 and tag == "tr" and self.row:
+            self.row.append(self.detail)
+        super().handle_endtag(tag)
+
+
+def programme_transmitters(source, programme, scope):
+    reader = ArcomTableReader()
+    reader.feed(source["content"])
+    tables = [rows[1:] for _, rows in reader.tables if rows and rows[0] == ARCOM_HEADER]
+    if len(tables) != 1:
+        raise ValueError(f"Expected one Arcom transmitter table at {source['url']}")
+    distinct = {}
+    for mode, frequency, label, site, detail in tables[0]:
+        if mode != "FM":
+            continue
+        name, _, category = label.rpartition(" (")
+        if category != scope + ")" or name_key(name) != name_key(programme):
+            continue
+        match = re.fullmatch(r"([\d.,]+)\s*MHz", frequency)
+        if not (match and site and detail):
+            raise ValueError(f"Incomplete Arcom FM row at {source['url']}: {label}, {frequency}, {site}")
+        hz = frequency_hz(match[1])
+        distinct[(detail, hz)] = (hz, frequency, name, site, detail)
+    return list(distinct.values())
 
 
 def french_dates(text):
@@ -91,14 +136,20 @@ class FranceImporter:
 
     def __init__(self, root):
         config = json.loads((root / "sources/fr-jorf.json").read_text(encoding="utf-8"))
-        self.source_urls = {url.rsplit("/", 1)[1]: url for url in config["archives"]}
+        self.archive_urls = {url.rsplit("/", 1)[1]: url for url in config["archives"]}
+        with (root / "sources/fr-arcom-programmes.csv").open(encoding="utf-8", newline="") as handle:
+            self.allocations = list(csv.DictReader(handle))
+        self.source_urls = {**self.archive_urls, **{
+            row["slug"]: config["arcom_base_url"] + row["slug"] for row in self.allocations
+        }}
+        self.pi_source = {"url": config["default_pi_source_url"], "retrieved_on": config["pi_sources_retrieved_on"]}
         self.ecc = config["ecc"]
         self.snapshot_path = root / ".cache/fr-jorf.json"
         self.output_path = root / ".cache/fr-jorf.sqlite"
 
     def rows(self, snapshot):
         rows = {}
-        for archive in self.source_urls:
+        for archive in self.archive_urls:
             source = snapshot[archive]
             for row in rows_from_archive(source):
                 rows.setdefault(row[1], (row, source))
@@ -108,6 +159,68 @@ class FranceImporter:
 
     def check_sources(self, snapshot):
         self.rows(snapshot)
+        self.network_rows(snapshot)
+
+    def network_rows(self, snapshot):
+        result = []
+        for allocation in self.allocations:
+            slug = allocation["slug"]
+            if not re.fullmatch(r"F[0-9A-F]{3}", allocation["pi"]):
+                raise ValueError(f"Invalid allocation PI for {slug}")
+            source = snapshot[slug]
+            rows = programme_transmitters(source, allocation["programme"], allocation["scope"])
+            if rows:
+                result.append((allocation, source, rows))
+        if not result:
+            raise ValueError("No Arcom FM transmitters matched to the reviewed RDS allocations")
+        return result
+
+    def populate_networks(self, db, snapshot, programmes):
+        count = 0
+        for allocation, source, rows in self.network_rows(snapshot):
+            slug = allocation["slug"]
+            name, code = rows[0][2], allocation["pi"]
+            allocation_name = allocation["allocation_name"]
+            pi_source = {**self.pi_source, "url": allocation["source_url"] or self.pi_source["url"]}
+            pi_locator = f"RDS annex, {allocation_name}, Code PI"
+            programme_id = f"fr-programme-{slug}"
+            aliases = [allocation_name] if name_key(name) != name_key(allocation_name) else []
+            if slug == "france-info":
+                aliases = ["franceinfo"]
+            if slug.startswith("ici-"):
+                aliases.append(f"France Bleu {name.split(' ', 1)[1]}")
+            programmes[programme_id] = {"name": name, "aliases": aliases}
+            db.execute("""
+                INSERT INTO programmes (programme_id, name, country_code, aliases)
+                VALUES (?, ?, 'FR', ?)
+            """, (programme_id, name, json.dumps(aliases, ensure_ascii=False)))
+            add_source(db, "programme", programme_id, "name", name, source, "Arcom FM transmitter table")
+
+            sites = set()
+            for hz, frequency, _, site, detail in rows:
+                detail_source = {**source, "url": urljoin(source["url"], detail)}
+                site_slug = detail.rsplit("/", 1)[1]
+                site_id = f"fr-site-{site_slug}"
+                transmission_id = f"fr-fm-{site_slug}-{hz}"
+                locator = f"FM transmitter table, {site}, {frequency}"
+                if site_id not in sites:
+                    db.execute("INSERT INTO transmitter_sites (site_id, name, country_code) VALUES (?, ?, 'FR')",
+                               (site_id, site))
+                    add_source(db, "transmitter_site", site_id, "name", site, detail_source, "Arcom transmitter site")
+                    sites.add(site_id)
+                db.execute("""
+                    INSERT INTO fm_transmissions (
+                        transmission_id, programme_id, site_id, frequency_hz, pi, ecc,
+                        ecc_origin, pi_verification, status
+                    ) VALUES (?, ?, ?, ?, ?, ?, 'derived', 'unverified', 'active')
+                """, (transmission_id, programme_id, site_id, hz, int(code, 16), int(self.ecc["value"], 16)))
+                for field, raw in (("frequency_hz", frequency), ("programme_id", name), ("site_id", site)):
+                    add_source(db, "fm_transmission", transmission_id, field, raw, source, locator)
+                add_source(db, "fm_transmission", transmission_id, "pi", code, pi_source, pi_locator)
+                add_source(db, "fm_transmission", transmission_id, "ecc", self.ecc["value"],
+                           self.ecc, self.ecc["locator"], "standard", "derived")
+                count += 1
+        return count
 
     def populate(self, db, snapshot):
         rows = self.rows(snapshot)
@@ -154,6 +267,7 @@ class FranceImporter:
             add_source(db, "fm_transmission", transmission_id, "ecc", self.ecc["value"],
                        self.ecc, self.ecc["locator"], "standard", "derived")
 
+        count = len(rows) + self.populate_networks(db, snapshot, programmes)
         import_streams(db, programmes, catalogue["url"], stations, [])
-        validate_fm_sources(db, self.country_code, len(rows), ("frequency_hz", "pi", "programme_id", "site_id"))
-        return len(rows)
+        validate_fm_sources(db, self.country_code, count, ("frequency_hz", "pi", "programme_id", "site_id"))
+        return count
