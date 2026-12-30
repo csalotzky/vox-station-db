@@ -1,6 +1,6 @@
 # Python ingestion
 
-The Python build imports Hungary's NMHH, Austria's RTR, and Czechia's ČTÚ FM registers. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
+The Python build imports FM registers from Hungary's NMHH, Austria's RTR, Czechia's ČTÚ and Lithuania's RRT. It discovers Radio Browser candidates from cached inputs. The original seven-row Hungarian sample remains available as a reference run.
 
 ## Run the Hungarian build
 
@@ -19,21 +19,25 @@ The original `python scripts/hu_pilot.py` command still accepts the same argumen
 
 The pilot configuration in [hu-pilot.json](sources/hu-pilot.json) contains the register URLs, column mapping, row selections and matching aliases. Reviewed stream decisions and the supplemental ERP, site and programme evidence are kept in [hu-pilot-stream-reviews.csv](sources/hu-pilot-stream-reviews.csv) and [hu-pilot-supplement.csv](sources/hu-pilot-supplement.csv).
 
-## Run the Austrian, Czech and combined builds
+## Run the combined build
 
 ```sh
 python -m station_ingest fetch --country AT
 python -m station_ingest build --country AT
 python -m station_ingest fetch --country CZ
 python -m station_ingest build --country CZ
-python -m station_ingest build --country HU --country AT --country CZ
+python -m station_ingest fetch --country LT
+python -m station_ingest build --country LT
+python -m station_ingest build --country HU --country AT --country CZ --country LT
 ```
 
-Austria uses `.cache/at-rtr.json` and writes `.cache/at-rtr.sqlite` when built alone. Czechia uses `.cache/cz-ctu.json` and writes `.cache/cz-ctu.sqlite` when built alone. The combined build uses the saved snapshots and updates the database served by the viewer.
+Single-country builds for Austria, Czechia and Lithuania write `.cache/at-rtr.sqlite`, `.cache/cz-ctu.sqlite` and `.cache/lt-rrt.sqlite` respectively. The corresponding saved snapshots use the same names with a `.json` extension. The combined build uses all four saved snapshots and updates the database served by the viewer.
 
 The Austrian importer reads the [RTR JSON register](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json) and selects analogue rows in the FM band. It converts the published maximum ERP to watts and WGS84 coordinates to decimal degrees. Four-digit hexadecimal PIs go into `fm_transmissions.pi`. RTR expressions such as `A9v3FF` are retained in `fm_pi_ranges` and the transmission's source records. Only exact PIs are eligible for VOX lookup. [RTR field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · [RTR guidance on maximum ERP](https://www.rtr.at/medien/service/frequenzbuecher/HinweiseFrequenzbuch.de.html)
 
 The Czech importer reads the [ČTÚ CSV export](https://data.ctu.gov.cz/sites/default/files/imports/import_rozhlas/prehled_rozhlasovych_kmitoctu.csv), selects `FM Final Lic`, and uses `ANT_ID` as the licence-row identifier. It preserves rows with missing PIs. A slash-separated field such as `2037/2337` yields one record for each exact PI, with the original field retained as evidence. The PI role stays `unknown` because the CSV does not label the alternatives. Coordinates, site elevation, polarization and ERP retain field-level sources.
+
+The Lithuanian importer reads the [RRT frequency table](https://rrt.lt/veiklos-sritys/elektroniniai-rysiai/radijo-spektras/radijas-ir-televizija). It selects FM-band rows with an assigned frequency user and a named programme. It converts ERP from dBW to watts, preserves the original value and records antenna centre height above ground. The table identifies transmitter localities and does not provide tower coordinates.
 
 ## Build stages
 

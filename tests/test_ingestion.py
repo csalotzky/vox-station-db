@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from station_ingest.countries.at import coordinate, register_rows
 from station_ingest.countries.cz import pi_codes
+from station_ingest.countries.lt import erp_watts
 from station_ingest.matching import radio_label
 from station_ingest.pipeline import build
 
@@ -73,3 +74,8 @@ class IngestionTests(unittest.TestCase):
         self.assertEqual(pi_codes("2431/2431"), ("2431",))
         self.assertEqual(pi_codes(""), (None,))
         self.assertEqual(pi_codes("2Av33C"), (None,))
+
+    def test_rrt_converts_scalar_dbw_values(self):
+        self.assertEqual(erp_watts("30,0"), 1000)
+        self.assertAlmostEqual(erp_watts("21,7"), 147.9108388)
+        self.assertIsNone(erp_watts("10–14,0"))

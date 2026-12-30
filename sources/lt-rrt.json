@@ -1,0 +1,28 @@
+{
+  "register_url": "https://rrt.lt/veiklos-sritys/elektroniniai-rysiai/radijo-spektras/radijas-ir-televizija",
+  "ecc": {
+    "pi_prefix": "C",
+    "value": "E2",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 3, Lithuania, PI country nibble C",
+    "retrieved_on": "2026-12-30"
+  },
+  "aliases": {
+    "Europos Hitų Radijas": ["European Hit Radio"],
+    "FM 99": ["Radijo stotis FM99"],
+    "Kelyje": ["Radijo Stotis Kelyje"],
+    "Laluna": ["Laluna [AAC]", "Laluna [MP3]", "Radio LaLuna", "Radio stotis Laluna"],
+    "Lietus": ["Radio Lietus"],
+    "M-1": ["M-1 Radio", "Radijo stotis M-1"],
+    "M-1 plius": ["Radijo stotis M-1 Plius"],
+    "MANO FM": ["MANO FM LT"],
+    "Power Hit Radio": ["Power Hit Radio LT", "PowerHitRadio Lithuania"],
+    "Pūkas": ["Puko Radijas"],
+    "RADIO3": ["Radijo stotis Radio3"],
+    "RELAX FM": ["RELAX FM Lietuva"],
+    "Start FM": ["Start FM 94.2 MHz Vilnius [MP3]"],
+    "XFM": ["XFM Radijas"],
+    "Znad Wilii": ["Radio Znad Wilii"],
+    "Žinių radijas": ["Žinių radijas [64 kbps MP3]"]
+  }
+}

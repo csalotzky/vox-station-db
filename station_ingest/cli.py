@@ -7,11 +7,12 @@ import sqlite3
 from .countries.at import AustriaImporter
 from .countries.cz import CzechiaImporter
 from .countries.hu import HungaryImporter
+from .countries.lt import LithuaniaImporter
 from .pipeline import build, fetch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-IMPORTERS = {"HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter}
+IMPORTERS = {"HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter, "LT": LithuaniaImporter}
 
 
 def main(argv=None):

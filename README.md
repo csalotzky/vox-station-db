@@ -2,7 +2,7 @@
 
 A small table that tells a VOX radio which [Radio Browser](https://www.radio-browser.info/) web stream belongs to an FM or DAB station. This repository builds it: the source data, the scripts and the released binary. The radio side (download, check, lookup) lives in [vox-core](https://github.com/csalotzky/vox-core).
 
-The Hungarian NMHH, Austrian RTR and Czech ČTÚ FM registers are available in SQLite. The radio export is planned.
+The Hungarian NMHH, Austrian RTR, Czech ČTÚ and Lithuanian RRT FM registers are available in SQLite. The radio export is planned.
 
 See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching, and the data retained for DX.
 
@@ -12,7 +12,7 @@ The [Python ingestion pilot](INGESTION.md) defines the first automated build and
 
 The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/vox-station-db.sqlite` automatically. Select `fm_transmission_sources` for field-level sources, the original values and the location of each value in its source. Use the country, PI, and verification filters to narrow either view. The [local file mode](https://csalotzky.github.io/vox-station-db/?local=1) keeps your SQLite file in the browser.
 
-The database stores published maximum ERP in `erp_max_w` and the Czech register's published ERP in `erp_w`. See the [combined Python build](INGESTION.md#run-the-austrian-czech-and-combined-builds) to rebuild the published database.
+The database stores published maximum ERP in `erp_max_w` and the Czech and Lithuanian registers' published ERP in `erp_w`. See the [combined Python build](INGESTION.md#run-the-combined-build) to rebuild the published database.
 
 The [FM stream matches](https://csalotzky.github.io/vox-station-db/?table=fm_stream_matches) view shows Radio Browser UUIDs and the review status for each transmission. Mária Rádió Régió has a separate Zalaegerszeg option in the official player, recorded in `fm_transmission_sources`. The pilot found no Radio Browser UUID for that feed.
 
