@@ -1,0 +1,72 @@
+"""Write vox-station-db.bin, the table the radio downloads, from the published database."""
+
+import argparse
+import datetime
+import sqlite3
+import struct
+import uuid
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADER = struct.Struct("<4sHHIII")  # magic, format, reserved, data_version, row_count, crc32
+ROW = struct.Struct("<BBH16s")      # ecc, sources, code, uuid
+SOURCE_FM = 1
+MAX_SIZE = 524288
+
+# The radio takes the first row of a code: reviewed matches go first, then the candidates found by name
+QUERY = """
+SELECT fm.ecc, fm.pi, match.radio_browser_uuid,
+       MIN(CASE match.status WHEN 'approved' THEN 0 ELSE 1 END) AS review,
+       MIN(COALESCE(match.rank, 1000000)) AS first_rank
+FROM fm_transmissions AS fm
+JOIN stream_matches AS match USING (programme_id)
+WHERE fm.pi IS NOT NULL AND fm.pi != 0 AND fm.ecc IS NOT NULL AND match.status IN ('approved', 'candidate')
+GROUP BY fm.ecc, fm.pi, match.radio_browser_uuid
+ORDER BY fm.ecc, fm.pi, review, first_rank, match.radio_browser_uuid
+"""
+
+
+def read_rows(database):
+    connection = sqlite3.connect(f"file:{database.as_posix()}?mode=ro", uri=True)
+    try:
+        return [(ecc, SOURCE_FM, pi, uuid.UUID(station).bytes) for ecc, pi, station, _, _ in connection.execute(QUERY)]
+    finally:
+        connection.close()
+
+
+def build(rows, version):
+    body = b"".join(ROW.pack(*row) for row in rows)
+    return HEADER.pack(b"VXDB", 1, 0, version, len(rows), zlib.crc32(body)) + body
+
+
+def check(data, rows):
+    """Read the file back the way the radio does."""
+    magic, layout, _, _, count, crc = HEADER.unpack_from(data)
+    body = data[HEADER.size:]
+    assert magic == b"VXDB" and layout == 1 and len(data) <= MAX_SIZE
+    assert len(body) == count * ROW.size and zlib.crc32(body) == crc
+    read = list(ROW.iter_unpack(body))
+    assert read == rows
+    keys = [(ecc, code) for ecc, _, code, _ in read]
+    assert keys == sorted(keys)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--database", type=Path, default=ROOT / "docs" / "vox-station-db.sqlite")
+    parser.add_argument("--output", type=Path, default=ROOT / "vox-station-db.bin")
+    parser.add_argument("--version", type=int, default=int(datetime.date.today().strftime("%Y%m%d")),
+                        help="data_version; the radio downloads only a newer one")
+    args = parser.parse_args()
+    rows = read_rows(args.database)
+    if not rows:
+        parser.error("no rows to export")
+    data = build(rows, args.version)
+    check(data, rows)
+    args.output.write_bytes(data)
+    print(f"{args.output.name}: version {args.version}, {len(rows)} rows, {len(data)} bytes")
+
+
+if __name__ == "__main__":
+    main()

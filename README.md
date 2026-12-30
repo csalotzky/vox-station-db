@@ -2,7 +2,7 @@
 
 A small table that tells a VOX radio which [Radio Browser](https://www.radio-browser.info/) web stream belongs to an FM or DAB station. This repository builds it: the source data, the scripts and the released binary. The radio side (download, check, lookup) lives in [vox-core](https://github.com/csalotzky/vox-core).
 
-The SQLite database covers the Hungarian NMHH, Austrian RTR, Czech ČTÚ and Lithuanian RRT FM registers, Digita's Finnish Yle and ComReg's Irish RTÉ transmitter tables, BAKOM's Swiss Sunshine Radio data, US FM allocations from the FCC and NRSC, and French FM transmitters matched to published CSA and Arcom RDS allocations. The radio export is planned.
+The SQLite database covers the Hungarian NMHH, Austrian RTR, Czech ČTÚ and Lithuanian RRT FM registers, Digita's Finnish Yle and ComReg's Irish RTÉ transmitter tables, BAKOM's Swiss Sunshine Radio data, US FM allocations from the FCC and NRSC, and French FM transmitters matched to published CSA and Arcom RDS allocations. The radio downloads [vox-station-db.bin](vox-station-db.bin), written from the database by the radio export.
 
 See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching, and the data retained for DX.
 
@@ -61,10 +61,10 @@ typedef struct              // 20 bytes, sorted by ecc, then code
 - Do not copy another provider's database without permission. Check the terms of every source before using it, and write the source down.
 - Radio Browser data is public domain. See the [PI source catalogue](PI-SOURCES.md) for country-specific PI assignments and coverage.
 
-## First steps
+## Radio export
 
-1. A test file with a few hand-made rows, to develop the radio side against.
-2. A generator: input rows as text (CSV), output the binary file, with a check that reads it back.
-3. Hungary.
+Run `python scripts/export_radio.py` after the database has changed, then commit `vox-station-db.bin`. It takes every FM transmission with a PI and a stream match that is not rejected, approved matches first, and reads the file back before it writes it. `data_version` is the day of the export (`--version` sets another one); the radio downloads only a newer one.
 
-Not decided: the licence of the data, and whether released files are also committed (needed for the jsDelivr mirror, which does not serve release assets).
+The table has no DAB rows yet, the database holds FM only.
+
+Not decided: the licence of the data.

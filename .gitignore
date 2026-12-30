@@ -1,4 +1,6 @@
 *.bin
+# The released table, the radio downloads it from the repository
+!/vox-station-db.bin
 __pycache__/
 *.pyc
 .vscode/
