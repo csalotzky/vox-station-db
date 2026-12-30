@@ -17,7 +17,7 @@
 | Bulgaria | — | — |
 | Croatia | — | — |
 | Cyprus | — | — |
-| Czechia | [ČTÚ radio transmitters catalogue](https://data.ctu.gov.cz/dataset/rozhlasove-vysilace/resource/1a58715c-6968-4226-84c9-8fad635fe99e), [CSV export](https://data.ctu.gov.cz/sites/default/files/imports/import_rozhlas/prehled_rozhlasovych_kmitoctu.csv) · `FM Final Lic`, `PI KÓD RDS` | [CZ.csv](sources/wikipedia/CZ.csv) |
+| Czechia | [ČTÚ radio transmitters catalogue](https://data.ctu.gov.cz/dataset/rozhlasove-vysilace/resource/1a58715c-6968-4226-84c9-8fad635fe99e), [CSV export](https://data.ctu.gov.cz/sites/default/files/imports/import_rozhlas/prehled_rozhlasovych_kmitoctu.csv), [extended dataset](https://data.ctu.gov.cz/dataset/vyzarovaci-diagramy-anten-vydanych-individualnich-opravneni-rozhlasovych-televiznich) · `FM Final Lic`, `PI KÓD RDS` | [CZ.csv](sources/wikipedia/CZ.csv) |
 | Denmark | [SLKS local FM PI registry (XLSX)](https://slks.dk/fileadmin/user_upload/0_SLKS/Dokumenter/Medier/Radio/2017/kommerciel_radio/Udbud_af_kommerciel_lokalradio/Lister/PIkoder20171219.xlsx) · assigned PI code ranges by network (2017) | [DK.csv](sources/wikipedia/DK.csv) |
 | Estonia | — | [EE.csv](sources/wikipedia/EE.csv) |
 | Finland | [Digita Yle FM PI and PS codes (PDF)](https://www.digita.fi/app/uploads/2025/01/Yleisradion-radiokanavien-kayttamat-PI-ja-PS-koodit.pdf) | [FI.csv](sources/wikipedia/FI.csv) |
