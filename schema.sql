@@ -60,6 +60,8 @@ CREATE TABLE record_sources (
     locator TEXT
 );
 
+CREATE INDEX record_sources_record ON record_sources (record_type, record_id);
+
 CREATE TABLE stream_matches (
     programme_id TEXT NOT NULL REFERENCES programmes,
     radio_browser_uuid TEXT NOT NULL,

@@ -119,6 +119,8 @@ function selectTable() {
   try {
     table = openTable(db, tableSelect.value, tables);
     fillSelect(countrySelect, table.countries, 'All');
+    const linkedCountry = pageParams.get('country');
+    if (table.countries.includes(linkedCountry)) countrySelect.value = linkedCountry;
     fillSelect(verificationSelect, table.verificationStates, 'All');
     verificationLabel.textContent = table.verificationLabel;
     piInput.disabled = !table.hasPi;

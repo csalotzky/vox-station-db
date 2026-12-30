@@ -1,0 +1,68 @@
+from contextlib import closing
+import json
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from station_ingest.countries.at import coordinate, register_rows
+from station_ingest.matching import radio_label
+from station_ingest.pipeline import build
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class FixtureImporter:
+    source_urls = {"register": "https://example.test/register"}
+
+    def populate(self, db, snapshot):
+        if snapshot["register"]["content"] == "broken":
+            db.execute("INSERT INTO programmes VALUES ('fixture', 'Fixture', 'AT', NULL, '[]', NULL)")
+            raise ValueError("Invalid fixture")
+        return 0
+
+
+class IngestionTests(unittest.TestCase):
+    def test_build_reuses_saved_responses_and_preserves_output_on_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = {"url": "https://example.test/source", "retrieved_on": "2026-01-01", "content": "valid"}
+            snapshot = root / "snapshot.json"
+            snapshot.write_text(json.dumps({"register": source, "radio_browser": source}), encoding="utf-8")
+            output = root / "stations.sqlite"
+            inputs = [(FixtureImporter(), snapshot)]
+            with patch("station_ingest.pipeline.download", side_effect=AssertionError("network used")):
+                build(inputs, output, ROOT / "schema.sql")
+                original = output.read_bytes()
+                with closing(sqlite3.connect(output)) as db:
+                    self.assertEqual(db.execute("PRAGMA integrity_check").fetchone(), ("ok",))
+                snapshot.write_text(json.dumps({
+                    "register": {**source, "content": "broken"}, "radio_browser": source,
+                }), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "Invalid fixture"):
+                    build(inputs, output, ROOT / "schema.sql")
+                self.assertEqual(output.read_bytes(), original)
+                self.assertEqual(sorted(path.name for path in root.iterdir()), ["snapshot.json", "stations.sqlite"])
+
+    def test_rtr_filters_analogue_radio_to_the_fm_band(self):
+        rows = [
+            {"programm_typ": "Analoger Hörfunk", "funkst_frequenz": 1.476},
+            {"programm_typ": "Analoger Hörfunk", "funkst_frequenz": 98.6},
+            {"programm_typ": "Digitaler Hörfunk", "funkst_frequenz": 225.648},
+        ]
+        source = {
+            "url": "https://example.test/rtr",
+            "content": json.dumps({"status": 200, "data": rows, "version": {"total_rows": 3}}),
+        }
+        selected = register_rows(source)
+        self.assertEqual([index for index, _ in selected], [1])
+        self.assertAlmostEqual(coordinate("012E50 25", "EW", 180), 12.8402777778)
+        with self.assertRaisesRegex(ValueError, "Invalid RTR coordinate"):
+            coordinate("012E60 25", "EW", 180)
+
+    def test_stream_labels_preserve_programme_qualifiers(self):
+        self.assertEqual(radio_label("ORF Hitradio Ö3 (128k HLS)"), "orf hitradio o3")
+        self.assertEqual(radio_label("ORF Ö1 Campus | HQ"), "orf o1 campus")
+        self.assertEqual(radio_label("radio 88.6"), "radio 88 6")

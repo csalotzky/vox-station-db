@@ -1,0 +1,48 @@
+"""Fetch a country snapshot and turn it into a validated SQLite database."""
+
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+from typing import Protocol
+
+from .radio_browser import fetch_catalogue
+from .snapshots import download, read_snapshot, temporary_sibling, write_snapshot
+from .storage import compare_streams, validate_database
+
+
+class CountryImporter(Protocol):
+    country_code: str
+    source_urls: dict[str, str]
+    snapshot_path: Path
+    output_path: Path
+
+    def check_sources(self, snapshot: dict) -> None:
+        """Check that the configured FM inputs can be parsed before saving them."""
+        ...
+
+    def populate(self, db: sqlite3.Connection, snapshot: dict) -> int:
+        """Import the cached responses and return the expected FM transmission count."""
+        ...
+
+
+def fetch(importer: CountryImporter, snapshot_path: Path):
+    snapshot = {name: download(url) for name, url in importer.source_urls.items()}
+    snapshot["radio_browser"], catalogue_size = fetch_catalogue(importer.country_code)
+    importer.check_sources(snapshot)
+    write_snapshot(snapshot_path, snapshot)
+    print(f"Cached {len(importer.source_urls)} FM sources and {catalogue_size} Radio Browser records in {snapshot_path}")
+
+
+def build(inputs: list[tuple[CountryImporter, Path]], output: Path, schema: Path):
+    with temporary_sibling(output) as temporary:
+        with closing(sqlite3.connect(temporary)) as db:
+            db.executescript(schema.read_text(encoding="utf-8"))
+            with db:
+                expected_count = 0
+                for importer, snapshot_path in inputs:
+                    snapshot = read_snapshot(snapshot_path, (*importer.source_urls, "radio_browser"))
+                    expected_count += importer.populate(db, snapshot)
+                transmissions = validate_database(db, expected_count)
+                compare_streams(db, output)
+                matches = db.execute("SELECT COUNT(*) FROM stream_matches").fetchone()[0]
+    print(f"Built {transmissions} transmissions and {matches} programme/UUID pairs in {output}")

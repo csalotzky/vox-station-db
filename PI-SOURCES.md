@@ -9,7 +9,7 @@
 | Albania | — | — |
 | Andorra | — | — |
 | Armenia | — | — |
-| Austria | [RTR frequency register API](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json?programm_typ=H%C3%B6rfunk), [field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · `funkst_rds` | [AT.csv](sources/wikipedia/AT.csv) |
+| Austria | [RTR frequency register API](https://data.rtr.at/api/v1/tables/MedienFrequenzbuch.json), [field reference](https://www.rtr.at/rtr/service/opendata/beschreibungen/RTR_Open_Data_Beschreibung_MedienFrequenzbuch.pdf) · `Analoger Hörfunk`, FM band, `funkst_rds` | [AT.csv](sources/wikipedia/AT.csv) |
 | Azerbaijan | — | — |
 | Belarus | — | — |
 | Belgium | — | [BE.csv](sources/wikipedia/BE.csv) |
