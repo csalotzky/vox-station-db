@@ -14,6 +14,7 @@ import sqlite3
 import sys
 import tempfile
 import unicodedata
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from uuid import UUID
 
@@ -24,6 +25,7 @@ CATALOGUES = (
     "https://de1.api.radio-browser.info/json/stations/bycountrycodeexact/HU",
     "https://de2.api.radio-browser.info/json/stations/bycountrycodeexact/HU",
 )
+FM_LABEL = re.compile(r"(?<![\w.,])((?:8[7-9]|9\d|10[0-8])[.,]\d)(?!\d)(?:\s*mhz\b)?", re.I)
 
 
 @contextmanager
@@ -197,6 +199,10 @@ def select_transmissions(config, snapshot, pilot_only):
         pilot_keys.add((target["register"], name_key(row["programme"]), name_key(row["site"]),
                         row["frequency_hz"]))
 
+    hir_regions = {
+        name_key(site): region
+        for region in config["hir_fm"]["regions"] for site in region["sites"]
+    }
     for key, matches in rows.items():
         if key in pilot_keys:
             continue
@@ -204,9 +210,14 @@ def select_transmissions(config, snapshot, pilot_only):
         for row in matches:
             name, pi = service_key(row)
             programme_id = reviewed_ids.get((name, pi), f"hu-{name.replace(' ', '-')}-{pi.lower()}")
+            region = {}
+            if compact(radio_label(row["programme"])) == "hirfm":
+                region = hir_regions.get(name_key(row["site"]), {})
+                programme_id += f"-{name_key(' / '.join(region.get('sites', [row['site']]))).replace(' ', '-')}"
             programmes.setdefault(programme_id, {
                 "name": row["programme"],
                 "aliases": config["aliases_by_name"].get(row["programme"], []),
+                "hir_region": region,
             })
             # NMHH often gives a locality only. Keep nominal sites per service until
             # evidence identifies a shared physical facility.
@@ -247,10 +258,23 @@ def import_fm(db, config, snapshot, selected, programmes):
         if row["caption"]:
             locator = f"{row['caption']}, {locator}"
         if programme_id not in seen_programmes:
-            aliases = json.dumps(programmes[programme_id]["aliases"], ensure_ascii=False)
-            db.execute("INSERT INTO programmes (programme_id, name, country_code, aliases) VALUES (?, ?, 'HU', ?)",
-                       (programme_id, row["programme"], aliases))
+            programme = programmes[programme_id]
+            aliases = json.dumps(programme["aliases"], ensure_ascii=False)
+            region = programme.get("hir_region", {})
+            region_label = " / ".join(region["sites"]) if region else None
+            db.execute("""
+                INSERT INTO programmes (programme_id, name, country_code, aliases, region)
+                VALUES (?, ?, 'HU', ?, ?)
+            """, (programme_id, row["programme"], aliases, region_label))
             add_source(db, "programme", programme_id, "name", row["programme"], source, locator)
+            if region:
+                network = config["hir_fm"]
+                player = {"url": network["source_url"], "retrieved_on": network["retrieved_on"]}
+                place = f"Official player, {region_label} selector"
+                add_source(db, "programme", programme_id, "region", region_label, player,
+                           place, "broadcaster", "reported")
+                add_source(db, "programme", programme_id, None, region["url"], player,
+                           place, "broadcaster", "reported")
             seen_programmes.add(programme_id)
 
         db.execute("INSERT INTO transmitter_sites (site_id, name, country_code) VALUES (?, ?, 'HU')",
@@ -303,11 +327,113 @@ def apply_supplement(db):
                    row["locator"], row["source_type"], row["evidence_type"])
 
 
-def import_streams(db, programmes, source):
+def radio_label(label):
+    stripped = FM_LABEL.sub("", label)
+    if stripped != label:
+        stripped = re.sub(r"^\W*és\b", "", stripped, flags=re.I)
+    return name_key(stripped)
+
+
+def compact(label):
+    return label.replace(" ", "")
+
+
+def label_frequencies(label):
+    return {int(Decimal(match[1].replace(",", ".")) * 1_000_000) for match in FM_LABEL.finditer(label)}
+
+
+def catalogue_labels(label, locations):
+    """Keep place qualifiers and expand labels such as 'Hír FM - Eger / Gyöngyös'."""
+    yield radio_label(label)
+    first, *others = label.split("/")
+    if others and all(name_key(other) in locations for other in others):
+        prefix = radio_label(first)
+        yield prefix
+        for location in locations:
+            if prefix.endswith(f" {location}"):
+                brand = prefix.removesuffix(f" {location}")
+                for other in others:
+                    yield f"{brand} {name_key(other)}"
+
+    left, dash, right = label.partition("-")
+    if dash:
+        prefix, suffix = radio_label(left), name_key(right)
+        if any(prefix.endswith(f" {site}") and suffix.startswith(f"{site} ") for site in locations):
+            yield prefix
+
+
+def catalogue_candidates(programme, sites, frequencies, stations_by_label):
+    candidates = {}
+    labels = [programme["name"], *programme["aliases"]]
+    programme_frequencies = frequencies.union(*(label_frequencies(label) for label in labels))
+    for label in labels:
+        base = radio_label(label)
+        names = {compact(base): "Normalized programme name or alias"}
+        for site in sites:
+            if base.startswith(f"{site} "):
+                by_site = [f"{base.removeprefix(site + ' ')} {site}"]
+            elif base.endswith(f" {site}"):
+                by_site = [f"{site} {base.removesuffix(' ' + site)}"]
+            else:
+                by_site = [f"{base} {site}", f"{site} {base}"]
+            for name in by_site:
+                names.setdefault(compact(name), "Programme name and locality")
+        for name, reason in names.items():
+            for station in stations_by_label[name]:
+                # When a directory label names a frequency, require a frequency
+                # from the NMHH rows or one of the programme's labels.
+                listed = station["label_frequencies"]
+                if not listed or listed & programme_frequencies:
+                    candidates.setdefault(station["stationuuid"], (station, reason, None))
+    return candidates
+
+
+def stream_key(url):
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if host.endswith(".rcs.revma.com"):
+        return "rcs.revma.com", None, parts.path.rstrip("/")
+    return host, parts.port, parts.path.rstrip("/")
+
+
+def stream_url_candidates(stations, urls, reason, evidence):
+    keys = {stream_key(url) for url in urls}
+    return {
+        station["stationuuid"]: (station, reason, evidence)
+        for station in stations
+        if any(stream_key(station[field]) in keys for field in ("url", "url_resolved"))
+    }
+
+
+def hir_fm_candidates(network, region, stations):
+    """Prefer a published local feed and otherwise offer the designated network stream."""
+    local = stream_url_candidates(
+        stations, [region["url"]], "Hír FM player lists this stream for the transmitter's area",
+        network["source_url"],
+    ) if region else {}
+    return local or stream_url_candidates(
+        stations, [network["central_url"]],
+        "Hír FM network fallback: no Radio Browser UUID for the local stream", network["source_url"],
+    )
+
+
+def import_streams(db, programmes, source, config, national_ids):
     stations_by_name = defaultdict(list)
     stations_by_uuid = {}
-    for station in radio_catalogue(source):
-        stations_by_name[name_key(station["name"])].append(station)
+    locations = defaultdict(set)
+    frequencies = defaultdict(set)
+    for programme_id, site, hz in db.execute("""
+        SELECT programme_id, name, frequency_hz
+        FROM fm_transmissions JOIN transmitter_sites USING (site_id)
+    """):
+        locations[programme_id].add(name_key(site))
+        frequencies[programme_id].add(hz)
+    all_sites = sorted(set().union(*locations.values()), key=lambda site: (-len(site), site))
+    stations = radio_catalogue(source)
+    for station in stations:
+        station["label_frequencies"] = label_frequencies(station["name"])
+        for label in sorted(set(catalogue_labels(station["name"], all_sites))):
+            stations_by_name[compact(label)].append(station)
         stations_by_uuid[station["stationuuid"]] = station
 
     reviews = defaultdict(dict)
@@ -318,27 +444,39 @@ def import_streams(db, programmes, source):
     api_root = source["url"].split("/json/", 1)[0]
     unmatched = 0
     for programme_id, programme in programmes.items():
-        candidates = {
-            station["stationuuid"]: station
-            for name in [programme["name"], *programme["aliases"]]
-            for station in stations_by_name[name_key(name)]
-        }
+        sites = locations[programme_id]
+        official = config["official_streams"].get(programme_id)
+        if official:
+            player = {"url": official["source_url"], "retrieved_on": official["retrieved_on"]}
+            db.execute("UPDATE programmes SET website_url = ? WHERE programme_id = ?",
+                       (official["source_url"], programme_id))
+            add_source(db, "programme", programme_id, "website_url", official["source_url"],
+                       player, official["locator"], "broadcaster", "reported")
+            add_source(db, "programme", programme_id, None, official["url"],
+                       player, official["locator"], "broadcaster", "reported")
+            candidates = stream_url_candidates(stations, [official["url"]],
+                                               "URL published by the station's player", official["source_url"])
+        elif compact(radio_label(programme["name"])) == "hirfm":
+            candidates = hir_fm_candidates(config["hir_fm"], programme["hir_region"], stations)
+        else:
+            localities = sites if programme_id not in national_ids else ()
+            candidates = catalogue_candidates(programme, localities, frequencies[programme_id], stations_by_name)
         for uuid in reviews[programme_id]:
             if uuid in stations_by_uuid:
-                candidates[uuid] = stations_by_uuid[uuid]
+                candidates.setdefault(uuid, (stations_by_uuid[uuid], "Previously reviewed UUID", None))
             else:
                 print(f"Review needed: {programme['name']} UUID {uuid} is absent from the catalogue")
 
         if not candidates:
             unmatched += 1
-        for uuid, station in sorted(candidates.items()):
+        for uuid, (station, reason, evidence) in sorted(candidates.items()):
             if str(UUID(uuid)) != uuid:
                 raise ValueError(f"Invalid Radio Browser UUID: {uuid}")
             review = reviews[programme_id].get(uuid)
             stream = station["url_resolved"] or station["url"]
             status, rank, reviewed_on = "candidate", None, None
-            evidence = f"{api_root}/json/stations/byuuid/{uuid}"
-            notes = f"Radio Browser name: {station['name']}"
+            evidence = evidence or f"{api_root}/json/stations/byuuid/{uuid}"
+            notes = f"{reason}. Radio Browser name: {station['name']}"
             if review and review["stream_url"] == stream:
                 status, rank = review["status"], int(review["rank"]) if review["rank"] else None
                 reviewed_on, evidence, notes = review["reviewed_on"], review["evidence_url"], review["notes"]
@@ -392,13 +530,16 @@ def validate(db, expected_count):
 def build(config, snapshot_path, output, pilot_only):
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
     selected, programmes = select_transmissions(config, snapshot, pilot_only)
+    national_ids = {
+        target["programme_id"] for target, _ in selected if target["register"] in {"public", "commercial"}
+    }
     with temporary_sibling(output) as temporary:
         with closing(sqlite3.connect(temporary)) as db:
             db.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
             with db:
                 import_fm(db, config, snapshot, selected, programmes)
                 apply_supplement(db)
-                import_streams(db, programmes, snapshot["radio_browser"])
+                import_streams(db, programmes, snapshot["radio_browser"], config, national_ids)
                 transmissions = validate(db, len(selected))
                 compare_streams(db, output)
                 matches = db.execute("SELECT COUNT(*) FROM stream_matches").fetchone()[0]

@@ -33,7 +33,52 @@
   "aliases_by_name": {
     "Petőfi Rádió": ["Petőfi"],
     "Bartók Rádió": ["MR3 Bartók Rádió"],
-    "Dankó Rádió": ["MR7 Dankó Rádió"]
+    "Dankó Rádió": ["MR7 Dankó Rádió"],
+    "Európa Rádió - A református értékadó": ["Európa Rádió Miskolc"],
+    "FM95 Rádió1": ["Rádió 1 Debrecen"],
+    "Rábaköz Rádió FM 94,5": ["Rábaköz Rádió"],
+    "Rádió 1 -Gong FM": ["Rádió 1 Gong"],
+    "Rádió Most Kaposvár": ["Rádió Most"]
+  },
+  "hir_fm": {
+    "source_url": "https://hirfm.hu/stream/",
+    "retrieved_on": "2026-12-30",
+    "central_url": "https://stream.rcs.revma.com/wevb267khf9uv",
+    "regions": [
+      {"sites": ["Békéscsaba"], "url": "https://stream.rcs.revma.com/na8775n8b2uvv"},
+      {"sites": ["Budapest"], "url": "https://stream.rcs.revma.com/wevb267khf9uv"},
+      {"sites": ["Debrecen"], "url": "https://stream.rcs.revma.com/ar1n48k8b2uvv"},
+      {"sites": ["Eger", "Gyöngyös"], "url": "https://stream.rcs.revma.com/3zbwnap8b2uvv"},
+      {"sites": ["Kecskemét"], "url": "https://stream.rcs.revma.com/p4bxggm8b2uvv"},
+      {"sites": ["Miskolc"], "url": "https://stream.rcs.revma.com/x2buzym8b2uvv"},
+      {"sites": ["Mosonmagyaróvár", "Győr", "Sopron"], "url": "https://stream.rcs.revma.com/ya49t8p8b2uvv"},
+      {"sites": ["Nyíregyháza"], "url": "https://stream.rcs.revma.com/bck7den8b2uvv"},
+      {"sites": ["Pécs", "Siklós"], "url": "https://stream.rcs.revma.com/amps0mn8b2uvv"},
+      {"sites": ["Salgótarján"], "url": "https://stream.rcs.revma.com/p4pwfnp8b2uvv"},
+      {"sites": ["Szeged", "Szentes"], "url": "https://stream.rcs.revma.com/u428wvn8b2uvv"},
+      {"sites": ["Székesfehérvár", "Dunaújváros"], "url": "https://stream.rcs.revma.com/z1tk0zn8b2uvv"},
+      {"sites": ["Szekszárd"], "url": "https://stream.rcs.revma.com/5yafywp8b2uvv"},
+      {"sites": ["Szigetvár", "Kaposvár"], "url": "https://stream.rcs.revma.com/eucersn8b2uvv"},
+      {"sites": ["Szolnok"], "url": "https://stream.rcs.revma.com/raeey2p8b2uvv"},
+      {"sites": ["Szombathely"], "url": "https://stream.rcs.revma.com/d502ehp8b2uvv"},
+      {"sites": ["Tatabánya"], "url": "https://stream.rcs.revma.com/rv8ywzp8b2uvv"},
+      {"sites": ["Veszprém"], "url": "https://stream.rcs.revma.com/vz46x5p8b2uvv"},
+      {"sites": ["Zalaegerszeg", "Nagykanizsa", "Keszthely"], "url": "https://stream.rcs.revma.com/g39qb3n8b2uvv"}
+    ]
+  },
+  "official_streams": {
+    "hu-budaors-radio-b010": {
+      "url": "http://stream.42netmedia.com:8000/budaorsradio",
+      "source_url": "http://www.budaors-radio.hu/sys/views/front/radio_pop.php",
+      "retrieved_on": "2026-12-30",
+      "locator": "Official online player, MP3 stream"
+    },
+    "hu-oxygen-fm-b05f": {
+      "url": "https://oxygenmusic.hu:8443/oxygenfm_gyor_sd",
+      "source_url": "https://oxygenfm.hu/",
+      "retrieved_on": "2026-12-30",
+      "locator": "Official player configuration, Győr 100.1 MHz"
+    }
   },
   "transmissions": [
     {"register": "public", "programme_id": "hu-kossuth", "site_id": "hu-budapest-omk", "site": "Budapest", "frequency_hz": 107800000},

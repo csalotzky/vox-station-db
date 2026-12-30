@@ -21,10 +21,12 @@ The pilot configuration in [hu-pilot.json](sources/hu-pilot.json) contains the r
 
 1. **Fetch.** Cache the [NMHH registers](PI-SOURCES.md#europe) and one Hungarian Radio Browser catalogue snapshot with their URLs and retrieval dates.
 2. **Parse and normalize.** Read the HTML tables using the configured columns and section captions. Import the original values and source locators, normalize MHz to Hz and PI to an integer, and derive ECC from the country table. Include ERP when the configured source supplies it. Group transmissions by normalized programme name and PI, keeping nominal site records per transmission unless the source identifies a shared facility.
-3. **Match by programme.** Search the cached catalogue by exact normalized names and explicit aliases, retaining regional and other programme qualifiers. Keep original and resolved URLs in the cache. Reuse earlier review decisions by programme ID and UUID. New matches start as `candidate`.
+3. **Match by programme.** Compare normalized names and explicit aliases. Allow spacing and frequency-label differences, and use the programme's transmitter localities to compare qualified names such as Best FM Eger. Keep a catalogue entry's stated frequency as a check against the NMHH frequencies and programme labels. Preserve regional and thematic qualifiers. Keep original and resolved URLs in the cache. Reuse earlier review decisions by programme ID and UUID. New matches start as `candidate`.
 4. **Build and check.** Write to a temporary SQLite file, validate its rows and source references, then replace the output on success. Report the count of programmes without candidates and flag changed or missing catalogue entries that need review.
 
-Station websites can be recorded as evidence for individual review decisions. The pilot takes its automatic matching inputs from the two catalogues. The first run uses deterministic matching. Optional AI can be evaluated against the same saved candidates later.
+Matching uses cached catalogue responses and checked-in evidence. The build applies deterministic rules, so it can also run offline.
+
+The Hungarian configuration records URLs published by the Budaörs Rádió and Oxygen FM players. Compare these with the catalogue URLs and keep the FM programme unmatched when the stream has no Radio Browser UUID. For Hír FM, map the official player URLs to their transmission areas. Prefer a local UUID and offer the player's default Budapest stream as a fallback candidate when the local stream has no catalogue entry. Label the fallback in the match notes.
 
 ## Seven-row reference cases
 
