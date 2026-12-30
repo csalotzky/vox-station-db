@@ -80,7 +80,7 @@ Link every imported programme, FM transmission, site, and range to its evidence.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `source_ref_id` | Text | Primary key. |
+| `source_ref_id` | Text | Deterministic primary key derived from the record, field, source URL and locator. |
 | `record_type` | Text | `programme`, `fm_transmission`, `transmitter_site`, or `fm_pi_range`. |
 | `record_id` | Text | ID of the referenced record, validated against `record_type` during import. |
 | `field_name` | Text, optional | Field supported by this evidence, such as `pi`, `ecc`, or `latitude_deg`. Empty for a whole-record reference. |

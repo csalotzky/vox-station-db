@@ -1,12 +1,15 @@
 """Write and validate SQLite output, then replace the previous build atomically."""
 
 from contextlib import closing
+from hashlib import sha256
+import json
 import sqlite3
 
 
 def add_source(db, record_type, record_id, field, value, source, locator,
                source_type="authority", evidence_type="assignment"):
-    source_id = f"{record_type}:{record_id}:{field}:{source['url']}:{locator}"
+    identity = (record_type, record_id, field, source["url"], locator)
+    source_id = sha256(json.dumps(identity, ensure_ascii=False).encode("utf-8")).hexdigest()
     db.execute("""
         INSERT INTO record_sources (
             source_ref_id, record_type, record_id, field_name, source_value, source_type,

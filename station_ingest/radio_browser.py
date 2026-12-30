@@ -21,7 +21,7 @@ def radio_catalogue(source, country_code):
 
 def fetch_catalogue(country_code):
     for mirror in MIRRORS:
-        url = f"https://{mirror}/json/stations/bycountrycodeexact/{country_code}"
+        url = f"https://{mirror}/json/stations/bycountrycodeexact/{country_code}?limit=100000"
         try:
             source = download(url)
             return source, len(radio_catalogue(source, country_code))

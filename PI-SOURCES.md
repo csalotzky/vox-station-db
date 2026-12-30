@@ -64,7 +64,7 @@ Wikipedia CSVs list article or category URLs. Expand categories recursively, ded
 
 | Country | Source | PI field or method | Official FM coverage |
 | --- | --- | --- | --- |
-| United States | [FCC LMS export](https://enterpriseefiling.fcc.gov/dataentry/public/tv/lmsDatabase.html), [RBDS standard](https://www.nrscstandards.org/standards-and-guidelines/documents/standards/IEC-62106-9.asp) | Calculate base PI from eligible four-letter K/W call signs | Full register (FCC FM licensing records) |
+| United States | [FCC FM public file directory](https://publicfiles.fcc.gov/api/service/fm/facility/getall), [NRSC FM allocations](https://picodes.nrscstandards.org/fs_pi_codes_allocated.html), [RBDS standard](https://www.nrscstandards.org/standards-and-guidelines/documents/standards/IEC-62106-9.asp) | Published `Active PI Code` by FCC facility ID | Partial (FM allocations matched to active FCC public files in the 50 states and DC) |
 
 ## South America
 

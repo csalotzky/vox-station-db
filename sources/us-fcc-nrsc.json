@@ -1,0 +1,11 @@
+{
+  "fcc_url": "https://publicfiles.fcc.gov/api/service/fm/facility/getall",
+  "nrsc_url": "https://picodes.nrscstandards.org/fs_pi_codes_allocated.html",
+  "ecc": {
+    "value": "A0",
+    "pi_prefixes": "123456789ABDE",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=12",
+    "locator": "Page 12, Table 6, United States of America",
+    "retrieved_on": "2026-12-30"
+  }
+}
