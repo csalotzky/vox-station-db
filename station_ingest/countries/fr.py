@@ -16,6 +16,7 @@ from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
+from ..wikipedia.combine import WikipediaFill
 
 
 MONTHS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
@@ -139,9 +140,11 @@ class FranceImporter:
         self.archive_urls = {url.rsplit("/", 1)[1]: url for url in config["archives"]}
         with (root / "sources/fr-arcom-programmes.csv").open(encoding="utf-8", newline="") as handle:
             self.allocations = list(csv.DictReader(handle))
-        self.source_urls = {**self.archive_urls, **{
+        self.official_urls = {**self.archive_urls, **{
             row["slug"]: config["arcom_base_url"] + row["slug"] for row in self.allocations
         }}
+        self.fill = WikipediaFill(root, self.country_code)
+        self.source_urls = {**self.official_urls, **self.fill.source_urls}
         self.pi_source = {"url": config["default_pi_source_url"], "retrieved_on": config["pi_sources_retrieved_on"]}
         self.ecc = config["ecc"]
         self.snapshot_path = root / ".cache/fr-jorf.json"
@@ -161,9 +164,13 @@ class FranceImporter:
             raise ValueError("No matching FM transmitter annexes in the configured JORF archives")
         return rows.values()
 
+    def fetch_sources(self):
+        return self.fill.fetch_sources(self.official_urls)
+
     def check_sources(self, snapshot):
         self.rows(snapshot)
         self.network_rows(snapshot)
+        self.fill.check_sources(snapshot)
 
     def network_rows(self, snapshot):
         result = []
@@ -286,6 +293,9 @@ class FranceImporter:
                            self.ecc, self.ecc["locator"], "standard", "derived")
 
         count = len(rows) + self.populate_networks(db, snapshot, programmes)
-        import_streams(db, programmes, catalogue["url"], stations, [])
         validate_fm_sources(db, self.country_code, count, ("frequency_hz", "pi", "programme_id", "site_id"))
-        return count
+        added = self.fill.apply(db, snapshot, programmes)
+        import_streams(db, programmes, catalogue["url"], stations, [])
+        if added:
+            validate_fm_sources(db, self.country_code, count + added, ("frequency_hz", "pi", "programme_id"))
+        return count + added

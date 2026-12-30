@@ -1,0 +1,93 @@
+{
+  "country_code": "IT",
+  "role": "primary",
+  "comment": "No official Italian transmitter list is in this repository, so Wikipedia is the primary source. The FM tables of Sendeanlage Monte Serra, Sender Monte Venda and Sender San Silvestro title its frequency column 'Kanal (MHz)', which reads as the ignored word 'Kanal' (a channel number) in every other table, so those tables are mapped by an override instead of a dictionary entry. A PI of a listed neighbour (Austria, Switzerland, France, Slovenia) gets that country's ECC; any other digit gets none and is counted in the report. Every PI from Wikipedia stays unverified.",
+  "categories": [
+    {
+      "lang": "de",
+      "title": "Kategorie:Sendeanlage in Italien",
+      "depth": 1
+    }
+  ],
+  "overrides": {
+    "de:Sendeanlage Monte Serra": {
+      "table_5": {
+        "columns": {
+          "1": "frequency_hz",
+          "2": "rds_ps",
+          "3": "pi",
+          "4": "programme",
+          "5": "erp_w"
+        }
+      }
+    },
+    "de:Sender Monte Venda": {
+      "table_5": {
+        "columns": {
+          "1": "frequency_hz",
+          "2": "ignore",
+          "3": "programme",
+          "4": "rds_ps",
+          "5": "pi",
+          "6": "region",
+          "7": "erp_w",
+          "8": "polarization"
+        }
+      }
+    },
+    "de:Sender San Silvestro": {
+      "table_1": {
+        "columns": {
+          "1": "frequency_hz",
+          "2": "programme",
+          "3": "rds_ps",
+          "4": "pi",
+          "5": "region",
+          "6": "erp_w",
+          "7": "polarization"
+        }
+      }
+    }
+  },
+  "ecc": {
+    "pi_prefix": "5",
+    "value": "E0",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Italy, PI country nibble 5 (ECC E0, Country Id 5)",
+    "retrieved_on": "2026-12-30"
+  },
+  "neighbours": [
+    {
+      "country": "Austria",
+      "pi_prefix": "A",
+      "value": "E0",
+      "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+      "locator": "Page 10, Table 3, Austria, PI country nibble A (ECC E0, Country Id A)",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "country": "Switzerland",
+      "pi_prefix": "4",
+      "value": "E1",
+      "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+      "locator": "Page 10, Table 3, Switzerland, PI country nibble 4 (ECC E1, Country Id 4)",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "country": "France",
+      "pi_prefix": "F",
+      "value": "E1",
+      "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+      "locator": "Page 10, Table 3, France, PI country nibble F (ECC E1, Country Id F)",
+      "retrieved_on": "2026-12-30"
+    },
+    {
+      "country": "Slovenia",
+      "pi_prefix": "9",
+      "value": "E4",
+      "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+      "locator": "Page 10, Table 3, Slovenia, PI country nibble 9 (ECC E4, Country Id 9)",
+      "retrieved_on": "2026-12-30"
+    }
+  ]
+}

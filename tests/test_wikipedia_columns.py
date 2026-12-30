@@ -56,6 +56,16 @@ class RealHeaderTests(unittest.TestCase):
                          ["frequency_hz", "rds_ps", "pi", "erp_w", "programme"])
         self.assertEqual(self.fields("de", "Frequenz", "ERP", "Programm"), ["frequency_hz", "erp_w", "programme"])
 
+    def test_monte_serra_table_needs_the_italian_override(self):
+        headers = ("Kanal (MHz)", "RDS <(PS)", "RDS (PI)", "Programm", "ERP (kW)")
+        self.assertEqual(self.fields("de", *headers)[0], "ignore")  # the unit is dropped, so it is the word Kanal
+        country = parse_country(json.loads((ROOT / "sources/wikipedia/countries/IT.json").read_text(encoding="utf-8")))
+        override = country.overrides["de:Sendeanlage Monte Serra"]["table_5"]["columns"]
+        cells = "".join(f"<th>{header}</th>" for header in headers)
+        table = parse_tables(f"<table><tr>{cells}</tr><tr>{'<td>x</td>' * len(headers)}</tr></table>", PAGE)[0]
+        result = map_columns(table, load_language(LANGUAGES / "de.json"), override)
+        self.assertEqual([column.field for column in result.columns], ["frequency_hz", "rds_ps", "pi", "programme", "erp_w"])
+
     def test_german_dab_and_tv_headers(self):
         self.assertEqual(self.fields("de", "Block", "Programme / (Datendienste)", "ERP (kW)", "Gleichwellennetz (SFN)"),
                          ["dab_channel", "programme", "erp_w", "ignore"])

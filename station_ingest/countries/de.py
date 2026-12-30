@@ -9,6 +9,7 @@ from ..matching import import_streams
 from ..normalization import frequency_hz
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
+from ..wikipedia.combine import WikipediaFill
 from ..xlsx import worksheet_rows
 
 
@@ -65,12 +66,18 @@ class GermanyImporter:
 
     def __init__(self, root):
         self.config = json.loads((root / "sources/de-public-value.json").read_text(encoding="utf-8"))
-        self.source_urls = {"public_value": self.config["url"]}
+        self.official_urls = {"public_value": self.config["url"]}
+        self.fill = WikipediaFill(root, self.country_code)
+        self.source_urls = {**self.official_urls, **self.fill.source_urls}
         self.snapshot_path = root / ".cache/de-public-value.json"
         self.output_path = root / ".cache/de-public-value.sqlite"
 
+    def fetch_sources(self):
+        return self.fill.fetch_sources(self.official_urls)
+
     def check_sources(self, snapshot):
         register_rows(snapshot["public_value"], self.config["sheet"])
+        self.fill.check_sources(snapshot)
 
     def populate(self, db, snapshot):
         source = snapshot["public_value"]
@@ -100,6 +107,10 @@ class GermanyImporter:
             if ecc is not None:
                 add_source(db, "fm_transmission", transmission_id, "ecc", ECC["value"], ECC,
                            f"Page 10, Table 3, Germany, PI nibble {code[0]}", "standard", "derived")
+        fields = ("pi", "frequency_hz", "programme_id")
+        validate_fm_sources(db, self.country_code, len(rows), fields, require_site=False)
+        added = self.fill.apply(db, snapshot, programmes)
         import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [])
-        validate_fm_sources(db, self.country_code, len(rows), ("pi", "frequency_hz", "programme_id"), require_site=False)
-        return len(rows)
+        if added:
+            validate_fm_sources(db, self.country_code, len(rows) + added, fields, require_site=False)
+        return len(rows) + added

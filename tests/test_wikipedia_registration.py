@@ -1,8 +1,10 @@
+import json
 import unittest
 
 from station_ingest.cli import IMPORTERS, ROOT
 from station_ingest.wikipedia.config import load_country, parse_country
-from station_ingest.wikipedia.importer import WikipediaImporter
+from station_ingest.wikipedia.importer import Build, WikipediaImporter
+from station_ingest.wikipedia.report import Report
 
 
 class WikipediaRegistrationTests(unittest.TestCase):
@@ -25,6 +27,27 @@ class WikipediaRegistrationTests(unittest.TestCase):
             parse_country(value)
         value["streams"] = {"alias": {}}
         with self.assertRaises(ValueError):
+            parse_country(value)
+
+
+    def test_a_row_takes_the_ecc_of_its_pi_country_from_the_site_country_or_a_listed_neighbour(self):
+        country = load_country(ROOT / "sources/wikipedia/countries/IT.json")
+        build = Build(None, country, Report("IT"))
+        self.assertEqual(build.ecc_for(0x5201), 0xE0)  # Italian PI on an Italian site
+        self.assertEqual(build.ecc_for(0xA203), 0xE0)  # Austrian PI on an Italian site (Gossensass)
+        self.assertEqual(build.ecc_for(0x4001), 0xE1)  # Swiss
+        self.assertEqual(build.ecc_for(0x9201), 0xE4)  # Slovenian
+        self.assertIsNone(build.ecc_for(0x8201))       # not a neighbour: no guess
+        self.assertEqual(build.ecc_entry(0xA203)["country"], "Austria")
+
+    def test_a_neighbour_cannot_use_a_digit_of_the_countrys_own_ecc(self):
+        value = json.loads((ROOT / "sources/wikipedia/countries/IT.json").read_text(encoding="utf-8"))
+        value["neighbours"][0]["pi_prefix"] = "5"
+        with self.assertRaisesRegex(ValueError, "own ecc"):
+            parse_country(value)
+        value = json.loads((ROOT / "sources/wikipedia/countries/IT.json").read_text(encoding="utf-8"))
+        del value["ecc"]
+        with self.assertRaisesRegex(ValueError, "neighbours"):
             parse_country(value)
 
 

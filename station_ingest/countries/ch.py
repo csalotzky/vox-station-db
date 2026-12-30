@@ -10,6 +10,7 @@ from ..normalization import frequency_hz, name_key
 from ..pdf_tables import read_pages
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
+from ..wikipedia.combine import WikipediaFill
 
 
 SITE_LINE = re.compile(r"(.+) ([A-Z0-9]{4}) ([\d.]+) MHz \d{2}\.\d{2}\.\d{4}")
@@ -139,9 +140,11 @@ class SwitzerlandImporter:
              "programmes": {self.config["programme"]: self.config["aliases"]}},
             *self.config["additional_licences"],
         ]
-        self.source_urls = {"register": self.config["register_url"], **{
+        self.official_urls = {"register": self.config["register_url"], **{
             licence["id"]: licence["url"] for licence in self.licences
         }}
+        self.fill = WikipediaFill(root, self.country_code)
+        self.source_urls = {**self.official_urls, **self.fill.source_urls}
         self.snapshot_path = root / ".cache/ch-bakom.json"
         self.output_path = root / ".cache/ch-bakom.sqlite"
 
@@ -156,8 +159,12 @@ class SwitzerlandImporter:
             raise ValueError("No BAKOM licence transmitters match the current register")
         return rows
 
+    def fetch_sources(self):
+        return self.fill.fetch_sources(self.official_urls)
+
     def check_sources(self, snapshot):
         self.rows(snapshot)
+        self.fill.check_sources(snapshot)
 
     def populate(self, db, snapshot):
         rows = self.rows(snapshot)
@@ -219,6 +226,9 @@ class SwitzerlandImporter:
             add_source(db, "fm_transmission", transmission_id, "status", f"{name}, {row['mhz']}",
                        snapshot["register"], f"BAKOM feature {registered['id']}, {registered['name']}",
                        evidence_type="reported")
-        import_streams(db, programmes, catalogue["url"], stations, [], national_ids=programmes)
         validate_fm_sources(db, self.country_code, len(rows), ("frequency_hz", "pi", "programme_id", "site_id", "status"))
-        return len(rows)
+        added = self.fill.apply(db, snapshot, programmes)
+        import_streams(db, programmes, catalogue["url"], stations, [], national_ids=programmes)
+        if added:
+            validate_fm_sources(db, self.country_code, len(rows) + added, ("frequency_hz", "pi", "programme_id"))
+        return len(rows) + added

@@ -8,6 +8,7 @@ from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
+from ..wikipedia.combine import WikipediaFill
 from ..xlsx import worksheet_rows
 
 
@@ -60,12 +61,18 @@ class IrelandImporter:
 
     def __init__(self, root):
         self.config = json.loads((root / "sources/ie-comreg.json").read_text(encoding="utf-8"))
-        self.source_urls = {"comreg": self.config["register_url"]}
+        self.official_urls = {"comreg": self.config["register_url"]}
+        self.fill = WikipediaFill(root, self.country_code)
+        self.source_urls = {**self.official_urls, **self.fill.source_urls}
         self.snapshot_path = root / ".cache/ie-comreg.json"
         self.output_path = root / ".cache/ie-comreg.sqlite"
 
+    def fetch_sources(self):
+        return self.fill.fetch_sources(self.official_urls)
+
     def check_sources(self, snapshot):
         register_rows(snapshot["comreg"])
+        self.fill.check_sources(snapshot)
 
     def populate(self, db, snapshot):
         source = snapshot["comreg"]
@@ -126,6 +133,9 @@ class IrelandImporter:
                 add_source(db, "fm_transmission", transmission_id, "ecc", ecc["value"],
                            ecc, ecc["locator"], "standard", "derived")
 
-        import_streams(db, programmes, catalogue["url"], stations, [], national_ids=programmes)
         validate_fm_sources(db, self.country_code, len(rows), tuple(field for field, _, _ in fields))
-        return len(rows)
+        added = self.fill.apply(db, snapshot, programmes)
+        import_streams(db, programmes, catalogue["url"], stations, [], national_ids=programmes)
+        if added:
+            validate_fm_sources(db, self.country_code, len(rows) + added, ("frequency_hz", "pi", "programme_id"))
+        return len(rows) + added

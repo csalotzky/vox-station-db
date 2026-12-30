@@ -10,6 +10,7 @@ from ..normalization import frequency_hz, name_key
 from ..pdf_tables import read_grid
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
+from ..wikipedia.combine import WikipediaFill
 
 
 HEADER = [
@@ -74,12 +75,18 @@ class FinlandImporter:
 
     def __init__(self, root):
         self.config = json.loads((root / "sources/fi-digita.json").read_text(encoding="utf-8"))
-        self.source_urls = {"digita": self.config["register_url"]}
+        self.official_urls = {"digita": self.config["register_url"]}
+        self.fill = WikipediaFill(root, self.country_code)
+        self.source_urls = {**self.official_urls, **self.fill.source_urls}
         self.snapshot_path = root / ".cache/fi-digita.json"
         self.output_path = root / ".cache/fi-digita.sqlite"
 
+    def fetch_sources(self):
+        return self.fill.fetch_sources(self.official_urls)
+
     def check_sources(self, snapshot):
         register_rows(snapshot["digita"])
+        self.fill.check_sources(snapshot)
 
     def populate(self, db, snapshot):
         source = snapshot["digita"]
@@ -138,7 +145,10 @@ class FinlandImporter:
                 add_source(db, "fm_transmission", transmission_id, "ecc", ecc["value"],
                            ecc, ecc["locator"], "standard", "derived")
 
-        import_streams(db, programmes, catalogue["url"], stations, [], national_ids=programmes)
         validate_fm_sources(db, self.country_code, len(rows),
                             ("frequency_hz", "pi", "rds_ps", "programme_id", "site_id"))
-        return len(rows)
+        added = self.fill.apply(db, snapshot, programmes)
+        import_streams(db, programmes, catalogue["url"], stations, [], national_ids=programmes)
+        if added:
+            validate_fm_sources(db, self.country_code, len(rows) + added, ("frequency_hz", "pi", "programme_id"))
+        return len(rows) + added

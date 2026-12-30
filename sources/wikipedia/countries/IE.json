@@ -1,0 +1,19 @@
+{
+  "country_code": "IE",
+  "role": "fill_rows",
+  "comment": "The official list is partial and has no site coordinates: Wikipedia rows match by frequency and PI, add the transmissions it lacks (unverified) and give matched ones a site. Every PI from Wikipedia stays unverified.",
+  "categories": [
+    {
+      "lang": "en",
+      "title": "Category:Transmitter sites in Ireland",
+      "depth": 1
+    }
+  ],
+  "ecc": {
+    "pi_prefix": "2",
+    "value": "E3",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Ireland, PI country nibble 2 (ECC E3)",
+    "retrieved_on": "2026-12-30"
+  }
+}
