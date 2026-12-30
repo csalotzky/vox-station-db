@@ -59,7 +59,7 @@ typedef struct              // 20 bytes, sorted by ecc, then code
 - Only data that may be passed on goes into this repository: it is public.
 - Nothing from RadioDNS may be collected: its terms allow showing it live, not building tables from it.
 - Do not copy another provider's database without permission. Check the terms of every source before using it, and write the source down.
-- Radio Browser data is public domain. See the [PI source catalogue](PI-SOURCES.md) for country-specific PI assignments and coverage.
+- Radio Browser data is public domain. See the [ID source catalogue](ID-SOURCES.md) for country-specific PI assignments and coverage.
 
 ## Radio export
 

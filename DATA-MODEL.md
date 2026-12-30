@@ -6,7 +6,7 @@ The first release maps FM RDS `(ECC, PI)` to Radio Browser station UUIDs. The bu
 
 | Data | Format |
 | --- | --- |
-| Source lists | Keep official sources and direct Wikipedia category links in [PI-SOURCES.md](PI-SOURCES.md). |
+| Source lists | Keep official sources and direct Wikipedia category links in [ID-SOURCES.md](ID-SOURCES.md). |
 | Imported and normalized records | Build a single SQLite database locally. It supports joins across programmes, frequencies, sites, and UUIDs. Country codes allow country-level imports and exports. |
 | Curated Radio Browser matches | Keep `stream_matches` and any `fm_lookup_preferences` as CSVs in Git. Preserve stable programme IDs so a reimport can reuse approved and rejected matches. |
 | Radio release | Export the lookup rows as CSV for the generator, then publish the compact binary described in the [README](README.md). |
