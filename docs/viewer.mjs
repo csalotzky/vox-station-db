@@ -163,7 +163,8 @@ async function loadDatabase(label, readBytes) {
     tables = loadedTables;
     fileStatus.textContent = label;
     fillSelect(tableSelect, tables, 'Select a table');
-    tableSelect.value = tables.find(name => name === 'fm_transmissions') ?? tables[0] ?? '';
+    tableSelect.value = ['fm_overview', 'fm_transmissions'].find(name => tables.includes(name))
+      ?? tables[0] ?? '';
     selectTable();
   } catch (error) {
     loadedDatabase?.close();

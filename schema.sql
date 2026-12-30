@@ -32,6 +32,7 @@ CREATE TABLE fm_transmissions (
     pi_verification TEXT,
     rds_ps TEXT,
     erp_w REAL,
+    erp_max_w REAL,
     polarization TEXT,
     antenna_height_agl_m REAL,
     status TEXT NOT NULL
@@ -78,3 +79,24 @@ CREATE TABLE fm_lookup_preferences (
     PRIMARY KEY (ecc, pi, programme_id),
     UNIQUE (ecc, pi, rank)
 );
+
+CREATE VIEW fm_overview AS
+SELECT fm.transmission_id, programme.name AS programme_name, site.name AS site_name,
+       programme.country_code, fm.frequency_hz, fm.pi, fm.ecc, fm.polarization,
+       fm.erp_w, fm.erp_max_w, site.latitude_deg, site.longitude_deg, fm.pi_verification
+FROM fm_transmissions AS fm
+JOIN programmes AS programme USING (programme_id)
+LEFT JOIN transmitter_sites AS site USING (site_id);
+
+CREATE VIEW fm_transmission_sources AS
+SELECT fm.transmission_id, programme.name AS programme_name, site.name AS site_name,
+       programme.country_code, fm.frequency_hz, fm.pi, fm.pi_verification,
+       source.record_type, source.field_name, source.source_value, source.source_type,
+       source.evidence_type, source.source_url, source.locator, source.retrieved_on
+FROM fm_transmissions AS fm
+JOIN programmes AS programme USING (programme_id)
+LEFT JOIN transmitter_sites AS site USING (site_id)
+JOIN record_sources AS source ON
+    (source.record_type = 'fm_transmission' AND source.record_id = fm.transmission_id)
+    OR (source.record_type = 'programme' AND source.record_id = programme.programme_id)
+    OR (source.record_type = 'transmitter_site' AND source.record_id = site.site_id);

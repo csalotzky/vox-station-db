@@ -2,13 +2,15 @@
 
 A small table that tells a VOX radio which [Radio Browser](https://www.radio-browser.info/) web stream belongs to an FM or DAB station. This repository builds it: the source data, the scripts and the released binary. The radio side (download, check, lookup) lives in [vox-core](https://github.com/csalotzky/vox-core).
 
-Status: the layout below is designed, nothing is implemented yet.
+The Hungarian FM pilot is available in SQLite. The radio export is planned.
 
 See the [station data model](DATA-MODEL.md) for storage, Radio Browser matching, and the data retained for DX.
 
 ## Database viewer
 
-The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/vox-station-db.sqlite` automatically. The file contains the empty [station schema](schema.sql) until a dataset is published. Choose a table and use the country, PI, and verification filters where supported. The [local file mode](https://csalotzky.github.io/vox-station-db/?local=1) keeps your SQLite file in the browser.
+The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/vox-station-db.sqlite` automatically. The Hungarian pilot covers seven FM transmissions. Select `fm_transmission_sources` for field-level sources, the original values and the location of each value in its source. Use the country, PI, and verification filters to narrow either view. The [local file mode](https://csalotzky.github.io/vox-station-db/?local=1) keeps your SQLite file in the browser.
+
+The pilot stores published maximum ERP in `erp_max_w` and frequency-plan coordinates as coordinated site locations. The source locators identify the historical reports and plans. For other countries, start with the station register and collect ERP when it is readily available there or in a linked official table. Rebuild the curated pilot with `node scripts/build-hu-pilot.cjs`.
 
 In the repository's GitHub Pages settings, select **Deploy from a branch**, then **main** and **/docs**. The viewer bundles [sql.js 1.17.0](https://github.com/sql-js/sql.js/releases/tag/v1.17.0) under its [MIT licence](docs/vendor/sql.js/LICENSE).
 

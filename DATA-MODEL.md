@@ -45,6 +45,7 @@ One row per programme, frequency, site and known PI variant. A switched PI can h
 | `pi_verification` | Text, optional | `unverified`, `verified`, or `conflicting` for the PI assignment to this programme and transmission. Empty when PI is unknown. |
 | `rds_ps` | Text, optional | RDS Programme Service name as published. |
 | `erp_w` | Real, optional | Effective radiated power in watts. |
+| `erp_max_w` | Real, optional | Maximum ERP in watts from a frequency plan or licence. |
 | `polarization` | Text, optional | `horizontal`, `vertical`, `mixed`, or `circular` when known. |
 | `antenna_height_agl_m` | Real, optional | Height of this transmitting antenna above ground in metres. |
 | `status` | Text | `active`, `former`, or `unknown`. |
