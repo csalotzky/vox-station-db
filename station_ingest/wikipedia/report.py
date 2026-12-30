@@ -19,6 +19,9 @@ class Report:
     conflicts: list = field(default_factory=list)
     name_variants: list = field(default_factory=list)
     imported: Counter = field(default_factory=Counter)
+    unmatched: list = field(default_factory=list)
+    disagreements: list = field(default_factory=list)
+    notes: list = field(default_factory=list)
 
     def add_page(self, record, result):
         """Fold the tables and rows of one parsed article into the report."""
@@ -73,6 +76,9 @@ class Report:
             ("Applied overrides", [f"{item['page']} table {item['table']}: {item['override']}" for item in self.overrides]),
             ("PI conflicts between pages", self.conflicts),
             ("Same frequency, site and PI under different programme names", self.name_variants),
+            ("Wikipedia rows without an official transmission", self.unmatched),
+            ("Wikipedia values that differ from the official source (not applied)", self.disagreements),
+            ("Notes", self.notes),
             ("Flags", [f"{count:4d}  {flag}" for flag, count in sorted(self.flags.items())]),
         ):
             if entries:

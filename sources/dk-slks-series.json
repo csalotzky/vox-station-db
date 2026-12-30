@@ -1,0 +1,772 @@
+{
+ "comment": "PI series of the SLKS list of assigned local-radio FM RDS PI codes, revision 20171219. The variable v is one hexadecimal digit from 4 to F (legend of the list). A series is a network-level allocation: it does not say which of the twelve codes a transmitter uses, and other networks may use it by agreement. National networks are not in the list.",
+ "url": "https://slks.dk/fileadmin/user_upload/0_SLKS/Dokumenter/Medier/Radio/2017/kommerciel_radio/Udbud_af_kommerciel_lokalradio/Lister/PIkoder20171219.pdf",
+ "retrieved_on": "2026-12-30",
+ "locator": "Table Sendenet / PI-kodeserie",
+ "series": {
+  "9v0A": [
+   "Storkøbenhavn 13",
+   "Thy 11"
+  ],
+  "9v0B": [
+   "Frederikshavn-Skagen 6"
+  ],
+  "9v0C": [
+   "Himmerland-Øst 1"
+  ],
+  "9v0D": [
+   "Jammerbugt 3"
+  ],
+  "9v0F": [
+   "Herning-Holstebro 6"
+  ],
+  "9v10": [
+   "Horsens 2"
+  ],
+  "9v11": [
+   "Randers-Djursland 1"
+  ],
+  "9v12": [
+   "Svendborg-Langeland-Ærø 7"
+  ],
+  "9v13": [
+   "Vejle 5"
+  ],
+  "9v14": [
+   "Viborg 2"
+  ],
+  "9v15": [
+   "Storkøbenhavn 9"
+  ],
+  "9v16": [
+   "Odense 2"
+  ],
+  "9v17": [
+   "Randers-Djursland 10"
+  ],
+  "9v18": [
+   "Storkøbenhavn 19"
+  ],
+  "9v19": [
+   "Aarhus 1"
+  ],
+  "9v1A": [
+   "Storkøbenhavn 17"
+  ],
+  "9v1B": [
+   "Østfyn 2"
+  ],
+  "9v1C": [
+   "Ribe-Billund 4"
+  ],
+  "9v1D": [
+   "Sønderjylland vest 6"
+  ],
+  "9v1E": [
+   "Herning-Holstebro 3",
+   "Roskilde 6"
+  ],
+  "9v1F": [
+   "Kolding 3"
+  ],
+  "9v20": [
+   "Storkøbenhavn 4"
+  ],
+  "9v21": [
+   "Ribe-Billund 3"
+  ],
+  "9v22": [
+   "Østfyn 3"
+  ],
+  "9v24": [
+   "Storkøbenhavn 18"
+  ],
+  "9v25": [
+   "Sønderjylland vest 3"
+  ],
+  "9v26": [
+   "Aabenraa 2"
+  ],
+  "9v27": [
+   "Thy 8"
+  ],
+  "9v28": [
+   "Storkøbenhavn 23",
+   "Storkøbenhavn 3"
+  ],
+  "9v29": [
+   "Aarhus 5"
+  ],
+  "9v2A": [
+   "Storkøbenhavn 20"
+  ],
+  "9v2B": [
+   "Nordsjælland 10"
+  ],
+  "9v2C": [
+   "Skive 1"
+  ],
+  "9v2D": [
+   "Svendborg-Langeland-Ærø 6"
+  ],
+  "9v2E": [
+   "Storkøbenhavn 15",
+   "Thy 10"
+  ],
+  "9v2F": [
+   "Randers-Djursland 6"
+  ],
+  "9v30": [
+   "Svendborg-Langeland-Ærø 2"
+  ],
+  "9v31": [
+   "Storkøbenhavn 12",
+   "Thy 12"
+  ],
+  "9v32": [
+   "Nordsjælland 8"
+  ],
+  "9v33": [
+   "Jammerbugt 6",
+   "Sorø-Ringsted 4"
+  ],
+  "9v34": [
+   "Frederikshavn-Skagen 4",
+   "Nordsjælland 1"
+  ],
+  "9v35": [
+   "Nordfyn 2",
+   "Nordsjælland 9"
+  ],
+  "9v36": [
+   "Nordfyn 3"
+  ],
+  "9v37": [
+   "Nordsjælland 4",
+   "Storkøbenhavn 8"
+  ],
+  "9v38": [
+   "Roskilde 2"
+  ],
+  "9v39": [
+   "Nordsjælland 12"
+  ],
+  "9v3A": [
+   "Odense 5"
+  ],
+  "9v3B": [
+   "Viborg 1"
+  ],
+  "9v3C": [
+   "Randers-Djursland 8"
+  ],
+  "9v3D": [
+   "Roskilde 3"
+  ],
+  "9v3E": [
+   "Silkeborg 10"
+  ],
+  "9v3F": [
+   "Roskilde 7"
+  ],
+  "9v40": [
+   "Skive 2"
+  ],
+  "9v41": [
+   "Vejle 3"
+  ],
+  "9v42": [
+   "Mors 2"
+  ],
+  "9v43": [
+   "Aarhus 8"
+  ],
+  "9v44": [
+   "Haderslev 1"
+  ],
+  "9v45": [
+   "Silkeborg 9"
+  ],
+  "9v46": [
+   "Lolland-Falster 4",
+   "Randers-Djursland 5"
+  ],
+  "9v47": [
+   "Silkeborg 8"
+  ],
+  "9v48": [
+   "Ribe-Billund 6"
+  ],
+  "9v4A": [
+   "Silkeborg 12"
+  ],
+  "9v4B": [
+   "Holbæk-Odsherred-Kalundborg 2"
+  ],
+  "9v4C": [
+   "Aarhus 6",
+   "Køge 1"
+  ],
+  "9v4D": [
+   "Kolding 5"
+  ],
+  "9v4E": [
+   "Haderslev 5"
+  ],
+  "9v4F": [
+   "Horsens 5",
+   "Nordsjælland 3"
+  ],
+  "9v50": [
+   "Vejle 4"
+  ],
+  "9v51": [
+   "Fredericia 3"
+  ],
+  "9v52": [
+   "Aarhus 7"
+  ],
+  "9v53": [
+   "Sorø-Ringsted 1"
+  ],
+  "9v54": [
+   "Sønderborg-Alssund 1"
+  ],
+  "9v55": [
+   "Bornholm 2",
+   "Thy 7"
+  ],
+  "9v56": [
+   "Herning-Holstebro 7"
+  ],
+  "9v57": [
+   "Holbæk-Odsherred-Kalundborg 4"
+  ],
+  "9v58": [
+   "Mors 3"
+  ],
+  "9v59": [
+   "Holbæk-Odsherred-Kalundborg 1",
+   "Sønderjylland vest 1"
+  ],
+  "9v5A": [
+   "Nordsjælland 13",
+   "Svendborg-Langeland-Ærø 9"
+  ],
+  "9v5B": [
+   "Ringkøbing-Skjern 5"
+  ],
+  "9v5C": [
+   "Roskilde 5"
+  ],
+  "9v5D": [
+   "Lolland-Falster 7",
+   "Skive 4"
+  ],
+  "9v5E": [
+   "Stevns/Faxe 4"
+  ],
+  "9v5F": [
+   "Randers-Djursland 4"
+  ],
+  "9v60": [
+   "Jammerbugt 2"
+  ],
+  "9v61": [
+   "Storkøbenhavn 21"
+  ],
+  "9v62": [
+   "Stevns/Faxe 2",
+   "Thy 6"
+  ],
+  "9v63": [
+   "Varde 3"
+  ],
+  "9v64": [
+   "Slagelse 4"
+  ],
+  "9v65": [
+   "Holbæk-Odsherred-Kalundborg 5"
+  ],
+  "9v66": [
+   "Randers-Djursland 9"
+  ],
+  "9v67": [
+   "Aarhus 12"
+  ],
+  "9v68": [
+   "Kolding 4"
+  ],
+  "9v69": [
+   "Odense 6"
+  ],
+  "9v6A": [
+   "Faaborg-Midtfyn 2"
+  ],
+  "9v6B": [
+   "Thy 9"
+  ],
+  "9v6C": [
+   "Storkøbenhavn 22"
+  ],
+  "9v6D": [
+   "Østfyn 7"
+  ],
+  "9v6E": [
+   "Silkeborg 2"
+  ],
+  "9v6F": [
+   "Silkeborg 1"
+  ],
+  "9v70": [
+   "Esbjerg-Fanø 4"
+  ],
+  "9v71": [
+   "Esbjerg-Fanø 5"
+  ],
+  "9v72": [
+   "Vejle 1"
+  ],
+  "9v73": [
+   "Esbjerg-Fanø 6"
+  ],
+  "9v74": [
+   "Himmerland-Øst 3"
+  ],
+  "9v75": [
+   "Bornholm 1",
+   "Brønderslev 1"
+  ],
+  "9v77": [
+   "Horsens 4"
+  ],
+  "9v78": [
+   "Aabenraa 5",
+   "Køge 4"
+  ],
+  "9v79": [
+   "Nordsjælland 5",
+   "Ulfborg-Vemb 2"
+  ],
+  "9v7A": [
+   "Vejle 6"
+  ],
+  "9v7B": [
+   "Randers-Djursland 12"
+  ],
+  "9v7C": [
+   "Silkeborg 7"
+  ],
+  "9v7D": [
+   "Svendborg-Langeland-Ærø 3"
+  ],
+  "9v7E": [
+   "Viborg 4"
+  ],
+  "9v7F": [
+   "Østfyn 4"
+  ],
+  "9v80": [
+   "Aabenraa 4"
+  ],
+  "9v81": [
+   "Aalborg 4"
+  ],
+  "9v82": [
+   "Aarhus 10",
+   "Sorø-Ringsted 3"
+  ],
+  "9v83": [
+   "Frederikshavn-Skagen 1"
+  ],
+  "9v84": [
+   "Randers-Djursland 11"
+  ],
+  "9v85": [
+   "Nordfyn 4"
+  ],
+  "9v86": [
+   "Vestfyn 6"
+  ],
+  "9v87": [
+   "Lolland-Falster 1"
+  ],
+  "9v88": [
+   "Næstved 2"
+  ],
+  "9v89": [
+   "Faaborg-Midtfyn 5"
+  ],
+  "9v8A": [
+   "Storkøbenhavn 11"
+  ],
+  "9v8B": [
+   "Nordsjælland 11"
+  ],
+  "9v8C": [
+   "Lolland-Falster 3",
+   "Randers-Djursland 7"
+  ],
+  "9v8D": [
+   "Ribe-Billund 2"
+  ],
+  "9v8E": [
+   "Silkeborg 3"
+  ],
+  "9v8F": [
+   "Slagelse 5"
+  ],
+  "9v90": [
+   "Storkøbenhavn 10"
+  ],
+  "9v91": [
+   "Sønderjylland vest 5"
+  ],
+  "9v92": [
+   "Vejle 2"
+  ],
+  "9v93": [
+   "Vestfyn 3"
+  ],
+  "9v94": [
+   "Thy 5",
+   "Vordingborg-Møn 2"
+  ],
+  "9v96": [
+   "Jammerbugt 1",
+   "Sorø-Ringsted 5"
+  ],
+  "9v97": [
+   "Hjørring 2"
+  ],
+  "9v98": [
+   "Aarhus 9"
+  ],
+  "9v99": [
+   "Silkeborg 5"
+  ],
+  "9v9A": [
+   "Svendborg-Langeland-Ærø 1"
+  ],
+  "9v9B": [
+   "Faaborg-Midtfyn 4"
+  ],
+  "9v9C": [
+   "Svendborg-Langeland-Ærø 8"
+  ],
+  "9v9D": [
+   "Vestfyn 1"
+  ],
+  "9v9E": [
+   "Hjørring 1"
+  ],
+  "9v9F": [
+   "Ribe-Billund 5",
+   "Storkøbenhavn 2"
+  ],
+  "9vA0": [
+   "Storkøbenhavn 1",
+   "Varde 4"
+  ],
+  "9vA1": [
+   "Viborg 3"
+  ],
+  "9vA2": [
+   "Randers-Djursland 2"
+  ],
+  "9vA3": [
+   "Randers-Djursland 3"
+  ],
+  "9vA4": [
+   "Skive 3"
+  ],
+  "9vA5": [
+   "Vejle 7",
+   "Vordingborg-Møn 1"
+  ],
+  "9vA6": [
+   "Silkeborg 6"
+  ],
+  "9vA7": [
+   "Herning-Holstebro 4"
+  ],
+  "9vA8": [
+   "Kolding 2"
+  ],
+  "9vA9": [
+   "Aarhus 2"
+  ],
+  "9vAA": [
+   "Aarhus 4"
+  ],
+  "9vAB": [
+   "Sønderjylland vest 2"
+  ],
+  "9vAC": [
+   "Esbjerg-Fanø 2"
+  ],
+  "9vAD": [
+   "Herning-Holstebro 5"
+  ],
+  "9vAE": [
+   "Mors 4",
+   "Storkøbenhavn 6"
+  ],
+  "9vAF": [
+   "Mors 1"
+  ],
+  "9vB0": [
+   "Frederikshavn-Skagen 2"
+  ],
+  "9vB1": [
+   "Silkeborg 4"
+  ],
+  "9vB2": [
+   "Thy 4"
+  ],
+  "9vB3": [
+   "Himmerland-Øst 2"
+  ],
+  "9vB4": [
+   "Jammerbugt 5"
+  ],
+  "9vB5": [
+   "Thy 3"
+  ],
+  "9vB6": [
+   "Nordsjælland 2"
+  ],
+  "9vB7": [
+   "Vestfyn 7"
+  ],
+  "9vB8": [
+   "Odense 3"
+  ],
+  "9vB9": [
+   "Ulfborg-Vemb 1"
+  ],
+  "9vBA": [
+   "Ringkøbing-Skjern 4"
+  ],
+  "9vBB": [
+   "Frederikshavn-Skagen 10",
+   "Storkøbenhavn 7"
+  ],
+  "9vBC": [
+   "Faaborg-Midtfyn 3"
+  ],
+  "9vBD": [
+   "Esbjerg-Fanø 3"
+  ],
+  "9vBE": [
+   "Ribe-Billund 7"
+  ],
+  "9vBF": [
+   "Herning-Holstebro 1"
+  ],
+  "9vC0": [
+   "Sønderjylland vest 7"
+  ],
+  "9vC1": [
+   "Himmerland-Øst 4",
+   "Stevns/Faxe 1"
+  ],
+  "9vC2": [
+   "Ringkøbing-Skjern 6"
+  ],
+  "9vC3": [
+   "Herning-Holstebro 2"
+  ],
+  "9vC4": [
+   "Aalborg 3",
+   "Nordsjælland 7"
+  ],
+  "9vC5": [
+   "Haderslev 2"
+  ],
+  "9vC6": [
+   "Ringkøbing-Skjern 2"
+  ],
+  "9vC7": [
+   "Roskilde 1"
+  ],
+  "9vC8": [
+   "Esbjerg-Fanø 1"
+  ],
+  "9vC9": [
+   "Faaborg-Midtfyn 1"
+  ],
+  "9vCA": [
+   "Haderslev 3"
+  ],
+  "9vCB": [
+   "Haderslev 4"
+  ],
+  "9vCC": [
+   "Kolding 1"
+  ],
+  "9vCD": [
+   "Aalborg 2",
+   "Lolland-Falster 6"
+  ],
+  "9vCE": [
+   "Nordfyn 5"
+  ],
+  "9vCF": [
+   "Aalborg 1"
+  ],
+  "9vD0": [
+   "Odense 4"
+  ],
+  "9vD1": [
+   "Ribe-Billund 1"
+  ],
+  "9vD2": [
+   "Ringkøbing-Skjern 7"
+  ],
+  "9vD3": [
+   "Svendborg-Langeland-Ærø 4"
+  ],
+  "9vD4": [
+   "Svendborg-Langeland-Ærø 5"
+  ],
+  "9vD5": [
+   "Sønderborg-Alssund 2"
+  ],
+  "9vD6": [
+   "Sønderjylland vest 4"
+  ],
+  "9vD7": [
+   "Varde 2"
+  ],
+  "9vD8": [
+   "Østfyn 1"
+  ],
+  "9vD9": [
+   "Østfyn 5"
+  ],
+  "9vDA": [
+   "Aabenraa 1"
+  ],
+  "9vDB": [
+   "Næstved 1"
+  ],
+  "9vDC": [
+   "Slagelse 1"
+  ],
+  "9vDD": [
+   "Vordingborg-Møn 4"
+  ],
+  "9vDE": [
+   "Ringkøbing-Skjern 1",
+   "Storkøbenhavn 16"
+  ],
+  "9vDF": [
+   "Slagelse 2"
+  ],
+  "9vE0": [
+   "Næstved 3"
+  ],
+  "9vE1": [
+   "Roskilde 4"
+  ],
+  "9vE2": [
+   "Fredericia 1",
+   "Storkøbenhavn 14"
+  ],
+  "9vE3": [
+   "Stevns/Faxe 3",
+   "Vestfyn 4"
+  ],
+  "9vE4": [
+   "Nordsjælland 6"
+  ],
+  "9vE5": [
+   "Østfyn 8"
+  ],
+  "9vE6": [
+   "Bornholm 3",
+   "Frederikshavn-Skagen 3"
+  ],
+  "9vE7": [
+   "Horsens 3"
+  ],
+  "9vE8": [
+   "Holbæk-Odsherred-Kalundborg 3"
+  ],
+  "9vE9": [
+   "Frederikshavn-Skagen 9"
+  ],
+  "9vEA": [
+   "Køge 3"
+  ],
+  "9vEB": [
+   "Frederikshavn-Skagen 8",
+   "Lolland-Falster 5"
+  ],
+  "9vEC": [
+   "Frederikshavn-Skagen 7",
+   "Vordingborg-Møn 3"
+  ],
+  "9vED": [
+   "Sorø-Ringsted 2"
+  ],
+  "9vEE": [
+   "Ribe-Billund 8"
+  ],
+  "9vEF": [
+   "Ringkøbing-Skjern 3"
+  ],
+  "9vF0": [
+   "Storkøbenhavn 5",
+   "Sønderborg-Alssund 3"
+  ],
+  "9vF1": [
+   "Vestfyn 2"
+  ],
+  "9vF2": [
+   "Silkeborg 11"
+  ],
+  "9vF3": [
+   "Varde 1"
+  ],
+  "9vF4": [
+   "Vestfyn 5"
+  ],
+  "9vF5": [
+   "Østfyn 6"
+  ],
+  "9vF6": [
+   "Aarhus 11"
+  ],
+  "9vF7": [
+   "Horsens 1"
+  ],
+  "9vF8": [
+   "Thy 1"
+  ],
+  "9vF9": [
+   "Faaborg-Midtfyn 6"
+  ],
+  "9vFA": [
+   "Fredericia 2"
+  ],
+  "9vFB": [
+   "Jammerbugt 4",
+   "Køge 2"
+  ],
+  "9vFC": [
+   "Frederikshavn-Skagen 5",
+   "Lolland-Falster 2"
+  ],
+  "9vFD": [
+   "Nordfyn 1"
+  ],
+  "9vFE": [
+   "Aabenraa 3"
+  ],
+  "9vFF": [
+   "Hjørring 3"
+  ]
+ }
+}

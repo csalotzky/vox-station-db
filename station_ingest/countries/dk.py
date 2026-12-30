@@ -1,4 +1,9 @@
-"""Import Danish FM frequency licences and reviewed SLKS network allocations."""
+"""Import Danish FM frequency licences and reviewed SLKS network allocations.
+
+The register has no PI and names only licence holders. When the snapshot also holds the Wikipedia
+articles (role ``fill_fields``), a transmission that one article row matches exactly gets that row's
+PI (unverified), its missing values and the station name; see ``wikipedia.combine``.
+"""
 
 import csv
 from datetime import datetime, timezone
@@ -11,8 +16,13 @@ import re
 from urllib.parse import urlencode
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
+from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
+from ..radio_browser import radio_catalogue
+from ..snapshots import temporary_sibling
 from ..storage import add_source
+from ..wikipedia.combine import apply_fill
+from ..wikipedia.importer import Build, WikipediaImporter
 
 
 REGISTER = "https://frekvensregister.sdfi.dk/Search/ExportOption.aspx"
@@ -95,18 +105,29 @@ def allocation_key(row, licence, position, hz):
     return licence, position, hz, name_key(row["Navn"]), name_key(row["Bynavn"])
 
 
+def series_for(pi, series):
+    """The SLKS series (network names) a PI belongs to: ``9v<xx>`` with v from 4 to F."""
+    text = f"{pi:04X}"
+    return series.get("9v" + text[2:], []) if text[0] == "9" and text[1] in "456789ABCDEF" else []
+
+
 class DenmarkImporter:
     country_code = "DK"
-    uses_radio_browser = False
-    source_urls = {"register": EXPORT}
 
     def __init__(self, root):
         self.snapshot_path = root / ".cache/dk-fm.json"
         self.output_path = root / ".cache/dk-fm.sqlite"
         self.allocations = json.loads((root / "sources/dk-slks-links.json").read_text(encoding="utf-8"))
+        self.series = json.loads((root / "sources/dk-slks-series.json").read_text(encoding="utf-8"))["series"]
+        self.wikipedia = WikipediaImporter(root, "DK")
+        self.source_urls = {"register": EXPORT, **self.wikipedia.source_urls}
+
+    @property
+    def uses_radio_browser(self):
+        return self.wikipedia.uses_radio_browser
 
     def fetch_sources(self):
-        return {"register": fetch_register()}
+        return {"register": fetch_register(), **self.wikipedia.fetch_sources()}
 
     def read_csv(self, path):
         return {"register": {"url": EXPORT, "content": decode_csv(path.read_bytes()),
@@ -114,6 +135,8 @@ class DenmarkImporter:
 
     def check_sources(self, snapshot):
         list(fm_rows(snapshot["register"]["content"]))
+        if "wikipedia" in snapshot:
+            self.wikipedia.check_sources(snapshot)
 
     def populate(self, db, snapshot):
         source = snapshot["register"]
@@ -163,4 +186,25 @@ class DenmarkImporter:
                     add_source(db, "fm_pi_range", range_id, evidence["field"], entry[evidence["field"]],
                                {"url": evidence["url"], "retrieved_on": entry["reviewed_on"]}, evidence["locator"])
             count += 1
+        if "wikipedia" in snapshot:
+            self.fill_from_wikipedia(db, snapshot)
         return count
+
+    def fill_from_wikipedia(self, db, snapshot):
+        parsed, report = self.wikipedia.parse(snapshot)
+        build = Build(db, self.wikipedia.country, report)
+        used = apply_fill(db, build, parsed)
+        for pi, in db.execute("SELECT DISTINCT pi FROM fm_transmissions WHERE pi_verification = 'unverified' ORDER BY pi"):
+            names = series_for(pi, self.series)
+            report.notes.append(f"PI {pi:04X}: " + (f"fits the SLKS series of {', '.join(names)}" if names else
+                                "outside every SLKS local-radio series (a national network or an unknown allocation)"))
+        if self.uses_radio_browser:
+            programmes = {entry["id"]: {"name": entry["name"], "aliases": list(entry["aliases"].values())}
+                          for entry in used.values()}
+            catalogue = snapshot["radio_browser"]
+            import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, "DK"), [],
+                           relaxed_names=self.wikipedia.country.streams.get("relaxed_name"))
+        with temporary_sibling(self.wikipedia.report_path) as temporary:
+            temporary.write_text(report.render(), encoding="utf-8")
+        print(f"Wikipedia DK: {report.imported['Wikipedia rows matched']} official transmissions matched, "
+              f"{report.imported['PI filled']} PI filled, {report.imported['programmes named from Wikipedia']} programmes named")

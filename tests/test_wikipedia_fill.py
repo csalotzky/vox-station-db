@@ -74,6 +74,15 @@ class DecisionTests(unittest.TestCase):
         decision = decide("fill_fields", candidate(erp_w=1000.0), [official(erp_w=900.0)])
         self.assertEqual((decision.action, decision.fields), ("nothing", {}))
 
+    def test_pi_is_filled_only_on_request_and_never_from_a_pattern(self):
+        fill = decide("fill_fields", candidate(pi="9619"), [official()], fill_pi=True)
+        self.assertEqual((fill.action, fill.fields), ("add_fields", {"pi": 0x9619}))
+        self.assertEqual(decide("fill_fields", candidate(pi="9619"), [official()]).action, "nothing")
+        self.assertEqual(decide("fill_fields", candidate(pi=None, pi_pattern="9v19"), [official()], fill_pi=True).action,
+                         "nothing")
+        kept = decide("fill_fields", candidate(pi="9619"), [official(pi=0x9619)], fill_pi=True)
+        self.assertEqual(kept.action, "nothing")
+
     def test_other_roles_are_rejected(self):
         with self.assertRaises(ValueError):
             decide("primary", candidate(), [])

@@ -2,7 +2,8 @@
 
 The snapshot holds only a manifest of article revisions (with checksums); the article HTML is in the
 revision-keyed cache, so a rebuild from a snapshot is offline and reproducible. Only the ``primary``
-role is wired; ``fill_rows`` and ``fill_fields`` have pure rules in ``fill`` but are not connected.
+role is wired here (Belgium); ``fill_fields`` is applied by a country importer through ``combine`` (Denmark),
+``fill_rows`` has pure rules in ``fill`` but is not connected.
 """
 
 from collections import Counter, defaultdict

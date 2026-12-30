@@ -1,0 +1,15 @@
+{
+  "country_code": "DK",
+  "role": "fill_fields",
+  "comment": "The Danish frequency register has no PI and names only licence holders, so Wikipedia fills the PI, the station name and missing values for transmissions it matches exactly. Every PI from Wikipedia stays unverified.",
+  "categories": [
+    {"lang": "de", "title": "Kategorie:Sendeanlage in Dänemark", "depth": 1}
+  ],
+  "ecc": {
+    "pi_prefix": "9",
+    "value": "E1",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Denmark, PI country nibble 9 (ECC E1, Country Id 9)",
+    "retrieved_on": "2026-12-30"
+  }
+}

@@ -1,7 +1,7 @@
 """Pure rules for using Wikipedia next to an official source (roles ``fill_rows`` and ``fill_fields``).
 
-Nothing here touches SQLite and nothing is wired into the combined build yet. An official value is
-never overwritten, an unclear match is never merged, and programme names are not part of the match.
+Nothing here touches SQLite. An official value is never overwritten, an unclear match is never merged,
+and programme names are not part of the match. ``combine`` applies these decisions to a build.
 """
 
 from dataclasses import dataclass
@@ -73,12 +73,14 @@ class FillDecision:
     disagreements: dict | None = None
 
 
-def decide(role, candidate, officials):
+def decide(role, candidate, officials, *, fill_pi=False):
     """What a Wikipedia candidate may do for a country with an official source.
 
     ``fill_rows``: a candidate without a match is added, a matched one changes nothing.
     ``fill_fields``: a matched candidate supplies only the fields the official row lacks and never
     adds a transmission. A disagreement is reported, never applied; an unclear match is listed.
+    With ``fill_pi`` a matched candidate with an exact PI also supplies ``pi`` when the official row has none
+    (a country whose official source publishes no PI, such as Denmark); a PI pattern is never used.
     """
     if role not in {"fill_rows", "fill_fields"}:
         raise ValueError(f"{role} does not combine Wikipedia with an official source")
@@ -95,4 +97,6 @@ def decide(role, candidate, officials):
     if role == "fill_rows":
         return FillDecision("nothing", reason, official, None, disagreements)
     fields = {name: value for name, value in values.items() if value is not None and getattr(official, name) is None}
+    if fill_pi and official.pi is None and candidate.pi:
+        fields["pi"] = int(candidate.pi, 16)
     return FillDecision("add_fields" if fields else "nothing", reason, official, fields, disagreements)
