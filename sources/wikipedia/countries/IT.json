@@ -2,6 +2,42 @@
   "country_code": "IT",
   "role": "primary",
   "comment": "No official Italian transmitter list is in this repository, so Wikipedia is the primary source. The FM tables of Sendeanlage Monte Serra, Sender Monte Venda and Sender San Silvestro title its frequency column 'Kanal (MHz)', which reads as the ignored word 'Kanal' (a channel number) in every other table, so those tables are mapped by an override instead of a dictionary entry. A PI of a listed neighbour (Austria, Switzerland, France, Slovenia) gets that country's ECC; any other digit gets none and is counted in the report. Every PI from Wikipedia stays unverified.",
+  "streams": {
+    "relaxed_name": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ],
+      "state_names": [
+        "Südtirol",
+        "Alto Adige",
+        "Toskana",
+        "Toscana",
+        "Lombardei",
+        "Lombardia",
+        "Venetien",
+        "Veneto",
+        "Trentino",
+        "Latium",
+        "Lazio",
+        "Piemont",
+        "Piemonte",
+        "Ligurien",
+        "Liguria",
+        "Emilia-Romagna",
+        "Sardinien",
+        "Sardegna",
+        "Sizilien",
+        "Sicilia"
+      ]
+    },
+    "shared_pi": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ]
+    }
+  },
   "categories": [
     {
       "lang": "de",

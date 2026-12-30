@@ -1,0 +1,47 @@
+{
+  "country_code": "NL",
+  "role": "primary",
+  "comment": "No official Dutch transmitter list is in this repository, so Wikipedia is the primary source. The German article of the Roermond tower has an FM table with PI; the Dutch list of broadcast masts (nl) has frequency, name and coordinates per mast but no PI and its tables are not read yet. Every PI from Wikipedia stays unverified.",
+  "streams": {
+    "relaxed_name": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ],
+      "state_names": [
+        "Drenthe",
+        "Flevoland",
+        "Friesland",
+        "Gelderland",
+        "Groningen",
+        "Limburg",
+        "Noord-Brabant",
+        "Noord-Holland",
+        "Overijssel",
+        "Utrecht",
+        "Zeeland",
+        "Zuid-Holland"
+      ]
+    },
+    "shared_pi": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ]
+    }
+  },
+  "categories": [
+    {
+      "lang": "de",
+      "title": "Kategorie:Sendeanlage in den Niederlanden",
+      "depth": 1
+    }
+  ],
+  "ecc": {
+    "pi_prefix": "8",
+    "value": "E3",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Netherlands, PI country nibble 8 (ECC E3, Country Id 8)",
+    "retrieved_on": "2026-12-30"
+  }
+}
