@@ -139,7 +139,7 @@ class CzechiaImporter:
                                ecc, ecc["locator"], "standard", "derived")
                 count += 1
 
-        import_streams(db, programmes, catalogue["url"], stations, [])
+        import_streams(db, programmes, catalogue["url"], stations, [], shared_pi=self.config.get("shared_pi"))
         validate_fm_sources(db, self.country_code, count,
                             ("frequency_hz", "erp_w", "pi", "polarization", "programme_id", "site_id"))
         return count

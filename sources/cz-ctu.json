@@ -7,6 +7,9 @@
     "locator": "Page 10, Table 3, Czech Republic, PI country nibble 2",
     "retrieved_on": "2026-12-30"
   },
+  "shared_pi": {
+    "generic_words": ["radio", "fm", "okruh", "region", "cro", "the", "das", "der", "die", "plus"]
+  },
   "aliases": {
     "ČRo 1": ["ČRo Radiožurnál", "Radiožurnál"],
     "ČRo 2": ["ČRo Dvojka", "Dvojka"],

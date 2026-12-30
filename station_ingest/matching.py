@@ -134,6 +134,65 @@ def relaxed_hits(programme, station_tokens, ignored):
     return hits
 
 
+SHARED_PI_REASON = "carried by shared PI"
+
+
+def brand_tokens(name, ignored):
+    return {word for word in name_key(name).split() if len(word) >= 3 and not word.isdigit() and word not in ignored}
+
+
+def carry_shared_pi(db, programmes, stations_by_uuid, source_url, generic_words):
+    """Give a programme without candidate the candidates of spellings that share its (ECC, PI).
+
+    Two guards must hold for the PI group: every spelling shares a brand word (three or more
+    letters, generic words ignored) and the spellings with candidates have one candidate set.
+    Returns (candidates added, groups blocked); carried rows are candidates ranked from 1 because
+    the programme has none of its own.
+    """
+    ignored = {word for label in generic_words for word in name_key(label).split()}
+    own = defaultdict(list)
+    for programme_id, uuid in db.execute("SELECT programme_id, radio_browser_uuid FROM stream_matches ORDER BY rank"):
+        own[programme_id].append(uuid)
+    groups = defaultdict(set)
+    for programme_id, ecc, pi in db.execute(
+        "SELECT DISTINCT programme_id, ecc, pi FROM fm_transmissions WHERE pi IS NOT NULL AND pi != 0 AND ecc IS NOT NULL"
+    ):
+        if programme_id in programmes:
+            groups[ecc, pi].add(programme_id)
+    sources, blocked = defaultdict(dict), 0
+    for members in groups.values():
+        if len(members) < 2 or all(own[member] for member in members):
+            continue
+        sets = {tuple(own[member]) for member in members if own[member]}
+        if not sets:
+            continue
+        tokens = [brand_tokens(programmes[member]["name"], ignored) for member in members]
+        if not all(tokens) or not set.intersection(*tokens) or len({frozenset(item) for item in sets}) > 1:
+            blocked += 1
+            continue
+        origin = min((member for member in members if own[member]), key=lambda member: programmes[member]["name"])
+        for member in members:
+            if not own[member]:
+                for uuid in own[origin]:
+                    sources[member].setdefault(uuid, programmes[origin]["name"])
+    api_root = source_url.split("/json/", 1)[0]
+    added = 0
+    for programme_id, carried in sources.items():
+        for rank, (uuid, spelling) in enumerate(carried.items(), 1):
+            station = stations_by_uuid[uuid]
+            db.execute("""
+                INSERT INTO stream_matches (
+                    programme_id, radio_browser_uuid, rank, status, reviewed_on,
+                    evidence_url, stream_url, notes
+                ) VALUES (?, ?, ?, 'candidate', NULL, ?, ?, ?)
+            """, (programme_id, uuid, rank, f"{api_root}/json/stations/byuuid/{uuid}",
+                  station.get("url_resolved") or station.get("url"),
+                  f"{SHARED_PI_REASON[0].upper()}{SHARED_PI_REASON[1:]} from {spelling}. "
+                  f"Radio Browser name: {station['name']}"))
+            added += 1
+    return added, blocked
+
+
 def stream_key(url):
     parts = urlsplit(url)
     host = parts.hostname or ""
@@ -152,11 +211,12 @@ def stream_url_candidates(stations, urls, reason, evidence):
 
 
 def import_streams(db, programmes, source_url, stations, reviews, *, national_ids=(), country_candidates=None,
-                   relaxed_names=None):
+                   relaxed_names=None, shared_pi=None):
     """Store stream candidates; return the programmes with several relaxed name hits.
 
     relaxed_names enables the relaxed name tier for programmes without an exact
     candidate: {"generic_words": [...], "state_names": [...]} are ignored name words.
+    shared_pi ({"generic_words": [...]}) enables the shared-PI carry after both tiers.
     """
     stations_by_name = defaultdict(list)
     stations_by_uuid = {}
@@ -259,4 +319,7 @@ def import_streams(db, programmes, source_url, stations, reviews, *, national_id
     if relaxed_names:
         print(f"Relaxed name match: {relaxed_unique} candidates added, "
               f"{len(ambiguous)} ambiguous programmes without candidate")
+    if shared_pi is not None:
+        added, blocked = carry_shared_pi(db, programmes, stations_by_uuid, source_url, shared_pi.get("generic_words", []))
+        print(f"Shared-PI carry: {added} candidates added, {blocked} groups blocked")
     return ambiguous
