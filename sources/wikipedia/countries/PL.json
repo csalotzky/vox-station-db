@@ -1,0 +1,39 @@
+{
+  "country_code": "PL",
+  "role": "primary",
+  "comment": "No official Polish transmitter list is in this repository, so Wikipedia is the primary source. Only the German article of Święty Krzyż carries PI in the sample read; the Polish articles list frequency and station without PI. Every PI from Wikipedia stays unverified.",
+  "streams": {
+    "relaxed_name": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ],
+      "state_names": []
+    },
+    "shared_pi": {
+      "generic_words": [
+        "radio",
+        "fm"
+      ]
+    }
+  },
+  "categories": [
+    {
+      "lang": "pl",
+      "title": "Kategoria:Radiowe centra nadawcze w Polsce",
+      "depth": 1
+    },
+    {
+      "lang": "de",
+      "title": "Kategorie:Sendeanlage in Polen",
+      "depth": 1
+    }
+  ],
+  "ecc": {
+    "pi_prefix": "3",
+    "value": "E2",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "Page 10, Table 3, Poland POL E2, PI country nibble 3",
+    "retrieved_on": "2026-12-30"
+  }
+}

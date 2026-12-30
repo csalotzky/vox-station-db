@@ -1,6 +1,7 @@
 import copy
 import json
 from pathlib import Path
+import re
 import unittest
 
 from station_ingest.wikipedia.columns import duplicate_keys, map_columns, normalize_header
@@ -65,6 +66,24 @@ class RealHeaderTests(unittest.TestCase):
         table = parse_tables(f"<table><tr>{cells}</tr><tr>{'<td>x</td>' * len(headers)}</tr></table>", PAGE)[0]
         result = map_columns(table, load_language(LANGUAGES / "de.json"), override)
         self.assertEqual([column.field for column in result.columns], ["frequency_hz", "rds_ps", "pi", "programme", "erp_w"])
+
+    def test_polish_transmitter_tables(self):
+        """Header rows copied from the real pl articles RTCN Chwaszczyno, Łosice, Krynice and Chełmiec (2026-12-30)."""
+        self.assertEqual(
+            self.fields("pl", "LP", "Program", "Właściciel", "Częstotliwość", "Kanał", "Moc nadajnika", "Polaryzacja"),
+            ["ignore", "programme", "ignore", "frequency_hz", "ignore", "erp_w", "polarization"])
+        self.assertEqual(
+            self.fields("pl", "Lp.", "Program", "Właściciel", "Częstotliwość", "Kanał", "Moc transmisji ERP", "Okres nadawania"),
+            ["ignore", "programme", "ignore", "frequency_hz", "ignore", "erp_w", "ignore"])
+        self.assertEqual(
+            self.fields("pl", "Nazwa multipleksu", "Częstotliwość (MHz)", "Kanał", "Moc (kW)", "Polaryzacja", "Data wyłączenia nadajnika"),
+            ["ensemble", "frequency_hz", "ignore", "erp_w", "polarization", "end_date"])
+
+    def test_polish_polarization_words(self):
+        mapping = load_language(LANGUAGES / "pl.json").polarization
+        for text, expected in (("pozioma", "horizontal"), ("Pozioma (H)", "horizontal"), ("pionowa", "vertical"), ("pionowa (V)", "vertical")):
+            with self.subTest(text=text):
+                self.assertEqual(mapping.get(re.sub(r"[\s.]", "", text.casefold())), expected)
 
     def test_german_dab_and_tv_headers(self):
         self.assertEqual(self.fields("de", "Block", "Programme / (Datendienste)", "ERP (kW)", "Gleichwellennetz (SFN)"),

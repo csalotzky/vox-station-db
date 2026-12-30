@@ -1,0 +1,107 @@
+{
+  "language": "pl",
+  "comment": "Header words taken from the table headers of 59 real pl.wikipedia transmitter-site articles (Radiowe centra nadawcze w Polsce), revisions of 2026-12-30. No pl table in the sample has a PI or PS column, so none is listed.",
+  "columns": {
+    "frequency_hz": [
+      "Częstotliwość"
+    ],
+    "programme": [
+      "Program"
+    ],
+    "erp_w": [
+      "Moc",
+      "Moc nadajnika",
+      "Moc transmisji",
+      "Moc nadawania",
+      "Moc promieniowana nadajnika",
+      "Moc promieniowania nadajnika",
+      "Moc ERP nadajnika",
+      "Moc transmisji ERP",
+      "Moc emisyjna anten nadawczych"
+    ],
+    "polarization": [
+      "Polaryzacja"
+    ],
+    "ensemble": [
+      "Nazwa multipleksu",
+      "Skład multipleksu",
+      "Multipleks"
+    ],
+    "end_date": [
+      "Data wyłączenia nadajnika",
+      "Data wyłączenia nadawania"
+    ],
+    "ignore": [
+      "LP",
+      "Właściciel",
+      "Nazwa kontrahenta",
+      "Nadawca",
+      "Kanał",
+      "Numer kanału",
+      "Kompresja",
+      "Kompresja wizji",
+      "Kompresja dźwięku",
+      "Standard nadawania",
+      "Stereo NICAM",
+      "Kierunkowość",
+      "Charakterystyka promieniowania",
+      "Charakterystyka anteny",
+      "Zamierzona charakterystyka promieniowania",
+      "Zawieszenie anten nadawczych",
+      "Uwagi",
+      "Okres nadawania",
+      "Data uruchomienia",
+      "Data uruchomienia nadajnika",
+      "Multipleks telewizyjny",
+      "Rodzaj połączenia",
+      "Nazwa firmy",
+      "Technologia"
+    ]
+  },
+  "regex_columns": {},
+  "no_value": [
+    "brak",
+    "b.d.",
+    "n/a"
+  ],
+  "polarization": {
+    "pozioma": "horizontal",
+    "pozioma(h)": "horizontal",
+    "pionowa": "vertical",
+    "pionowa(v)": "vertical"
+  },
+  "status_former_words": [
+    "nienadawane",
+    "wyłączone",
+    "wyłączony"
+  ],
+  "status_active_words": [
+    "nadawane programy",
+    "transmitowane programy",
+    "transmitowane sygnały"
+  ],
+  "row_former_patterns": [],
+  "row_planned_patterns": [],
+  "pi_switched_words": [],
+  "table_words": {
+    "other_site": [],
+    "dab": [
+      "dab"
+    ],
+    "tv": [
+      "telewizyjn",
+      "dvb"
+    ],
+    "am": [
+      "fale długie",
+      "fale średnie"
+    ]
+  },
+  "site_title_prefixes": [
+    "RTCN ",
+    "RTON ",
+    "RCN ",
+    "RSN ",
+    "RON "
+  ]
+}
