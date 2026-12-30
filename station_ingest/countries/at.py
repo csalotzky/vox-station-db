@@ -7,6 +7,7 @@ import re
 
 from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
+from ..pi_patterns import PATTERN_NOTE, pi_alternatives
 from ..radio_browser import radio_catalogue
 from ..storage import add_source, validate_fm_sources
 from . import at_dab
@@ -87,6 +88,7 @@ class AustriaImporter:
             operators[name].add(operator)
         sites = set()
         pi_patterns = set()
+        count = 0
 
         def add_site(row, locator):
             site_name, locality = row["funkst_name"], row["funkst_standort"]
@@ -133,21 +135,9 @@ class AustriaImporter:
             site_name = row["funkst_name"]
 
             hz = frequency_hz(str(row["funkst_frequenz"]))
-            transmission_id = f"{site_id}-{hz}"
             raw_pi = row["funkst_rds"]
-            pi_text = (raw_pi or "").strip().upper()
-            pi = int(pi_text, 16) if re.fullmatch(r"[0-9A-F]{4}", pi_text) and pi_text != "0000" else None
             ecc = self.config["ecc"]
-            ecc_value = int(ecc["value"], 16) if pi is not None and pi_text.startswith(ecc["pi_prefix"]) else None
             erp_watts = float(row["funkst_leistung_kw"] * 1000)
-            db.execute("""
-                INSERT INTO fm_transmissions (
-                    transmission_id, programme_id, site_id, frequency_hz, pi, ecc,
-                    ecc_origin, pi_verification, erp_max_w, polarization, status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active')
-            """, (transmission_id, programme_id, site_id, hz, pi, ecc_value,
-                  "derived" if ecc_value is not None else None, "verified" if pi is not None else None,
-                  erp_watts, row["funkst_polarisation"]))
             published = (
                 ("frequency_hz", f"{row['funkst_frequenz']} MHz", "funkst_frequenz"),
                 ("erp_max_w", f"{row['funkst_leistung_kw']} kW", "funkst_leistung_kw"),
@@ -157,12 +147,31 @@ class AustriaImporter:
                 ("status", "Listed in the RTR frequency register", "programm_typ"),
                 ("pi", raw_pi, "funkst_rds"),
             )
-            for field, value, column in published:
-                add_source(db, "fm_transmission", transmission_id, field, value, source, f"{locator}, {column}")
-            if ecc_value is not None:
-                add_source(db, "fm_transmission", transmission_id, "ecc", ecc["value"],
-                           ecc, ecc["locator"], "standard", "derived")
-            elif pi is None and raw_pi and (programme_id, raw_pi) not in pi_patterns:
+            codes = pi_alternatives(raw_pi, ecc["pi_prefix"]) or ((None, False),)
+            for code, exact in codes:
+                transmission_id = f"{site_id}-{hz}" if exact or code is None else f"{site_id}-{hz}-{code.lower()}"
+                pi = int(code, 16) if code else None
+                ecc_value = int(ecc["value"], 16) if code and code.startswith(ecc["pi_prefix"]) else None
+                db.execute("""
+                    INSERT INTO fm_transmissions (
+                        transmission_id, programme_id, site_id, frequency_hz, pi, ecc,
+                        ecc_origin, pi_verification, erp_max_w, polarization, status
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'active')
+                """, (transmission_id, programme_id, site_id, hz, pi, ecc_value,
+                      "derived" if ecc_value is not None else None,
+                      None if code is None else "verified" if exact else "unverified",
+                      erp_watts, row["funkst_polarisation"]))
+                for field, value, column in published:
+                    if field == "pi" and code and not exact:
+                        add_source(db, "fm_transmission", transmission_id, field, raw_pi,
+                                   source, f"{locator}, {column} ({PATTERN_NOTE})", evidence_type="derived")
+                    else:
+                        add_source(db, "fm_transmission", transmission_id, field, value, source, f"{locator}, {column}")
+                if ecc_value is not None:
+                    add_source(db, "fm_transmission", transmission_id, "ecc", ecc["value"],
+                               ecc, ecc["locator"], "standard", "derived")
+                count += 1
+            if raw_pi and not pi_alternatives(raw_pi, ecc["pi_prefix"]) and (programme_id, raw_pi) not in pi_patterns:
                 range_id = f"{programme_id}-pi-{slug(raw_pi)}"
                 db.execute("""
                     INSERT INTO fm_pi_ranges (range_id, country_code, network_name, pi_pattern, programme_id)
@@ -173,6 +182,6 @@ class AustriaImporter:
 
         at_dab.populate(db, {**snapshot, "register_rows": register}, add_site, programmes, fm_programmes, self.config)
         import_streams(db, programmes, catalogue["url"], stations, [], relaxed_names=self.config.get("relaxed_name"))
-        validate_fm_sources(db, self.country_code, len(rows),
+        validate_fm_sources(db, self.country_code, count,
                             ("frequency_hz", "erp_max_w", "pi", "polarization", "programme_id", "site_id"))
-        return len(rows)
+        return count

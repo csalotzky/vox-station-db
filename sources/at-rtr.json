@@ -47,7 +47,8 @@
     "NOSTALGIE": ["NOSTALGIE (AT)"],
     "PIRATE RADIO": ["Pirate Radio Austria"],
     "RADIO GÖD DER MUSIKSENDER": ["Radio GÖD"],
-    "XXXLutz - Das Radio": ["XXXLutz Radio"]
+    "XXXLutz - Das Radio": ["XXXLutz Radio"],
+    "Klassik Radio": ["Radio Klassik", "Radio Klassik Stephansdom"]
   },
   "relaxed_name": {
     "generic_words": ["radio", "fm", "international", "das", "der", "die", "den", "musiksender", "österreich",
