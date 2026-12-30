@@ -1,0 +1,13 @@
+{
+  "country_code": "TR",
+  "role": "fill_rows",
+  "comment": "Review all pages in the German Turkish transmitter category. Only FM rows with an explicit PI are eligible to supplement the TRT frequency pilot.",
+  "categories": [{"lang": "de", "title": "Kategorie:Sendeanlage in der Türkei", "depth": 1}],
+  "ecc": {
+    "pi_prefix": "3",
+    "value": "E3",
+    "url": "https://www.etsi.org/deliver/etsi_ts/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
+    "locator": "Page 10, Table 3, Turkey, Country Id 3",
+    "retrieved_on": "2026-12-30"
+  }
+}

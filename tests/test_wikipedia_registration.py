@@ -9,7 +9,7 @@ from station_ingest.wikipedia.report import Report
 
 class WikipediaRegistrationTests(unittest.TestCase):
     def test_belgium_uses_the_wikipedia_importer_and_the_other_countries_stay(self):
-        self.assertEqual(set(IMPORTERS), {"HU", "AT", "CZ", "LT", "FI", "IE", "CH", "US", "FR", "DE", "EE", "DK", "GB", "BE"})
+        self.assertEqual(set(IMPORTERS), {"HU", "AT", "CZ", "LT", "FI", "IE", "CH", "US", "FR", "DE", "EE", "DK", "GB", "TR", "BE"})
         importer = IMPORTERS["BE"](ROOT)
         self.assertIsInstance(importer, WikipediaImporter)
         self.assertEqual(importer.country_code, "BE")

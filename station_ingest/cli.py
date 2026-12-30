@@ -18,6 +18,7 @@ from .countries.gb import UnitedKingdomImporter
 from .countries.hu import HungaryImporter
 from .countries.ie import IrelandImporter
 from .countries.lt import LithuaniaImporter
+from .countries.tr import TurkeyImporter
 from .countries.us import UnitedStatesImporter
 from .pipeline import build, fetch
 from .wikipedia.importer import WikipediaImporter
@@ -28,7 +29,7 @@ IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
     "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter, "CH": SwitzerlandImporter,
     "US": UnitedStatesImporter, "FR": FranceImporter, "DE": GermanyImporter, "EE": EstoniaImporter, "DK": DenmarkImporter,
-    "GB": UnitedKingdomImporter,
+    "GB": UnitedKingdomImporter, "TR": TurkeyImporter,
     "BE": lambda root: WikipediaImporter(root, "BE"),
 }
 
