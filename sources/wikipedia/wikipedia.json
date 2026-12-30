@@ -1,0 +1,13 @@
+{
+  "comment": "MediaWiki API etiquette for the Wikipedia parser: one request at a time, maxlag, a project User-Agent. 2 s spacing is the measured safe rate (1 s drew HTTP 429).",
+  "api": {
+    "min_interval_seconds": 2.0,
+    "maxlag": 5,
+    "user_agent": "vox-station-db (github.com/csalotzky/vox-station-db)",
+    "batch_size": 50,
+    "max_retries": 5,
+    "timeout_seconds": 30
+  },
+  "cache_dir": ".cache/wikipedia",
+  "default_depth": 1
+}

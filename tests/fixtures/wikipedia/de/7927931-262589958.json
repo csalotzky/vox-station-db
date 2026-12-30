@@ -1,0 +1,13 @@
+{
+"lang": "de",
+"title": "Sender Jelovice",
+"pageid": 7927931,
+"revid": 262589958,
+"timestamp": null,
+"lat": null,
+"lon": null,
+"wikidata_qid": null,
+"html": "<h2 id=\"Frequenzen_und_Programme\">Frequenzen und Programme</h2>\n<h3 id=\"Analoger_Hörfunk_(UKW)\"><span id=\"Analoger_H.C3.B6rfunk_.28UKW.29\"></span>Analoger Hörfunk (UKW)</h3>\n<table class=\"wikitable sortable\">\n<tbody><tr>\n<th><a href=\"/wiki/Frequenz\" title=\"Frequenz\">Frequenz</a><br /><small>(MHz)</small>\n</th>\n<th>Programm\n</th>\n<th><a href=\"/wiki/Radio_Data_System#Programme_Service_Name_(PS)\" title=\"Radio Data System\">RDS PS</a>\n</th>\n<th><a href=\"/wiki/Radio_Data_System#Program_Identification_(PI)\" title=\"Radio Data System\">RDS PI</a>\n</th>\n<th>Regionalisierung\n</th>\n<th><a href=\"/wiki/Effektive_Strahlungsleistung\" title=\"Effektive Strahlungsleistung\">ERP</a><br /><small>(kW)</small>\n</th>\n<th><a href=\"/wiki/Antennendiagramm\" title=\"Antennendiagramm\">Antennendiagramm</a><br /><small>rund (ND)/gerichtet (D)</small>\n</th>\n<th><a href=\"/wiki/Polarisation_(Antennen)\" title=\"Polarisation (Antennen)\">Polarisation</a><br /><small>horizontal (H)/vertikal (V)</small>\n</th></tr>\n<tr>\n<td align=\"right\">89,8\n</td>\n<td align=\"center\"><a href=\"/w/index.php?title=Radio_Ptuj&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"Radio Ptuj (Seite nicht vorhanden)\">Radio Ptuj</a>\n</td>\n<td><span style=\"color:gray\"><b>__PTUJ__</b></span>\n</td>\n<td align=\"center\">9434\n</td>\n<td align=\"center\">−\n</td>\n<td align=\"right\">1\n</td>\n<td align=\"center\">D (310–60°)\n</td>\n<td align=\"center\">V\n</td></tr>\n<tr>\n<td align=\"right\">98,7\n</td>\n<td align=\"center\">Radio 1\n</td>\n<td><span style=\"color:gray\"><b>RADIO_1_</b></span>\n</td>\n<td align=\"center\">9357\n</td>\n<td align=\"center\">−\n</td>\n<td align=\"right\">0,05\n</td>\n<td align=\"center\">ND\n</td>\n<td align=\"center\">V\n</td></tr></tbody></table>\n<h2 id=\"Weblinks\">Weblinks</h2>",
+"sha256": "52b223e41754ca5988f6b7fa8692faad614f4ec128af6fb42ef8bd8ad23a6725",
+"retrieved_on": "2026-12-30"
+}

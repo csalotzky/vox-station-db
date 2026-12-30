@@ -1,0 +1,554 @@
+{
+ "de:Botrange:270919205": {
+  "candidates": 0,
+  "quarantined": 0,
+  "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "tables": [
+   [
+    "other",
+    false,
+    "not_a_data_table"
+   ],
+   [
+    "other",
+    false,
+    "not_a_data_table"
+   ]
+  ]
+ },
+ "de:Kehrwegstadion:273364967": {
+  "candidates": 4,
+  "quarantined": 0,
+  "rows_sha256": "c84a627dec7be49d4e0fbf124ab0fd999e1484f3cf5f5611b097b0089711bdc1",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Ostend Radio:255811924": {
+  "candidates": 0,
+  "quarantined": 0,
+  "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "tables": []
+ },
+ "de:Sender Brvogi:271611847": {
+  "candidates": 7,
+  "quarantined": 0,
+  "rows_sha256": "c2675bb0c367415ec7847c05a62621a2b789af0e831e45e91a773778272fc77c",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sender Cerovec:268242652": {
+  "candidates": 2,
+  "quarantined": 0,
+  "rows_sha256": "4c3613907bf7cecb4e37a72cd55b6be4f603fd7e4c231b9cc6abbec1746c0a76",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Sender Egem:233013063": {
+  "candidates": 10,
+  "quarantined": 0,
+  "rows_sha256": "200b282d07d68bf462323fa414d348d1690d652fa0a33b4aecff0a13079c663d",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ]
+  ]
+ },
+ "de:Sender Goli Vrh:241057679": {
+  "candidates": 1,
+  "quarantined": 0,
+  "rows_sha256": "18b33a6ec3e20775671d175ac02747dfeba54491493cab4aceb04a60739a507e",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Sender Golovec:235616120": {
+  "candidates": 6,
+  "quarantined": 0,
+  "rows_sha256": "9be11db8a24eef67c83258727e0e7028f84c5e61ae4556fd98c573cfded829b7",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Sender Houdeng:259182179": {
+  "candidates": 0,
+  "quarantined": 0,
+  "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "tables": []
+ },
+ "de:Sender Jelovice:262589958": {
+  "candidates": 2,
+  "quarantined": 0,
+  "rows_sha256": "25e7ed9ccebd8dc181da51cb50931737a05f95332b87584cddfd89aab39e8e95",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Sender Krvavec:260782215": {
+  "candidates": 4,
+  "quarantined": 0,
+  "rows_sha256": "90435e38d2fd3c0a8bd2391ba221a04df67beab1086b15e71647e33f88f0d2e7",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "fm",
+    false,
+    "other_site"
+   ]
+  ]
+ },
+ "de:Sender Kum:259548762": {
+  "candidates": 5,
+  "quarantined": 0,
+  "rows_sha256": "4b22a33160f9f2c5f4e33ab33c8fe23f7760530b05eeccf867ff8be7a853196d",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sender Nanos:259630845": {
+  "candidates": 5,
+  "quarantined": 0,
+  "rows_sha256": "3aeb273c8733951fe7f4ba74550621340c7a584d89f6b7ede99f925c5a3a78b1",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sender Peč:245564633": {
+  "candidates": 3,
+  "quarantined": 0,
+  "rows_sha256": "135976306d7ace3a82c3567ccabfa2defb90d2ee94626ab64d161c5363813d43",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sender Pohorje:259541132": {
+  "candidates": 5,
+  "quarantined": 0,
+  "rows_sha256": "95ea52e6997aac82fec3fd010b6a5d938146bba733ff7bba50e3e629a0a5bba7",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "fm",
+    false,
+    "other_site"
+   ]
+  ]
+ },
+ "de:Sender Raeren-Petergensfeld:272496002": {
+  "candidates": 2,
+  "quarantined": 0,
+  "rows_sha256": "de2ae6c6e2968ae6f1985859f52a14c4a226f34a9be547f07e0504e0d8272f84",
+  "tables": [
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Sender Svetina:245517784": {
+  "candidates": 2,
+  "quarantined": 0,
+  "rows_sha256": "b177626ea531aaa74cac64ddec7345bf61744583655457ad7fd68ac2ed71fda1",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Sender Trdinov Vrh:259548619": {
+  "candidates": 6,
+  "quarantined": 0,
+  "rows_sha256": "97aafd1ab75ae6e57195d7ac28bb78f3128ecf6fd69241e57b2b50a00d6ac8b8",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sender Trebni Vrh:260437420": {
+  "candidates": 1,
+  "quarantined": 0,
+  "rows_sha256": "264972cc860a7243735472337c4e136536313fd5ce53aa82f3efb8bbc5425484",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "de:Sender Trstelj:245522672": {
+  "candidates": 7,
+  "quarantined": 0,
+  "rows_sha256": "a2fa5eca2be1633e70936a4a9badac9954152ee066cabc7ae68c7abafa4a4951",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sender Wavre:270403193": {
+  "candidates": 3,
+  "quarantined": 0,
+  "rows_sha256": "d758e6d06c118700ad26ca3e0285a033fb450eaa76844e8109cd2f92f07fd1f0",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "am",
+    false,
+    "am"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sender Wolvertem:210529109": {
+  "candidates": 0,
+  "quarantined": 0,
+  "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "tables": []
+ },
+ "de:Sendeturm Bol d’Air:272498921": {
+  "candidates": 6,
+  "quarantined": 0,
+  "rows_sha256": "cb6e2dfd66a734ccf0ed454a1a1b68ec1a6eca279472ac91220aa03923d01616",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "de:Sendeturm Namur-Profondeville:230767620": {
+  "candidates": 0,
+  "quarantined": 0,
+  "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "tables": []
+ },
+ "de:Sendeturm Sint-Pieters-Leeuw:268014276": {
+  "candidates": 0,
+  "quarantined": 0,
+  "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "tables": [
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ]
+  ]
+ },
+ "de:Wasserturm Mechelen-Zuid:268990237": {
+  "candidates": 3,
+  "quarantined": 0,
+  "rows_sha256": "18d1f7020b681321975d6f596ecf1d74028cd89af79483a6a5481615b95ba6e1",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ]
+  ]
+ },
+ "en:Crystal Palace transmitting station:1368326404": {
+  "candidates": 9,
+  "quarantined": 0,
+  "rows_sha256": "90915040751d717dbd892b418a0d69667538b7a7834e1ccff9b1514c91d3bd0f",
+  "tables": [
+   [
+    "am",
+    false,
+    "am"
+   ],
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ },
+ "fr:Émetteur de Wavre:242373384": {
+  "candidates": 3,
+  "quarantined": 0,
+  "rows_sha256": "11c78d2b62a8981de536162d00c71fca17b470f6618a00bf029ff54c91fa5f70",
+  "tables": [
+   [
+    "fm",
+    true,
+    null
+   ],
+   [
+    "am",
+    false,
+    "am"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "dab",
+    false,
+    "dab_no_sid"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ],
+   [
+    "tv",
+    false,
+    "tv"
+   ]
+  ]
+ }
+}

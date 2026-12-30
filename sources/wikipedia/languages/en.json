@@ -1,0 +1,43 @@
+{
+  "language": "en",
+  "comment": "Header words taken from real en.wikipedia articles Crystal Palace and Emley Moor transmitting station (UK layout: Frequency, kW, Service). No en table with RDS PI was found; PI/PS words are the common ones.",
+  "columns": {
+    "frequency_hz": ["Frequency", "Frequencies", "Freq"],
+    "programme": ["Service", "Station", "Programme", "Program", "Radio station"],
+    "pi": ["RDS PI", "PI", "PI code", "RDS PI code"],
+    "rds_ps": ["RDS PS", "PS"],
+    "erp_w": ["ERP", "kW", "Power"],
+    "erp_max_w": ["ERP max", "Maximum ERP", "Max ERP"],
+    "polarization": ["Polarisation", "Polarization", "Pol"],
+    "antenna_height_agl_m": ["Antenna height", "Antenna height AGL"],
+    "region": ["Region", "Regional programme", "Regionalisation"],
+    "sid": ["SId", "SID", "Service ID"],
+    "eid": ["EId", "EID", "Ensemble ID"],
+    "ensemble": ["Multiplex", "Ensemble", "Operator"],
+    "dab_channel": ["Block", "DAB block"],
+    "status": ["Status"],
+    "end_date": ["Closed", "Switched off", "End date"],
+    "elsewhere": ["Broadcast from"],
+    "ignore": ["UHF", "System", "A.G.", "Transmitter", "Notes", "Note", "Remarks", "Channel", "Directionality"]
+  },
+  "regex_columns": {},
+  "no_value": ["n/a", "tbc", "unknown", "none"],
+  "polarization": {
+    "h": "horizontal", "horizontal": "horizontal",
+    "v": "vertical", "vertical": "vertical",
+    "h/v": "mixed", "v/h": "mixed", "hv": "mixed", "mixed": "mixed", "h+v": "mixed",
+    "c": "circular", "circular": "circular"
+  },
+  "status_former_words": ["former", "formerly", "closed", "decommissioned", "defunct", "discontinued", "switched off", "historic"],
+  "status_active_words": ["channels listed by frequency", "current", "in service"],
+  "row_former_patterns": ["\\(\\s*until\\b[^)]*\\)", "\\(\\s*formerly[^)]*\\)", "\\(\\s*closed[^)]*\\)", "\\(\\s*switched off[^)]*\\)"],
+  "row_planned_patterns": ["\\(\\s*planned[^)]*\\)", "\\(\\s*proposed[^)]*\\)", "\\bplanned\\b"],
+  "pi_switched_words": ["regional", "switched"],
+  "table_words": {
+    "other_site": ["other transmitters", "nearby transmitters", "relays"],
+    "dab": ["dab", "digital radio"],
+    "tv": ["television", "dvb", "tv"],
+    "am": ["medium wave", "long wave", "short wave", "am ", "drm"]
+  },
+  "site_title_prefixes": []
+}

@@ -1,0 +1,43 @@
+{
+  "language": "nl",
+  "comment": "NOT VERIFIED: the sampled nl.wikipedia transmitter articles contain no frequency tables. The words are the usual Dutch equivalents and must be confirmed against a real table before nl is used in a country config.",
+  "columns": {
+    "frequency_hz": ["Frequentie", "Frequenties"],
+    "programme": ["Zender", "Programma", "Station", "Radiozender"],
+    "pi": ["RDS PI", "PI", "PI-code"],
+    "rds_ps": ["RDS PS", "PS"],
+    "erp_w": ["ERP", "Vermogen", "Zendvermogen"],
+    "erp_max_w": ["ERP max", "Maximaal ERP", "Max ERP"],
+    "polarization": ["Polarisatie"],
+    "antenna_height_agl_m": ["Antennehoogte"],
+    "region": ["Regio", "Regionaal programma"],
+    "sid": ["SId", "SID", "Service ID"],
+    "eid": ["EId", "EID", "Ensemble ID"],
+    "ensemble": ["Multiplex", "Ensemble"],
+    "dab_channel": ["Blok"],
+    "status": ["Status"],
+    "end_date": ["Uitgeschakeld", "Einddatum"],
+    "elsewhere": ["Uitgezonden vanaf"],
+    "ignore": ["Kanaal", "Antennediagram", "Opmerking", "Opmerkingen"]
+  },
+  "regex_columns": {},
+  "no_value": ["n.v.t.", "onbekend", "n/a"],
+  "polarization": {
+    "h": "horizontal", "horizontaal": "horizontal",
+    "v": "vertical", "verticaal": "vertical",
+    "h/v": "mixed", "v/h": "mixed", "hv": "mixed", "gemengd": "mixed",
+    "c": "circular", "circulair": "circular"
+  },
+  "status_former_words": ["voormalig", "voormalige", "vroeger", "uitgeschakeld", "buiten gebruik"],
+  "status_active_words": ["huidige", "in gebruik", "frequenties"],
+  "row_former_patterns": ["\\(\\s*tot\\b[^)]*\\)", "\\(\\s*voormalig[^)]*\\)", "\\(\\s*vroeger[^)]*\\)"],
+  "row_planned_patterns": ["\\(\\s*gepland[^)]*\\)", "\\bgepland\\b"],
+  "pi_switched_words": ["regionaal", "regional", "switched"],
+  "table_words": {
+    "other_site": ["andere zendmasten", "zenders in de buurt"],
+    "dab": ["dab", "digitale radio"],
+    "tv": ["televisie", "dvb"],
+    "am": ["middengolf", "langegolf", "kortegolf", "drm"]
+  },
+  "site_title_prefixes": ["Zendmast ", "Zendstation ", "Zender "]
+}

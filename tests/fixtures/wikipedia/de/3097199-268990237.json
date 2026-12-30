@@ -1,0 +1,13 @@
+{
+"lang": "de",
+"title": "Wasserturm Mechelen-Zuid",
+"pageid": 3097199,
+"revid": 268990237,
+"timestamp": "2026-07-21T12:00:44Z",
+"lat": 51.010915,
+"lon": 4.463197,
+"wikidata_qid": "Q1407183",
+"html": "<h2 id=\"Frequenzen_und_Programme\">Frequenzen und Programme</h2>\n<h3 id=\"Analoger_Hörfunk_(UKW)\"><span id=\"Analoger_H.C3.B6rfunk_.28UKW.29\"></span>Analoger Hörfunk (UKW)</h3>\n<table class=\"wikitable sortable\">\n<tbody><tr>\n<th><a href=\"/wiki/Frequenz\" title=\"Frequenz\">Frequenz</a><br /><small>(MHz)</small>\n</th>\n<th>Programm\n</th>\n<th>Regionalisierung\n</th>\n<th><a href=\"/wiki/Effektive_Strahlungsleistung\" title=\"Effektive Strahlungsleistung\">ERP</a><br /><small>(kW)</small>\n</th>\n<th><a href=\"/wiki/Antennendiagramm\" title=\"Antennendiagramm\">Antennendiagramm</a><br /><small>rund (ND)/gerichtet (D)</small>\n</th>\n<th><a href=\"/wiki/Polarisation_(Antennen)\" title=\"Polarisation (Antennen)\">Polarisation</a><br /><small>horizontal (H)/vertikal (V)</small>\n</th></tr>\n<tr>\n<td align=\"right\">96,7\n</td>\n<td align=\"center\"><a href=\"/wiki/Joe_FM\" title=\"Joe FM\">Joe FM</a>\n</td>\n<td align=\"center\">Flandern\n</td>\n<td align=\"right\">2\n</td>\n<td align=\"center\">D\n</td>\n<td align=\"center\">V\n</td></tr>\n<tr>\n<td align=\"right\">104,8\n</td>\n<td align=\"center\"><a href=\"/w/index.php?title=TOPradio&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"TOPradio (Seite nicht vorhanden)\">TOPradio</a>\n</td>\n<td align=\"center\">Flandern\n</td>\n<td align=\"right\">0,32\n</td>\n<td align=\"center\">D\n</td>\n<td align=\"center\">V\n</td></tr>\n<tr>\n<td align=\"right\">105,9\n</td>\n<td align=\"center\"><a href=\"/wiki/NRJ_Group\" title=\"NRJ Group\">NRJ België</a>\n</td>\n<td align=\"center\">Flandern\n</td>\n<td align=\"right\">0,1\n</td>\n<td align=\"center\">D\n</td>\n<td align=\"center\">V\n</td></tr></tbody></table>\n<h2 id=\"Weblinks\">Weblinks</h2>",
+"sha256": "b147b0af66db1ef5acb54267c77d7fb97cb3a02cdb823e10b27e214b73043b8c",
+"retrieved_on": "2026-12-30"
+}

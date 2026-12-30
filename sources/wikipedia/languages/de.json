@@ -1,0 +1,50 @@
+{
+  "language": "de",
+  "comment": "Header words taken from 31 real de.wikipedia transmitter-site articles (Belgium, Slovenia, Germany), revisions of 2026-12-30.",
+  "columns": {
+    "frequency_hz": ["Frequenz", "Frequenzen", "Freq"],
+    "programme": ["Programm", "Programme", "Sender", "Station", "Radioprogramm"],
+    "pi": ["RDS PI", "RDS-PI", "PI", "PI-Code", "PI Code"],
+    "pi_switched": ["Regionales PI", "Regional-PI", "PI regional"],
+    "rds_ps": ["RDS PS", "RDS-PS", "PS"],
+    "erp_w": ["ERP", "EMRP", "Sendeleistung", "Leistung"],
+    "erp_max_w": ["ERP max", "ERP maximal", "Maximale ERP", "Max ERP", "Maximale Sendeleistung"],
+    "polarization": ["Polarisation", "Polarisierung"],
+    "antenna_height_agl_m": ["Antennenhöhe", "Antennenhöhe über Grund"],
+    "region": ["Regionalisierung", "Region", "Regionalprogramm", "Sendegebiet"],
+    "sid": ["SId", "SID", "Service-ID", "Service ID", "Dienstkennung"],
+    "eid": ["EId", "EID", "Ensemble-ID", "Ensemble ID"],
+    "ensemble": ["Multiplex", "Ensemble"],
+    "dab_channel": ["Block", "DAB-Block"],
+    "status": ["Status", "Zustand"],
+    "end_date": ["Abschaltung", "Abschaltdatum", "Abschaltung am", "Außerbetriebnahme", "Stilllegung", "Betrieb bis"],
+    "elsewhere": ["Ausgestrahlt von"],
+    "ignore": [
+      "Kanal", "UHF Kanal", "Antennendiagramm", "Antennen diagramm", "Sendediagramm", "Ausstrahlungsdiagramm",
+      "Gleichwellennetz", "SFN", "Modulation", "Modulationsverfahren", "Modulations verfahren", "FEC", "Guard", "Guardintervall",
+      "Schutzintervall", "Bitrate", "Turm", "Weitere Daten", "Inbetriebnahme", "Seit", "Bemerkung", "Bemerkungen", "Anmerkung"
+    ]
+  },
+  "regex_columns": {},
+  "no_value": ["k. A.", "k.A.", "ka", "unbekannt", "n/a", "keine", "entfällt"],
+  "polarization": {
+    "h": "horizontal", "horizontal": "horizontal",
+    "v": "vertical", "vertikal": "vertical", "vertical": "vertical",
+    "h/v": "mixed", "v/h": "mixed", "hv": "mixed", "gemischt": "mixed", "h+v": "mixed",
+    "c": "circular", "zirkular": "circular", "zirkulär": "circular"
+  },
+  "status_former_words": ["ehemalig", "ehemals", "früher", "abgeschaltet", "stillgelegt", "eingestellt", "nicht mehr in betrieb"],
+  "status_active_words": ["frequenzen und programme", "aktuell", "derzeit", "in betrieb"],
+  "row_former_patterns": [
+    "\\(\\s*bis\\b[^)]*\\)", "\\(\\s*ehemal[^)]*\\)", "\\(\\s*früher[^)]*\\)", "\\(\\s*abgeschaltet[^)]*\\)"
+  ],
+  "row_planned_patterns": ["\\(\\s*geplant[^)]*\\)", "\\bgeplant\\b", "\\bin planung\\b"],
+  "pi_switched_words": ["regional", "regionalisiert", "regionalisierung", "switched"],
+  "table_words": {
+    "other_site": ["andere sendeanlagen", "weitere sendeanlagen", "sendeanlagen in der nähe", "nahe gelegene sendeanlagen"],
+    "dab": ["digitaler hörfunk", "digitales radio", "dab"],
+    "tv": ["fernsehen", "dvb", "pal"],
+    "am": ["mittelwelle", "langwelle", "kurzwelle", "mw", "drm"]
+  },
+  "site_title_prefixes": ["Sender ", "Sendeturm ", "Wasserturm ", "Sendemast ", "Fernmeldeturm "]
+}

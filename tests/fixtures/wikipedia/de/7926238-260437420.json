@@ -1,0 +1,13 @@
+{
+"lang": "de",
+"title": "Sender Trebni Vrh",
+"pageid": 7926238,
+"revid": 260437420,
+"timestamp": null,
+"lat": null,
+"lon": null,
+"wikidata_qid": null,
+"html": "<h2 id=\"Frequenzen_und_Programme\">Frequenzen und Programme</h2>\n<h3 id=\"Analoger_Hörfunk_(UKW)\"><span id=\"Analoger_H.C3.B6rfunk_.28UKW.29\"></span>Analoger Hörfunk (UKW)</h3>\n<table class=\"wikitable sortable\">\n<tbody><tr>\n<th><a href=\"/wiki/Frequenz\" title=\"Frequenz\">Frequenz</a><br /><small>(MHz)</small>\n</th>\n<th>Programm\n</th>\n<th><a href=\"/wiki/Radio_Data_System#Programme_Service_Name_(PS)\" title=\"Radio Data System\">RDS PS</a>\n</th>\n<th><a href=\"/wiki/Radio_Data_System#Program_Identification_(PI)\" title=\"Radio Data System\">RDS PI</a>\n</th>\n<th>Regionalisierung\n</th>\n<th><a href=\"/wiki/Effektive_Strahlungsleistung\" title=\"Effektive Strahlungsleistung\">ERP</a><br /><small>(kW)</small>\n</th>\n<th><a href=\"/wiki/Antennendiagramm\" title=\"Antennendiagramm\">Antennendiagramm</a><br /><small>rund (ND)/gerichtet (D)</small>\n</th>\n<th><a href=\"/wiki/Polarisation_(Antennen)\" title=\"Polarisation (Antennen)\">Polarisation</a><br /><small>horizontal (H)/vertikal (V)</small>\n</th></tr>\n<tr>\n<td align=\"right\">88,9\n</td>\n<td align=\"center\"><a href=\"/w/index.php?title=Radio_1_(Slowenien)&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"Radio 1 (Slowenien) (Seite nicht vorhanden)\">Radio 1</a>\n</td>\n<td><span style=\"color: gray\"><b>RADIO_1_</b> / <b>ENA_NM__</b></span>\n</td>\n<td align=\"center\">9357\n</td>\n<td align=\"center\">Dolenjska\n</td>\n<td align=\"right\">0,3\n</td>\n<td align=\"center\">ND\n</td>\n<td align=\"center\">V\n</td></tr></tbody></table>\n<h2 id=\"Weblinks\">Weblinks</h2>",
+"sha256": "d15629a69638d9317547afbb434005eea37f108f49940d5fdc92eee903071c1e",
+"retrieved_on": "2026-12-30"
+}

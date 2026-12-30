@@ -1,0 +1,43 @@
+{
+  "language": "fr",
+  "comment": "Header words taken from the real fr.wikipedia article Émetteur de Wavre (revision 242373384); other words are the usual French equivalents and are not yet seen in a table.",
+  "columns": {
+    "frequency_hz": ["Fréquence", "Fréquences"],
+    "programme": ["Station", "Stations", "Programme", "Radio"],
+    "pi": ["RDS PI", "PI", "Code PI"],
+    "rds_ps": ["RDS PS", "PS"],
+    "erp_w": ["PAR", "PAR (kW)", "PRA"],
+    "erp_max_w": ["PAR max", "PAR maximale", "PAR maximum"],
+    "polarization": ["Polarisation"],
+    "antenna_height_agl_m": ["Hauteur d'antenne", "Hauteur de l'antenne"],
+    "region": ["Programme régional", "Régionalisation", "Programme regional"],
+    "sid": ["SId", "SID", "Identifiant de service"],
+    "eid": ["EId", "EID", "Identifiant d'ensemble"],
+    "ensemble": ["Multiplex", "Ensemble"],
+    "dab_channel": ["Bloc"],
+    "status": ["Statut", "État"],
+    "end_date": ["Arrêt", "Date d'arrêt", "Jusqu'au"],
+    "elsewhere": ["Diffusé depuis"],
+    "ignore": ["Canal", "Chaine", "Chaines", "Directivité", "Synchronisé avec les émetteurs", "Synchronisé avec les émetteurs SFN", "SFN", "Type", "Remarque", "Remarques"]
+  },
+  "regex_columns": {},
+  "no_value": ["n/d", "n.d.", "inconnu", "n/a", "aucun"],
+  "polarization": {
+    "h": "horizontal", "horizontale": "horizontal", "horizontal": "horizontal",
+    "v": "vertical", "verticale": "vertical", "vertical": "vertical",
+    "h/v": "mixed", "v/h": "mixed", "hv": "mixed", "mixte": "mixed", "h+v": "mixed",
+    "c": "circular", "circulaire": "circular"
+  },
+  "status_former_words": ["ancien", "anciennement", "ancienne", "arrete", "desactive", "supprime", "hors service"],
+  "status_active_words": ["emetteurs et frequences", "actuel", "en service"],
+  "row_former_patterns": ["\\(\\s*jusqu[^)]*\\)", "\\(\\s*ancien[^)]*\\)", "\\(\\s*arrêt[^)]*\\)"],
+  "row_planned_patterns": ["\\(\\s*prévu[^)]*\\)", "\\(\\s*projet[^)]*\\)", "\\bplanifié\\b"],
+  "pi_switched_words": ["régional", "regional", "switched"],
+  "table_words": {
+    "other_site": ["autres emetteurs", "emetteurs a proximite", "emetteurs proches"],
+    "dab": ["dab", "radio numerique"],
+    "tv": ["television", "tnt", "dvb"],
+    "am": ["ondes moyennes", "ondes longues", "ondes courtes", "drm"]
+  },
+  "site_title_prefixes": ["Émetteur de ", "Émetteur d'", "Tour de ", "Tour d'"]
+}

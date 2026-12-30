@@ -1,0 +1,15 @@
+{
+  "country_code": "BE",
+  "role": "primary",
+  "comment": "No official Belgian transmitter list is in this repository, so Wikipedia is the primary source. Every PI from Wikipedia stays unverified.",
+  "categories": [
+    {"lang": "de", "title": "Kategorie:Sendeanlage in Belgien", "depth": 1}
+  ],
+  "ecc": {
+    "pi_prefix": "6",
+    "value": "E0",
+    "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf",
+    "locator": "ETSI TS 101 756 V2.1.1, country identification table, Belgium, PI nibble 6 (table number and page not verified against the document)",
+    "retrieved_on": "2026-12-30"
+  }
+}

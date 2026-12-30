@@ -1,0 +1,13 @@
+{
+"lang": "de",
+"title": "Sender Svetina",
+"pageid": 7926339,
+"revid": 245517784,
+"timestamp": null,
+"lat": null,
+"lon": null,
+"wikidata_qid": null,
+"html": "<h2 id=\"Frequenzen_und_Programme\">Frequenzen und Programme</h2>\n<h3 id=\"Analoger_Hörfunk_(UKW)\"><span id=\"Analoger_H.C3.B6rfunk_.28UKW.29\"></span>Analoger Hörfunk (UKW)</h3>\n<table class=\"wikitable sortable\">\n<tbody><tr>\n<th><a href=\"/wiki/Frequenz\" title=\"Frequenz\">Frequenz</a><br /><small>(MHz)</small>\n</th>\n<th>Programm\n</th>\n<th><a href=\"/wiki/Radio_Data_System#Programme_Service_Name_(PS)\" title=\"Radio Data System\">RDS PS</a>\n</th>\n<th><a href=\"/wiki/Radio_Data_System#Program_Identification_(PI)\" title=\"Radio Data System\">RDS PI</a>\n</th>\n<th>Regionalisierung\n</th>\n<th><a href=\"/wiki/Effektive_Strahlungsleistung\" title=\"Effektive Strahlungsleistung\">ERP</a><br /><small>(kW)</small>\n</th>\n<th><a href=\"/wiki/Antennendiagramm\" title=\"Antennendiagramm\">Antennendiagramm</a><br /><small>rund (ND)/gerichtet (D)</small>\n</th>\n<th><a href=\"/wiki/Polarisation_(Antennen)\" title=\"Polarisation (Antennen)\">Polarisation</a><br /><small>horizontal (H)/vertikal (V)</small>\n</th></tr>\n<tr>\n<td align=\"right\">87,8\n</td>\n<td align=\"center\">Radio Fantasy\n</td>\n<td><span style=\"color: gray\"><b>FANTASI_</b></span>\n</td>\n<td align=\"center\">935E\n</td>\n<td align=\"center\">-\n</td>\n<td align=\"right\">0,5\n</td>\n<td align=\"center\">?\n</td>\n<td align=\"center\">V\n</td></tr>\n<tr>\n<td align=\"right\">99,3\n</td>\n<td align=\"center\"><a href=\"/w/index.php?title=Radio_1_(Slowenien)&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"Radio 1 (Slowenien) (Seite nicht vorhanden)\">Radio 1</a>\n</td>\n<td><span style=\"color: gray\"><b>RADIO_1_</b> / <b>ENA_CEL_</b></span>\n</td>\n<td align=\"center\">9357\n</td>\n<td align=\"center\">Celje\n</td>\n<td align=\"right\">1\n</td>\n<td align=\"center\">D (290–30°)\n</td>\n<td align=\"center\">V\n</td></tr></tbody></table>\n<h2 id=\"Weblinks\">Weblinks</h2>",
+"sha256": "a66f7002b459420a78c953a4642b5c4d8b3da61ca303e40796ebbefe7d7717e9",
+"retrieved_on": "2026-12-30"
+}
