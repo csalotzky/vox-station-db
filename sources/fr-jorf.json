@@ -6,6 +6,7 @@
   "default_pi_source_url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000018681709",
   "pi_sources_retrieved_on": "2026-12-30",
   "ecc": {
+    "pi_prefix": "F",
     "value": "E1",
     "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
     "locator": "Page 10, Table 3, France, PI country nibble F",

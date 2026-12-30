@@ -12,6 +12,7 @@ from ..storage import add_source, validate_fm_sources
 
 
 REGISTER_ROW = re.compile(r"(.+?)\s+([^\s]+ maakond)\s+(\d{2,3},\d)\s+([HVM])")
+ECC_PI_PREFIX = "2"
 ECC_SOURCE = {
     "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
     "retrieved_on": "2026-12-30",
@@ -85,12 +86,14 @@ class EstoniaImporter:
                            (site_id, site))
                 add_source(db, "transmitter_site", site_id, "name", site, source, locator)
                 sites.add(site_id)
+            ecc_value = 0xE4 if code.upper().startswith(ECC_PI_PREFIX) else None
             db.execute("""
                 INSERT INTO fm_transmissions (
                     transmission_id, programme_id, site_id, frequency_hz, pi, ecc, ecc_origin,
                     pi_verification, polarization, status
-                ) VALUES (?, ?, ?, ?, ?, 228, 'derived', 'verified', ?, 'active')
-            """, (transmission_id, programme_id, site_id, hz, int(code, 16), polarization))
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 'verified', ?, 'active')
+            """, (transmission_id, programme_id, site_id, hz, int(code, 16), ecc_value,
+                  "derived" if ecc_value is not None else None, polarization))
             for field, value in (("frequency_hz", f"{freq} MHz"), ("programme_id", name),
                                  ("site_id", f"{site}, {county}"), ("polarization", polarization)):
                 add_source(db, "fm_transmission", transmission_id, field, value, source, locator)
@@ -100,8 +103,9 @@ class EstoniaImporter:
                 add_source(db, "fm_transmission", transmission_id, "pi", code, measurement,
                            f"TTJA measurement {self.config['measurement_edition']}, PDF page {page}, RDS display",
                            evidence_type="observation")
-            add_source(db, "fm_transmission", transmission_id, "ecc", "E4", ECC_SOURCE,
-                       "Page 10, Table 3, Estonia, PI country nibble 2", "standard", "derived")
+            if ecc_value is not None:
+                add_source(db, "fm_transmission", transmission_id, "ecc", "E4", ECC_SOURCE,
+                           "Page 10, Table 3, Estonia, PI country nibble 2", "standard", "derived")
         import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [])
         validate_fm_sources(db, self.country_code, len(rows), ("pi", "frequency_hz", "programme_id", "site_id"))
         return len(rows)

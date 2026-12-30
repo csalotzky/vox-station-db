@@ -133,11 +133,11 @@ Source: ETSI TS 101 756 V2.1.1, page 10, Table 3 (Table 6 on page 12 for the Uni
 | Austria | A | E0 | verified against Table 3; FM PIs and DAB SIds |
 | Belgium | 6 | E0 | verified against Table 3 |
 | Czechia | 2 | E2 | verified |
-| Estonia | 2 | E4 | verified in the table; ECC written on every row without a digit check; not built here |
-| Finland | 6 | E1 | verified in the table; written on every row without a digit check; not built here |
-| France | F | E1 | verified in the table; written on every row without a digit check (all 4768 PIs start with F) |
+| Estonia | 2 | E4 | verified in the table; the ECC is written only to PIs starting with 2 (tested with synthetic rows, not built here) |
+| Finland | 6 | E1 | verified in the table; the ECC is written only to PIs starting with 6 (tested with synthetic rows, not built here) |
+| France | F | E1 | verified in the table; the ECC is written only to PIs starting with F (all 4768 PIs do) |
 | Germany | 1 and D | E0 | verified (Table 3 lists both digits) |
-| Hungary | B | E0 | verified (the source file cites "Table 1", the table is Table 3) |
+| Hungary | B | E0 | verified |
 | Ireland | 2 | E3 | verified |
 | Lithuania | C | E2 | verified |
 | Slovenia | 9 | E4 | verified; corrected from E0 on 2026-12-30; importer not registered yet |

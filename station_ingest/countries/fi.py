@@ -113,13 +113,14 @@ class FinlandImporter:
                 sites.add(site_id)
 
             transmission_id = f"{site_id}-{row['hz']}"
+            ecc_value = int(ecc["value"], 16) if row["pi"].upper().startswith(ecc["pi_prefix"]) else None
             db.execute("""
                 INSERT INTO fm_transmissions (
                     transmission_id, programme_id, site_id, frequency_hz, pi, ecc,
                     ecc_origin, pi_verification, rds_ps, status
-                ) VALUES (?, ?, ?, ?, ?, ?, 'derived', 'verified', ?, 'active')
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 'verified', ?, 'active')
             """, (transmission_id, programme_id, site_id, row["hz"], int(row["pi"], 16),
-                  int(ecc["value"], 16), row["ps"]))
+                  ecc_value, "derived" if ecc_value is not None else None, row["ps"]))
             for field, value, field_locator in (
                 ("frequency_hz", f"{row['frequency']} MHz", locator),
                 ("site_id", site, locator),
@@ -133,10 +134,11 @@ class FinlandImporter:
             if row["regional"] and row["network_pi"] != row["pi"]:
                 add_source(db, "fm_transmission", transmission_id, None, row["network_pi"],
                            source, f"{network_header}, network PI", "network_operator")
-            add_source(db, "fm_transmission", transmission_id, "ecc", ecc["value"],
-                       ecc, ecc["locator"], "standard", "derived")
+            if ecc_value is not None:
+                add_source(db, "fm_transmission", transmission_id, "ecc", ecc["value"],
+                           ecc, ecc["locator"], "standard", "derived")
 
         import_streams(db, programmes, catalogue["url"], stations, [], national_ids=programmes)
         validate_fm_sources(db, self.country_code, len(rows),
-                            ("frequency_hz", "pi", "ecc", "rds_ps", "programme_id", "site_id"))
+                            ("frequency_hz", "pi", "rds_ps", "programme_id", "site_id"))
         return len(rows)

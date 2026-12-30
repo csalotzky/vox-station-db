@@ -147,6 +147,10 @@ class FranceImporter:
         self.snapshot_path = root / ".cache/fr-jorf.json"
         self.output_path = root / ".cache/fr-jorf.sqlite"
 
+    def ecc_for(self, code):
+        """The country's ECC when the PI starts with the country digit, otherwise none."""
+        return int(self.ecc["value"], 16) if code.upper().startswith(self.ecc["pi_prefix"]) else None
+
     def rows(self, snapshot):
         rows = {}
         for archive in self.archive_urls:
@@ -217,17 +221,20 @@ class FranceImporter:
                                (site_id, site))
                     add_source(db, "transmitter_site", site_id, "name", site, detail_source, "Arcom transmitter site")
                     sites.add(site_id)
+                ecc_value = self.ecc_for(code)
                 db.execute("""
                     INSERT INTO fm_transmissions (
                         transmission_id, programme_id, site_id, frequency_hz, pi, ecc,
                         ecc_origin, pi_verification, status
-                    ) VALUES (?, ?, ?, ?, ?, ?, 'derived', 'unverified', 'active')
-                """, (transmission_id, programme_id, site_id, hz, int(code, 16), int(self.ecc["value"], 16)))
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, 'unverified', 'active')
+                """, (transmission_id, programme_id, site_id, hz, int(code, 16), ecc_value,
+                      "derived" if ecc_value is not None else None))
                 for field, raw in (("frequency_hz", frequency), ("programme_id", name), ("site_id", site)):
                     add_source(db, "fm_transmission", transmission_id, field, raw, source, locator)
                 add_source(db, "fm_transmission", transmission_id, "pi", code, pi_source, pi_locator)
-                add_source(db, "fm_transmission", transmission_id, "ecc", self.ecc["value"],
-                           self.ecc, self.ecc["locator"], "standard", "derived")
+                if ecc_value is not None:
+                    add_source(db, "fm_transmission", transmission_id, "ecc", self.ecc["value"],
+                               self.ecc, self.ecc["locator"], "standard", "derived")
                 count += 1
         return count
 
@@ -255,13 +262,14 @@ class FranceImporter:
 
             end = period[1] if len(period) == 2 else None
             status = "former" if end and end < date.fromisoformat(archive["retrieved_on"]) else "unknown"
+            ecc_value = self.ecc_for(code)
             db.execute("""
                 INSERT INTO fm_transmissions (
                     transmission_id, programme_id, site_id, frequency_hz, pi, ecc,
                     ecc_origin, pi_verification, rds_ps, status
-                ) VALUES (?, ?, ?, ?, ?, ?, 'derived', 'verified', ?, ?)
-            """, (transmission_id, programme_id, site_id, hz, int(code, 16), int(self.ecc["value"], 16),
-                  fields.get("Code PS"), status))
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 'verified', ?, ?)
+            """, (transmission_id, programme_id, site_id, hz, int(code, 16), ecc_value,
+                  "derived" if ecc_value is not None else None, fields.get("Code PS"), status))
             for field, raw, label in (
                 ("frequency_hz", fields["Fréquence"], "Fréquence"), ("pi", code, "Code PI"),
                 ("rds_ps", fields.get("Code PS"), "Code PS"), ("site_id", site, "Site"),
@@ -273,8 +281,9 @@ class FranceImporter:
             if period:
                 add_source(db, "fm_transmission", transmission_id, "status", " – ".join(map(str, period)),
                            source, "Article 2, authorization period")
-            add_source(db, "fm_transmission", transmission_id, "ecc", self.ecc["value"],
-                       self.ecc, self.ecc["locator"], "standard", "derived")
+            if ecc_value is not None:
+                add_source(db, "fm_transmission", transmission_id, "ecc", self.ecc["value"],
+                           self.ecc, self.ecc["locator"], "standard", "derived")
 
         count = len(rows) + self.populate_networks(db, snapshot, programmes)
         import_streams(db, programmes, catalogue["url"], stations, [])
