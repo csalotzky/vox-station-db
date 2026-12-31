@@ -51,6 +51,17 @@ function countryExpression(db, tables, columns) {
   return `COALESCE(${references.join(', ')})`;
 }
 
+const hexWidths = { pi: 4, ecc: 2 };
+
+// The text of a cell as the viewer shows it, so a filter matches what is on the screen
+function textExpression(name) {
+  const cell = `entry.${quoteIdentifier(name)}`;
+  const width = hexWidths[name.toLowerCase()];
+  if (!width) return `CAST(${cell} AS TEXT)`;
+  return `CASE WHEN typeof(${cell}) = 'integer' AND ${cell} BETWEEN 0 AND ${16 ** width - 1}
+    THEN printf('%0${width}X', ${cell}) ELSE CAST(${cell} AS TEXT) END`;
+}
+
 export function parsePi(input) {
   const value = input.trim();
   if (value === '') return null;
@@ -76,7 +87,9 @@ export function openTable(db, name, tables) {
   const primaryKey = columns.filter(column => column.primaryKeyOrder)
     .sort((a, b) => a.primaryKeyOrder - b.primaryKeyOrder)
     .map(column => `entry.${quoteIdentifier(column.name)}`);
-  const orderBy = primaryKey.length ? `ORDER BY ${primaryKey.join(', ')}` : '';
+  const columnNames = columns.map(column => column.name);
+  // Lower case of any letter, not only ASCII as the lower() of SQLite
+  db.create_function?.('vox_fold', value => (value === null ? null : String(value).toLowerCase()));
 
   function choices(expression) {
     if (!expression) return [];
@@ -115,6 +128,20 @@ export function openTable(db, name, tables) {
         conditions.push(`CAST(${verificationExpression} AS TEXT) = ?`);
         parameters.push(filters.verification);
       }
+
+      for (const [name, text] of Object.entries(filters.columns ?? {})) {
+        if (!text || !columnNames.includes(name)) continue;
+        conditions.push(`instr(vox_fold(${textExpression(name)}), ?) > 0`);
+        parameters.push(text.toLowerCase());
+      }
+
+      const order = [];
+      if (filters.sort && columnNames.includes(filters.sort.column)) {
+        const direction = filters.sort.descending ? 'DESC' : 'ASC';
+        order.push(`entry.${quoteIdentifier(filters.sort.column)} COLLATE NOCASE ${direction}`);
+      }
+      order.push(...primaryKey);
+      const orderBy = order.length ? `ORDER BY ${order.join(', ')}` : '';
 
       const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
       const [[total]] = query(db, `SELECT COUNT(*) ${from} ${where}`, parameters);

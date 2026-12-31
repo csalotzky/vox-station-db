@@ -152,3 +152,29 @@ td {
 tr:nth-child(even) td { background: #f8faf8; }
 
 a { color: var(--accent); }
+
+th button.sort {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 700;
+  text-align: left;
+}
+
+th button.sort:enabled:hover { background: none; text-decoration: underline; }
+
+.column-filters th {
+  top: var(--head-height, 2.5rem);
+  padding: .3rem .75rem .5rem;
+  border-top: 0;
+}
+
+.column-filters input {
+  width: 100%;
+  min-width: 5rem;
+  min-height: 2rem;
+  padding: .2rem .45rem;
+  font-weight: 400;
+}

@@ -21,6 +21,9 @@ let db;
 let tables = [];
 let table;
 let offset = 0;
+let columnFilters = {};
+let sort;
+let filterTimer;
 
 function setError(message = '') {
   errorMessage.textContent = message;
@@ -63,6 +66,8 @@ function renderPage() {
       country: countrySelect.value,
       pi,
       verification: verificationSelect.value,
+      columns: columnFilters,
+      sort,
     }, offset);
 
     const body = document.createDocumentFragment();
@@ -89,7 +94,8 @@ function renderPage() {
     results.tBodies[0].replaceChildren(body);
     results.hidden = false;
     tableScroll.scrollTop = 0;
-    const filtered = countrySelect.value || pi !== null || verificationSelect.value;
+    const filtered = countrySelect.value || pi !== null || verificationSelect.value
+      || Object.values(columnFilters).some(Boolean);
     resultStatus.textContent = total
       ? `${offset + 1}–${offset + rows.length} of ${total.toLocaleString()} rows`
       : (filtered ? 'No matching rows.' : 'No rows in this table.');
@@ -103,6 +109,9 @@ function renderPage() {
 function selectTable() {
   table = undefined;
   offset = 0;
+  columnFilters = {};
+  sort = undefined;
+  clearTimeout(filterTimer);
   fillSelect(countrySelect, [], 'All');
   fillSelect(verificationSelect, [], 'All');
   verificationLabel.textContent = 'Verification';
@@ -126,14 +135,39 @@ function selectTable() {
     piInput.disabled = !table.hasPi;
 
     const head = document.createElement('tr');
+    const filterRow = document.createElement('tr');
+    filterRow.className = 'column-filters';
     for (const column of table.columns) {
       const th = document.createElement('th');
       th.scope = 'col';
-      th.textContent = column;
+      th.setAttribute('aria-sort', 'none');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sort';
+      button.dataset.column = column;
+      button.textContent = column;
+      const arrow = document.createElement('span');
+      arrow.className = 'sort-arrow';
+      arrow.ariaHidden = 'true';
+      button.append(arrow);
+      th.append(button);
       head.append(th);
+
+      const filterCell = document.createElement('th');
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.dataset.column = column;
+      input.placeholder = 'Contains';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.setAttribute('aria-label', `Filter ${column}`);
+      filterCell.append(input);
+      filterRow.append(filterCell);
     }
-    results.tHead.replaceChildren(head);
+    results.tHead.replaceChildren(head, filterRow);
     renderPage();
+    // The second header row sticks right below the first
+    results.style.setProperty('--head-height', `${head.offsetHeight}px`);
   } catch (error) {
     clearResults(`Unable to open table. ${error.message}`);
   }
@@ -205,6 +239,29 @@ for (const [control, event] of [[countrySelect, 'change'], [piInput, 'input'], [
     renderPage();
   });
 }
+results.tHead.addEventListener('click', event => {
+  const button = event.target.closest('button.sort');
+  if (!button || !table) return;
+  const column = button.dataset.column;
+  sort = { column, descending: sort?.column === column && !sort.descending };
+  for (const header of results.tHead.querySelectorAll('button.sort')) {
+    const mark = header.dataset.column === column ? (sort.descending ? 'descending' : 'ascending') : 'none';
+    header.parentElement.setAttribute('aria-sort', mark);
+    header.querySelector('.sort-arrow').textContent = mark === 'none' ? '' : (sort.descending ? ' ▼' : ' ▲');
+  }
+  offset = 0;
+  renderPage();
+});
+results.tHead.addEventListener('input', event => {
+  const input = event.target.closest('input[data-column]');
+  if (!input || !table) return;
+  columnFilters = { ...columnFilters, [input.dataset.column]: input.value };
+  clearTimeout(filterTimer);
+  filterTimer = setTimeout(() => {
+    offset = 0;
+    renderPage();
+  }, 200);
+});
 previous.addEventListener('click', () => {
   offset = Math.max(0, offset - pageSize);
   renderPage();
