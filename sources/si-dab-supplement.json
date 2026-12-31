@@ -1,0 +1,408 @@
+{
+  "source": {
+    "url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf",
+    "retrieved_on": "2026-12-31"
+  },
+  "locator": "AKOS 2022 measurements",
+  "services": [
+    {
+      "sid": "9201",
+      "name": "Prvi",
+      "aliases": [
+        "Slovenija 1",
+        "Radio Prvi"
+      ],
+      "bitrate_kbps": 128,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, PRVI; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9202",
+      "name": "Val 202",
+      "aliases": [
+        "Radio Val 202"
+      ],
+      "bitrate_kbps": 136,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, VAL 202; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9203",
+      "name": "ARS",
+      "aliases": [
+        "Radio ARS"
+      ],
+      "bitrate_kbps": 128,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, ARS; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "933A",
+      "name": "Radio Si",
+      "aliases": [
+        "Radio Slovenia International"
+      ],
+      "bitrate_kbps": 128,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio Si; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9414",
+      "name": "Radio Center Slovenija",
+      "aliases": [
+        "Center Slo"
+      ],
+      "bitrate_kbps": 72,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Center Slo; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9516",
+      "name": "Rock Radio Slovenija",
+      "aliases": [
+        "Rock Radio Slo"
+      ],
+      "bitrate_kbps": 80,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Rock Radio Slo; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "932F",
+      "name": "Radio Ognjišče",
+      "aliases": [],
+      "bitrate_kbps": 48,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio Ognjisce; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9442",
+      "name": "Radio 1 DAB",
+      "aliases": [],
+      "bitrate_kbps": 48,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio 1 DAB; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9459",
+      "name": "Radio 2",
+      "aliases": [],
+      "bitrate_kbps": 24,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio 2; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "940B",
+      "name": "Radio Antena",
+      "aliases": [],
+      "bitrate_kbps": 24,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio Antena; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R2 East and West"
+    },
+    {
+      "sid": "945B",
+      "name": "Radio BOB",
+      "aliases": [],
+      "bitrate_kbps": 24,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio BOB; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9415",
+      "name": "Radio City",
+      "aliases": [],
+      "bitrate_kbps": 72,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio City; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9440",
+      "name": "Radio Študent",
+      "aliases": [],
+      "bitrate_kbps": 24,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio Student; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9463",
+      "name": "Odprti Radio",
+      "aliases": [],
+      "bitrate_kbps": 24,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Odprti Radio; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9449",
+      "name": "Radio Veseljak",
+      "aliases": [],
+      "bitrate_kbps": 48,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio Veseljak; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "942B",
+      "name": "Radio Net FM",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio Net FM; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9462",
+      "name": "Ekspres Slo",
+      "aliases": [],
+      "bitrate_kbps": 48,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Ekspres Slo; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R4"
+    },
+    {
+      "sid": "941C",
+      "name": "Radio Aktual",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R1 (2022)",
+      "block": "10D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7",
+      "locator": "AKOS 2022 measurements, Table 1, Radio Aktual; table credited to Digital Broadcasting",
+      "lineup_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52",
+      "lineup_network": "R1"
+    },
+    {
+      "sid": "9426",
+      "name": "Radio Maribor",
+      "aliases": [],
+      "bitrate_kbps": 88,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, Radio Maribor; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9456",
+      "name": "Muravidéki Magyar Rádió",
+      "aliases": [
+        "Radio MMR",
+        "MMR",
+        "Pomurski madžarski radio"
+      ],
+      "bitrate_kbps": 88,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, MMR; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "943D",
+      "name": "Radio Sraka",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, Radio Sraka; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "942A",
+      "name": "Radio Murski Val",
+      "aliases": [],
+      "bitrate_kbps": 72,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, Radio Murski Val; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9452",
+      "name": "Koroški Radio",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, Koroski Radio; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9423",
+      "name": "Radio Krka",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, Radio Krka; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9434",
+      "name": "Radio Ptuj",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, Radio Ptuj; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9428",
+      "name": "Radio Maxi",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 East (2022)",
+      "block": "12B",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 2, Radio Maxi; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9421",
+      "name": "Radio Koper",
+      "aliases": [],
+      "bitrate_kbps": 88,
+      "ensemble_name": "R2 West (2022)",
+      "block": "12C",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 3, Radio Koper; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9411",
+      "name": "Radio Capodistria",
+      "aliases": [
+        "Capodistria"
+      ],
+      "bitrate_kbps": 88,
+      "ensemble_name": "R2 West (2022)",
+      "block": "12C",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 3, Capodistria; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9409",
+      "name": "Radio 94",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 West (2022)",
+      "block": "12C",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 3, Radio 94; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "943C",
+      "name": "Radio Sora",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 West (2022)",
+      "block": "12C",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 3, Radio Sora; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "952E",
+      "name": "Alpski Val",
+      "aliases": [],
+      "bitrate_kbps": 64,
+      "ensemble_name": "R2 West (2022)",
+      "block": "12C",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 3, Alpski Val; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9444",
+      "name": "Radio Triglav",
+      "aliases": [],
+      "bitrate_kbps": 56,
+      "ensemble_name": "R2 West (2022)",
+      "block": "12C",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 3, Radio Triglav; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9436",
+      "name": "Radio Robin",
+      "aliases": [],
+      "bitrate_kbps": 64,
+      "ensemble_name": "R2 West (2022)",
+      "block": "12C",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=9",
+      "locator": "AKOS 2022 measurements, Table 3, Radio Robin; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9438",
+      "name": "Best FM",
+      "aliases": [],
+      "bitrate_kbps": 72,
+      "ensemble_name": "R3 (2022)",
+      "block": "7D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=10",
+      "locator": "AKOS 2022 measurements, Table 4, Best FM; table credited to Digital Broadcasting"
+    },
+    {
+      "sid": "9465",
+      "name": "Retro Radio",
+      "aliases": [],
+      "bitrate_kbps": 64,
+      "ensemble_name": "R3 (2022)",
+      "block": "7D",
+      "source_url": "https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=10",
+      "locator": "AKOS 2022 measurements, Table 4, Retro Radio; table credited to Digital Broadcasting"
+    }
+  ]
+}

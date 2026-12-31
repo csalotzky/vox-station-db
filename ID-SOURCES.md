@@ -6,7 +6,7 @@ The source tables use offline builds of the saved snapshots of 2026-12-30 with t
 
 ## In the shared radio binary
 
-Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270108`. One FM identifier is a distinct (ECC, PI) lookup key. One DAB identifier is a distinct (ECC, SId) lookup key. A Radio Browser UUID is a stream entry. A programme can have several keys or stream entries. A binary row carries one key and one UUID, and can represent both FM and DAB.
+Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270109`. One FM identifier is a distinct (ECC, PI) lookup key. One DAB identifier is a distinct (ECC, SId) lookup key. A Radio Browser UUID is a stream entry. A programme can have several keys or stream entries. A binary row carries one key and one UUID, and can represent both FM and DAB.
 
 | Country | FM identifiers | DAB identifiers | Unique Radio Browser UUIDs | Binary rows |
 | --- | ---: | ---: | ---: | ---: |
@@ -31,7 +31,7 @@ Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270108
 | Poland | 4 | 20 | 42 | 42 |
 | Russia | 71 | 0 | 100 | 100 |
 | Serbia | 1 | 0 | 1 | 1 |
-| Slovenia | 29 | 0 | 40 | 41 |
+| Slovenia | 29 | 27 | 52 | 53 |
 | Spain | 4 | 0 | 4 | 4 |
 | Sweden | 10 | 0 | 20 | 20 |
 | Switzerland | 49 | 0 | 70 | 95 |
@@ -39,7 +39,7 @@ Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270108
 | Türkiye | 28 | 0 | 40 | 40 |
 | United Kingdom | 291 | 414 | 725 | 901 |
 | United States | 1,503 | 0 | 1,823 | 1,829 |
-| **Total** | **3,379** | **858** | **4,998** | **5,621** |
+| **Total** | **3,379** | **885** | **5,010** | **5,633** |
 
 Countries absent from the table have zero entries in this binary. The source tables below describe importer coverage and can include local builds.
 
@@ -95,7 +95,7 @@ Stream candidates are Radio Browser matches (status candidate or approved); appr
 | San Marino | — | — | — | — | — | — | — | — | — | — | — | not started |
 | Serbia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Serbien>) (4 pages), all fetched | primary | 4 | 4 (100%) | 4 | 4 | 1 of 4 | — | E2, digit D, verified in Table 3 | PI only on de Fernsehturm Avala; 1 PI (5000) has no ECC; `RS.json` new, registered; commits 5316910, 34ef180
 | Slovakia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Slowakei>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
-| Slovenia | [AKOS frequency register](https://www.akos-rs.si/en/registers/registers-list/frequencies) | Licence search form; no PI list identified | [German transmitter category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>) | primary, partial | 98 | 98 (100%) | 40 | 47 | 36 of 47 | — | yes, E4 | 27 pages fetched; 29 PI codes in the radio export; no DAB SId in the tables |
+| Slovenia | [AKOS frequency register](https://www.akos-rs.si/en/registers/registers-list/frequencies) | Licence search form; no PI list identified | [German transmitter category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>) | primary, partial | 98 | 98 (100%) | 40 | 47 | 36 of 47 | 35 historical AKOS SIds | yes, E4 | Radio export: 29 FM PI and 27 DAB SId lookup keys. |
 | Spain | [RNE frequency and power register](https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-fm/fm-estatal) | RNE transmitter register, no PI or programme column | [Transmitter sites](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Torres_de_comunicaciones_de_Espa%C3%B1a>), [radio stations](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Emisoras_de_radio_de_Espa%C3%B1a>) | primary, partial by decision: towers and networks only | 296 | 283 (96%) | 4 | 15 | 8 of 15 | — | E → E2 (mainland), E → E0 (Canaries) | 83 pages read (42 es, 7 de, 4 en, 30 network articles added, no new PI); station tree of 3000+ articles not fetched; registered in cli.py; 4 export PI: E233, E235, E237, EA86; commit 34ef180
 | Sweden | Teracom FM RDS codes, [archived PDF](https://web.archive.org/web/20240403173535/https://www.teracom.se/globalassets/rds-koder-i-det-svenska-fm-natet2.pdf) | Partial; indexed text available, original returns 404, archive download returned 429 | — | no PI data | — | — | 5 published + 6 derived | 11 | 10 of 11 | — | yes, E3 | Radio export: 10 PI codes and 20 PI/UUID pairs. All 15 German Wikipedia category articles checked and no PI found. |
 | Switzerland | [BAKOM licence annexes](sources/ch-bakom.json), [directory audit](sources/ch-bakom-directory.json), [current transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json), [broadcaster directory](https://rtvdb.ofcomnet.ch/de) | Partial: licence sites matched to current FM entries | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Schweiz>) | fill_rows: 59 pages checked | 353 (263 official + 90 Wikipedia) | 353 (100%) | 68 (42 official) | 75 (41 official) | 53 of 75 | — | yes, E1 | 39 BAKOM PDFs in the import; 49 distinct PI codes in the radio export |
@@ -123,6 +123,7 @@ Run `python -m station_ingest fetch --country DE --country CH --country EE` to c
 | Poland | [KRRiT 2021 assignment rules, p. 5](https://www.gov.pl/attachment/48666548-35f4-47b9-82fe-5a3636b125bd#page=5), [Radio ELKA licence record](https://www.archiwum.krrit.gov.pl/dla-nadawcow-i-operatorow/koncesje/wykaz-koncesji-i-decyzji/details%2C517--K--2022-R-Ns-True.html), [KRRiT 2024 DAB line-up](https://www.gov.pl/attachment/84ec0f04-fa95-49b6-ae64-7de9541f1500#page=39) | The 2021 table lists 43 named assignments and three reserved codes. The build imports 26 named services listed in the later KRRiT line-up. The 2021 SIds have not been independently remeasured. The shared binary includes 20 SIds and 30 DAB mappings. KRRiT specifies SId = PI for FM simulcasts. The ELKA PDF could not be verified. |
 | Germany | [Public Value Audio V3 workbook](https://www.die-medienanstalten.de/fileadmin/user_upload/die_medienanstalten/Aufgaben/Vielfaltssicherung/Public_Value/Listungen_2026/Gesamtdokument_Public_Value_Audio_V3.xlsx) | The regional sheets take precedence. The build imports 276 distinct SIds across 600 ensemble/service rows, with 75 explicit EIds. The shared binary includes 175 SIds and 325 DAB mappings. Reused SIds with distinct programme labels are excluded from lookup. The workbook is a partial Public Value list. |
 | Italy | [AGCOM 184/23/CONS, Annex A, p. 18](https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2027-7-2023.pdf#page=18) | The 2023 annex supplies 12 audio SIds and historical bitrates. All 12 programmes appear in the [current RaiPlay Sound line-up](https://www.raiplaysound.it/dirette). That line-up confirms programme names; on-air SIds and bitrates come from the annex. The shared binary includes 9 SIds and 17 DAB mappings. |
+| Slovenia | [AKOS 2022 measurements, tables 1–4](https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Raziskave__analize__porocila_in_statistika/RF_Spekter/Porocilo_o_mobilnih_meritvah_pokrivanja_T-DAB__omrezij_za_leto_2022.pdf#page=7), [AKOS 2026 national line-up, table 22](https://www.akos-rs.si/fileadmin/user_upload/dokumenti/Javna_posvetovanja_in_razpisi/Posvetovanja_2026/JAVNI_RAZPIS_DAB/Razpisna_dokumentacija__razpis_za_nacionalno_obmocje.pdf#page=52) | 35 historical SIds with multiplex and bitrate. The tables cite Digital Broadcasting. The October 2026 list confirms 13 of the historical R1 programme names on R1 and does not publish their current SIds. It covers nationwide services; regional-only R2 services and local R3 require separate evidence. Both documents are used in the Slovenia build. The shared binary has 27 SIds and 39 SId/UUID pairs. The 2026 list corroborates 15 programme names, including two multiplex moves. The 2022 SIds, bitrates and multiplexes remain historical observations. |
 
 ## North America
 

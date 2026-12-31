@@ -20,6 +20,7 @@ class DabAssignment:
     bitrate_kbps: int | None = None
     aliases: tuple[str, ...] = ()
     lineup_url: str | None = None
+    lineup_network: str | None = None
 
 
 def populate_sid_register(db, country, programmes, records, ecc):
@@ -86,6 +87,9 @@ def populate_sid_register(db, country, programmes, records, ecc):
             if key not in references:
                 add_source(db, "dab_service", service_id, "name", name,
                            {**source, "url": record.lineup_url}, "Published programme line-up", "broadcaster", "reported")
+                if record.lineup_network:
+                    add_source(db, "dab_service", service_id, "subsequent_lineup_network", record.lineup_network,
+                               {**source, "url": record.lineup_url}, "AKOS 2026, Table 22", "authority", "reported")
                 references.add(key)
         for kind, key_id, field, raw in (
             ("dab_service", service_id, "sid", sid), ("dab_service", service_id, "name", name),
@@ -100,6 +104,11 @@ def populate_sid_register(db, country, programmes, records, ecc):
 
 def read_sid_supplement(data):
     for row in data["services"]:
-        yield DabAssignment(row["sid"], row["name"], data["source"], data["locator"],
-                            ensemble_name=data.get("ensemble_name"), bitrate_kbps=row.get("bitrate_kbps"),
-                            aliases=tuple(row.get("aliases", ())), lineup_url=data.get("lineup_url"))
+        source = data["source"]
+        if "source_url" in row:
+            source = {**source, "url": row["source_url"]}
+        yield DabAssignment(row["sid"], row["name"], source, row.get("locator", data["locator"]),
+                            ensemble_name=row.get("ensemble_name", data.get("ensemble_name")),
+                            block=row.get("block"), bitrate_kbps=row.get("bitrate_kbps"),
+                            aliases=tuple(row.get("aliases", ())), lineup_url=row.get("lineup_url", data.get("lineup_url")),
+                            lineup_network=row.get("lineup_network"))
