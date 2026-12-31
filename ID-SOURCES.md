@@ -150,6 +150,36 @@ Fetched on 2026-12-30: Denmark, Belgium, Estonia, Germany (223 of 380 pages), Fr
 
 Italy: the owner found one German article, [Sendeanlage Monte Serra](https://de.wikipedia.org/wiki/Sendeanlage_Monte_Serra), so Italy can start from the German wiki (the Italian dictionary is missing); the owner also found [Sender Gossensass](https://de.wikipedia.org/wiki/Sender_Gossensass), an Italian site that broadcasts Austrian programmes: such rows carry Austrian PIs (nibble A, ECC E0) on Italian ground, so they belong to the Austrian programmes but to an Italian site; how to store them is open. Both pages were fetched on 2026-12-30, see the Italy section. Denmark and Belgium are already fetched. Austria and Estonia need none (see the table). Several categories have subcategories per region (Germany by state); the depth is chosen when the country configuration is written, after one cheap listing request.
 
+### Release 20261231 (radio table)
+
+`vox-station-db.bin`: data_version 20261231, 4329 rows (FM and DAB), 86600 bytes, row limit 26213. Built offline from the saved snapshots of 23 countries (not Slovenia: nothing fetched). The published `docs/vox-station-db.sqlite` is still the earlier 9-country file (the new database is 144 MB, over the 100 MB file limit of GitHub).
+
+| Country | FM transmissions | DAB services | Programmes with candidate | Candidate pairs | Export FM pairs |
+| --- | --- | --- | --- | --- | --- |
+| AT | 1776 | 177 | 85 | 139 | 164 |
+| BE | 28 | 0 | 18 | 25 | 7 |
+| CH | 353 | 0 | 53 | 98 | 95 |
+| CZ | 1409 | 0 | 70 | 97 | 180 |
+| DE | 1650 | 0 | 312 | 599 | 557 |
+| DK | 703 | 0 | 17 | 27 | 18 |
+| EE | 4 | 0 | 3 | 7 | 7 |
+| ES | 296 | 0 | 8 | 9 | 4 |
+| FI | 252 | 0 | 39 | 47 | 43 |
+| FR | 4768 | 0 | 63 | 123 | 123 |
+| GB | 2091 | 2413 | 677 | 870 | 425 |
+| HU | 376 | 0 | 113 | 166 | 132 |
+| IE | 167 | 0 | 4 | 9 | 9 |
+| IT | 244 | 0 | 71 | 115 | 85 |
+| LT | 342 | 0 | 39 | 56 | 56 |
+| LU | 5 | 0 | 3 | 4 | 4 |
+| LV | 29 | 0 | 19 | 27 | 26 |
+| NL | 48 | 0 | 24 | 56 | 21 |
+| PL | 380 | 0 | 65 | 124 | 13 |
+| RS | 4 | 0 | 1 | 1 | 1 |
+| RU | 0 | 0 | 71 | 100 | 0 |
+| TR | 73 | 0 | 36 | 49 | 40 |
+| US | 11161 | 0 | 1509 | 1829 | 1829 |
+
 ### Cross-border transmitters
 
 Facts from the offline builds, unit FM transmissions: the Austrian register lists 1776 transmissions and every PI starts with A (94 distinct); it has no Swiss (nibble 4) and no German (nibble 1 or D) programme. The Bregenz sites (Bregenz 1 Pfänder, Bregenz 2 Lauterach, Bregenz 3 Gebhardsberg, Au Bregenzerwald, 16 transmissions) carry only Austrian programmes in the register, so Swiss and German programmes broadcast from Bregenz are not in our data (the owner's remark; where they are listed is not checked). The 31 Austrian articles cached from de.wikipedia have FM tables on 7 pages (34 FM rows); 6 rows carry a German PI (nibble D): Bayern 1 (D411 and D311), Bayern 2, Bayern 3, BR-Klassik and BR24 on the page Sender Inntal (article coordinates 47.63 N, 12.24 E near the German-Austrian border; which country the site is in was not checked); none carries a Swiss PI, and no cached article is about a Bregenz site. In the Austrian build all 1776 transmissions have a PI starting with A and no programme name looks foreign (the only names matching ENERGY or Antenne are Austrian stations), so foreign programmes broadcast from Bregenz are not in our data. The register also has no Gossensass site (South Tyrol, Italy). Sender Gossensass (fetched 2026-12-30) has 7 FM rows: 4 with Italian PIs (5201, 5202, 5203, 5404) and 3 with Austrian PIs (A201, A203, AA0A), so the site is Italian and broadcasts Austrian programmes too. Rule (implemented for the Wikipedia importer, tested): a row's ECC follows the country of its PI. A PI whose first digit is the site country's digit gets the site country's ECC; any other digit is looked up in a short list of neighbouring countries in the country configuration (`neighbours`: country, digit, ECC, ETSI source), and that country's ECC is taken; a digit in no list gets no ECC and is counted in the report as `no_ecc_for_pi_digit_X`, nothing is guessed. Italy lists Austria (A, E0), Switzerland (4, E1), France (F, E1) and Slovenia (9, E4); for Gossensass the Italian 5xxx PIs and the Austrian A201, A203, AA0A all get E0, so there is no conflict there. Not yet done for Austria's own configuration (a Swiss, German or Italian PI on an Austrian site would need its neighbour list when Austria's Wikipedia pages are wired; Austria is built from the register, which has no such rows).

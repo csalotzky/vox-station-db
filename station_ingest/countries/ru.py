@@ -123,7 +123,9 @@ class RussiaImporter:
             if row["category"]:
                 add_source(db, "fm_pi_range", range_id, "category", row["category"], source, f"{locator}, category")
         import_streams(db, matching, catalogue["url"], stations, [], relaxed_names=self.config.get("relaxed_name"))
-        for programme_id, uuid, notes in db.execute("SELECT programme_id, radio_browser_uuid, notes FROM stream_matches").fetchall():
+        for programme_id, uuid, notes in db.execute(
+            "SELECT programme_id, radio_browser_uuid, notes FROM stream_matches WHERE programme_id LIKE 'ru-programme-%'"
+        ).fetchall():
             original = spelled[uuid]
             if notes.endswith(f"Radio Browser name: {latin(original)}"):
                 notes = notes[:-len(latin(original))] + original
