@@ -83,7 +83,11 @@ Run `python -m station_ingest fetch --country DE --country CH --country EE` to c
 
 ## South America
 
-TODO
+| Country | Official sources | PI field or method | Official FM coverage | Development status |
+| --- | --- | --- | --- | --- |
+| Brazil | [ANATEL Mosaico](https://sistemas.anatel.gov.br/se/public/view/b/srd.php), [channel archive](https://sistemas.anatel.gov.br/se/public/file/b/srd/Canais.zip), [example technical report, p. 3](https://sistemas.anatel.gov.br/se/eApp/reports/b/srd/resumo_sistema.php?id=57dbac380eef5#page=3) | Join the channel XML `id` to the technical report and read `Código PI`. | 3,652 licensed FM records (`FM-C4`) across 27 federal units in the 2026-12-31 archive. PI coverage is partial. | All 3,652 licensed FM records processed. 241 rows with PI, 221 distinct codes, 6 distinct codes and 8 PI/UUID rows in the common radio export. |
+
+A 100-report sample spanning all 27 federal units returned 3 populated PI fields, 92 blank fields and 5 reports without the field. The sample was balanced across federal units and is unweighted. With the separate Rio de Janeiro control, 4 distinct PIs were found. Three of them reached the local radio export with 5 Radio Browser UUID candidates.
 
 ## Asia
 
