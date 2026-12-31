@@ -96,8 +96,12 @@ class WikipediaImporter:
         count = build.run(parsed)
         if self.uses_radio_browser:
             catalogue = snapshot["radio_browser"]
-            programmes = {entry["id"]: {"name": entry["name"], "aliases": list(entry["aliases"].values())}
-                          for entry in build.programmes.values()}
+            aliases = self.country.streams.get("programme_aliases", {})
+            programmes = {
+                entry["id"]: {"name": entry["name"],
+                              "aliases": [*entry["aliases"].values(), *aliases.get(entry["name"], [])]}
+                for entry in build.programmes.values()
+            }
             import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [],
                            national_ids=self.national_stream_ids(programmes),
                            relaxed_names=self.country.streams.get("relaxed_name"),

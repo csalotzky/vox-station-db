@@ -52,11 +52,11 @@ Stream candidates are Radio Browser matches (status candidate or approved); appr
 | Poland | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Polen>) (25 pages), [pl category](<https://pl.wikipedia.org/wiki/Kategoria:Radiowe_centra_nadawcze_w_Polsce>) (59 pages), all fetched | primary | 380 | 7 (2%) | 7 | 121 | 65 of 121 (export 13 FM rows, 4 FM codes) | — | E2, digit 3, verified in Table 3 | PI only on de Fernsehturm Święty Krzyż; 61 pages with FM rows, 23 without; commit d1fa5cb
 | Portugal | — | — | — | — | — | — | — | — | — | — | — | not started |
 | Romania | — | — | [en category](<https://en.wikipedia.org/wiki/Category:Transmitter_sites_in_Romania>), all 5 pages fetched | no data | — | — | — | — | — | — | E1, digit E, verified in Table 3 | 5 pages checked, no FM table, no PI; commit 5316910
-| Russia | [Russian Radio Academy FM PI registration database](https://radiords.ru/poisk-pi/) | Unconfirmed (registered PI codes; name and region, no frequency) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Russland>) · [ru category](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A2%D0%B5%D0%BB%D0%B5%D0%B1%D0%B0%D1%88%D0%BD%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8>) | to wire: primary (no official source yet) | — | — | 139 | 139 | 71 of 139 | — | E0, digit 7, verified in Table 3 | PI register read (139 entries), importer `ru.py` new, registered; no transmitter rows; commits 5316910, 34ef180
+| Russia | [Russian Radio Academy FM PI registration database](https://radiords.ru/poisk-pi/) | Unconfirmed (registered PI codes; name and region, no frequency) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Russland>) · [ru category](<https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B5%D0%B3%D0%BE%D1%80%D0%B8%D1%8F:%D0%A2%D0%B5%D0%BB%D0%B5%D0%B1%D0%B0%D1%88%D0%BD%D0%B8_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8>) | to wire: primary (no official source yet) | — | — | 139 | 139 | 71 of 139 | — | E0, digit 7, verified in Table 3 | PI register read (139 entries), importer `ru.py` registered; 71 PI codes in the radio export; no transmitter rows
 | San Marino | — | — | — | — | — | — | — | — | — | — | — | not started |
 | Serbia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Turm_in_Serbien>) (4 pages), all fetched | primary | 4 | 4 (100%) | 4 | 4 | 1 of 4 | — | E2, digit D, verified in Table 3 | PI only on de Fernsehturm Avala; 1 PI (5000) has no ECC; `RS.json` new, registered; commits 5316910, 34ef180
 | Slovakia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Slowakei>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
-| Slovenia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>), configured (`sources/wikipedia/countries/SI.json`) but not registered in the command line | primary (configured in sources/wikipedia/countries/SI.json, not registered) | — | — | — | — | — | — | — | not started |
+| Slovenia | [AKOS frequency register](https://www.akos-rs.si/en/registers/registers-list/frequencies) | Licence search form; no PI list identified | [German transmitter category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>) | primary, partial | 98 | 98 (100%) | 40 | 47 | 36 of 47 | — | yes, E4 | 27 pages fetched; 29 PI codes in the radio export; no DAB SId in the tables |
 | Spain | [RNE frequency and power register](https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-fm/fm-estatal) | RNE transmitter register, no PI or programme column | [Transmitter sites](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Torres_de_comunicaciones_de_Espa%C3%B1a>), [radio stations](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Emisoras_de_radio_de_Espa%C3%B1a>) | primary, partial by decision: towers and networks only | 296 | 283 (96%) | 4 | 15 | 8 of 15 | — | E → E2 (mainland), E → E0 (Canaries) | 83 pages read (42 es, 7 de, 4 en, 30 network articles added, no new PI); station tree of 3000+ articles not fetched; registered in cli.py; 4 export PI: E233, E235, E237, EA86; commit 34ef180
 | Sweden | Teracom FM RDS codes · [original PDF URL](https://www.teracom.se/globalassets/rds-koder-i-det-svenska-fm-natet2.pdf) (404) | Unconfirmed (linked PDF unavailable) | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Schweden>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
 | Switzerland | [BAKOM licence annexes](sources/ch-bakom.json), [directory audit](sources/ch-bakom-directory.json), [current transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json), [broadcaster directory](https://rtvdb.ofcomnet.ch/de) | Partial: licence sites matched to current FM entries | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Schweiz>) | fill_rows: 59 pages checked | 353 (263 official + 90 Wikipedia) | 353 (100%) | 68 (42 official) | 75 (41 official) | 53 of 75 | — | yes, E1 | 39 BAKOM PDFs in the import; 49 distinct PI codes in the radio export |
@@ -141,7 +141,7 @@ Fetched on 2026-12-30: Denmark, Belgium, Estonia, Germany (223 of 380 pages), Fr
 | 22 | Russia | primary | ru: Категория:Телебашни России | missing | unknown |
 | 23 | Serbia | primary | de: Kategorie:Turm in Serbien | exists | unknown |
 | 24 | Slovakia | primary | de: Kategorie:Sendeanlage in der Slowakei | exists | unknown |
-| 25 | Slovenia | primary | de: Kategorie:Sendeanlage in Slowenien | exists | unknown |
+| 25 | Slovenia | primary | de: Kategorie:Sendeanlage in Slowenien | all 27 pages fetched | 98 FM rows with PI |
 | 26 | Spain | primary | Spanish, English and Catalan station trees, Spanish, German and English tower trees, linked Spanish frequency annexes | wired | partial by decision |
 | 27 | Sweden | primary | de: Kategorie:Sendeanlage in Schweden | exists | unknown |
 | 28 | Türkiye | fill_rows | de: Kategorie:Sendeanlage in der Türkei | all 7 pages checked | Sender Izmir has an RDS PI column |
@@ -149,6 +149,14 @@ Fetched on 2026-12-30: Denmark, Belgium, Estonia, Germany (223 of 380 pages), Fr
 | 30 | United Kingdom | not needed | — | — | Ofcom covers FM and DAB |
 
 Italy: the owner found one German article, [Sendeanlage Monte Serra](https://de.wikipedia.org/wiki/Sendeanlage_Monte_Serra), so Italy can start from the German wiki (the Italian dictionary is missing); the owner also found [Sender Gossensass](https://de.wikipedia.org/wiki/Sender_Gossensass), an Italian site that broadcasts Austrian programmes: such rows carry Austrian PIs (nibble A, ECC E0) on Italian ground, so they belong to the Austrian programmes but to an Italian site; how to store them is open. Both pages were fetched on 2026-12-30, see the Italy section. Denmark and Belgium are already fetched. Austria and Estonia need none (see the table). Several categories have subcategories per region (Germany by state); the depth is chosen when the country configuration is written, after one cheap listing request.
+
+### Radio table update 20270102
+
+Slovenia adds 29 FM PI codes and 41 PI/UUID pairs at ECC E4. The combined binary contains 4,470 rows.
+
+### Radio table update 20270101
+
+The Russian register adds 71 FM PI codes and 100 PI/UUID pairs at ECC E0. The updated binary contains 4,429 rows.
 
 ### Release 20261231 (radio table)
 
@@ -237,7 +245,7 @@ All 4 pages of de "Turm in Serbien" fetched (7 requests, no PI on three). Only F
 
 ### Russia
 
-Wikipedia sample (8 of 39 pages, 11 requests): only de Fernsehturm Ostankino has an FM table (25 rows, frequency and station, no PI); the other 7 pages have none. The Russian Radio Academy register (radiords.ru, 7 list pages, 139 entries) gives station name, editorial region (federal district), category (4 entries without) and PI, all PI digit 7; no frequency or transmitter. `RussiaImporter` (`ru.py`, `sources/ru-radioacademy.json`) stores each entry as a programme and a `fm_pi_ranges` row, so no FM transmission rows and no export rows. One PI ("771А") was typed with a Cyrillic A and is read as 771A. The register states no source and no reuse terms. Radio Browser RU catalogue 2484 stations: 71 of 139 programmes have a candidate (100 pairs: 82 name, 18 relaxed); name_key drops Cyrillic, so matching runs on a Latin spelling of both sides. Not registered in cli.py (Codex's file).
+Wikipedia sample (8 of 39 pages, 11 requests): only de Fernsehturm Ostankino has an FM table (25 rows, frequency and station, no PI); the other 7 pages have none. The Russian Radio Academy register (radiords.ru, 7 list pages, 139 entries) gives station name, editorial region (federal district), category (4 entries without) and PI, all PI digit 7; no frequency or transmitter. `RussiaImporter` (`ru.py`, `sources/ru-radioacademy.json`) stores each entry as a programme and a `fm_pi_ranges` row, without creating FM transmission rows. The radio export reads exact Russian PI codes from the register with ECC E0. One PI ("771А") was typed with a Cyrillic A and is read as 771A. The register states no source and no reuse terms. Radio Browser RU catalogue 2484 stations: 71 of 139 programmes have a candidate (100 pairs: 82 name, 18 relaxed); name_key drops Cyrillic, so matching runs on a Latin spelling of both sides.
 ### Italy and the Netherlands: official sources
 
 No downloadable list with PI found. Italy: AGCOM and MIMIT keep national frequency registers as public lookups only. Netherlands: the Antenneregister is a map lookup, no bulk data.
@@ -296,7 +304,7 @@ Source: ETSI TS 101 756 V2.1.1, page 10, Table 3 (Table 6 on page 12 for the Uni
 | Hungary | B | E0 | verified |
 | Ireland | 2 | E3 | verified |
 | Lithuania | C | E2 | verified |
-| Slovenia | 9 | E4 | verified; corrected from E0 on 2026-12-30; importer not registered yet |
+| Slovenia | 9 | E4 | verified in Table 3; used by the Wikipedia importer |
 | Switzerland | 4 | E1 | verified in Table 3; used for FM PI codes starting with 4 |
 | United Kingdom | C | E1 | verified against ETSI TS 101 756 Table 3; FM PIs and DAB audio SIds |
 | United States | 1 to 9, A, B, D, E | A0 | matches Table 6; US PIs are normally derived from call letters, so A0 is a formal label only (not shown by the PDF) |
@@ -311,7 +319,7 @@ Source: ETSI TS 101 756 V2.1.1, page 10, Table 3 (Table 6 on page 12 for the Uni
 | Norway | F | E2 | verified in the table ("Norway NOR E2 F"; the digit F is shared with Belarus E3, Bosnia and Herzegovina E4 and France E1); no importer |
 | Poland | 3 | E2 | verified in the table ("Poland POL E2 3"; the digit 3 is shared with Andorra E0, Macedonia E4, San Marino E1 and Turkey E3); no importer |
 | Romania | E | E1 | verified in the table ("Romania ROU E1 E"); no importer |
-| Russia | 7 | E0 | verified in the table ("Russian Federation RUS E0 7"); not stored in the database, because `fm_pi_ranges` has no ECC field; no importer registered |
+| Russia | 7 | E0 | verified in the table ("Russian Federation RUS E0 7"); applied by the radio exporter to exact Russian register PIs |
 | Serbia | D | E2 | verified in the table ("Serbia SRB E2 D"); no importer registered |
 | Spain | E | E2 | verified in the table ("Spain E E2 E"); Canaries E0, no Canary row in the current data; registered |
 | Ukraine | 6 | E4 | verified in the table ("Ukraine UKR E4 6"; the digit 6 is shared with Belgium E0 and Finland E1); no importer |

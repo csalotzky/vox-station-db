@@ -26,13 +26,30 @@ WHERE fm.pi IS NOT NULL AND fm.pi != 0 AND fm.ecc IS NOT NULL AND match.status I
 """
 
 
+def russian_register_rows(connection):
+    """Russia's registry assigns exact FM PIs even when no transmitter is listed."""
+    for pi, station, review, rank in connection.execute("""
+        SELECT registry.pi_pattern, match.radio_browser_uuid,
+               CASE match.status WHEN 'approved' THEN 0 ELSE 1 END,
+               COALESCE(match.rank, 1000000)
+        FROM fm_pi_ranges AS registry
+        JOIN stream_matches AS match USING (programme_id)
+        WHERE registry.country_code = 'RU'
+          AND UPPER(registry.pi_pattern) GLOB '7[0-9A-F][0-9A-F][0-9A-F]'
+          AND match.status IN ('approved', 'candidate')
+    """):
+        yield 0xE0, int(pi, 16), station, review, rank
+
+
 def read_rows(database):
     connection = sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)
     try:
         combined = {}
-        sources = [(SOURCE_FM, QUERY)]
+        sources = [(SOURCE_FM, connection.execute(QUERY))]
+        if connection.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fm_pi_ranges'").fetchone():
+            sources.append((SOURCE_FM, russian_register_rows(connection)))
         if connection.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'dab_services'").fetchone():
-            sources.append((SOURCE_DAB, """
+            sources.append((SOURCE_DAB, connection.execute("""
                 SELECT dab.ecc, dab.sid, match.radio_browser_uuid,
                        CASE match.status WHEN 'approved' THEN 0 ELSE 1 END,
                        COALESCE(match.rank, 1000000)
@@ -40,9 +57,9 @@ def read_rows(database):
                 JOIN stream_matches AS match USING (programme_id)
                 WHERE dab.service_type = 'audio' AND dab.sid BETWEEN 1 AND 65535
                   AND dab.ecc IS NOT NULL AND match.status IN ('approved', 'candidate')
-            """))
-        for flag, query in sources:
-            for ecc, code, station, review, rank in connection.execute(query):
+            """)))
+        for flag, matches in sources:
+            for ecc, code, station, review, rank in matches:
                 flags, old_review, old_rank = combined.get((ecc, code, station), (0, review, rank))
                 combined[ecc, code, station] = (flags | flag, *min((review, rank), (old_review, old_rank)))
         ordered = sorted(combined.items(), key=lambda item: (*item[0][:2], *item[1][1:], item[0][2]))

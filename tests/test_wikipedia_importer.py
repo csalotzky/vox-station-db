@@ -42,6 +42,11 @@ def radio_snapshot(country):
                  "url": "https://stream.example/other", "url_resolved": ""},
                 {"stationuuid": "00000000-0000-0000-0000-000000000003", "name": "RTBF Musiq 3", "countrycode": country,
                  "url": "https://stream.example/musiq3", "url_resolved": ""}]
+    if country == "SI":
+        stations = [{"stationuuid": "00000000-0000-0000-0000-000000000001", "name": "Val 202", "countrycode": "SI",
+                     "url": "https://stream.example/val202", "url_resolved": ""},
+                    {"stationuuid": "00000000-0000-0000-0000-000000000002", "name": "Radio ARS", "countrycode": "SI",
+                     "url": "https://stream.example/ars", "url_resolved": ""}]
     return {"url": "https://de1.api.radio-browser.info/json/stations", "retrieved_on": "2026-12-30",
             "content": json.dumps(stations)}
 
@@ -345,6 +350,11 @@ class PinnedCorpusTests(unittest.TestCase):
         self.assertTrue(any(pi >> 12 == 9 for pi, _ in pis))
         for pi, ecc in pis:
             self.assertEqual(ecc, 0xE4 if pi >> 12 == 9 else None)
+        self.assertIn((0x9202, 0xE4), pis)
+        self.assertEqual(set(db.execute("""
+            SELECT pi, match.status FROM stream_matches AS match
+            JOIN fm_transmissions USING (programme_id) WHERE pi IN (0x9202, 0x9203)
+        """)), {(0x9202, "candidate"), (0x9203, "candidate")})
 
 
 SLOVENIA = {"Sender Krvavec", "Sender Pohorje", "Sender Kum", "Sender Trdinov Vrh", "Sender Brvogi", "Sender Cerovec",

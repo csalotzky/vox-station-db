@@ -19,7 +19,8 @@ class WikipediaRegistrationTests(unittest.TestCase):
 
     def test_stream_matching_is_a_country_option(self):
         self.assertTrue(IMPORTERS["BE"](ROOT).uses_radio_browser)
-        self.assertFalse(WikipediaImporter(ROOT, "SI").uses_radio_browser)
+        self.assertTrue(IMPORTERS["SI"](ROOT).uses_radio_browser)
+        self.assertIsNone(parse_country({"country_code": "SI", "role": "primary", "categories": []}).streams)
         relaxed = load_country(ROOT / "sources/wikipedia/countries/BE.json").streams["relaxed_name"]
         self.assertEqual(set(relaxed), {"generic_words", "state_names"})
         value = {"country_code": "BE", "role": "primary", "categories": [], "streams": {"relaxed_name": {}}}

@@ -199,7 +199,12 @@ def parse_country(value, where="country"):
     if streams is not None:
         if not isinstance(streams, dict):
             raise ValueError(f"{where}: streams must be an object")
-        check_keys(f"{where}.streams", streams, (), ("relaxed_name", "shared_pi"))
+        check_keys(f"{where}.streams", streams, (), ("relaxed_name", "shared_pi", "programme_aliases"))
+        aliases = streams.get("programme_aliases", {})
+        if not isinstance(aliases, dict):
+            raise ValueError(f"{where}.streams.programme_aliases must be an object")
+        for name, labels in aliases.items():
+            check_list(f"{where}.streams.programme_aliases[{name!r}]", labels)
         shared = streams.get("shared_pi")
         if shared is not None:
             if not isinstance(shared, dict):
