@@ -10,7 +10,7 @@ The [Python ingestion guide](INGESTION.md) covers source collection and offline 
 
 ## Database viewer
 
-The [published viewer](https://csalotzky.github.io/vox-station-db/) opens `docs/vox-station-db.sqlite` automatically. Select `fm_transmission_sources` for field-level sources, the original values and the location of each value in its source. Use the country, PI, and verification filters to narrow either view. The [local file mode](https://csalotzky.github.io/vox-station-db/?local=1) keeps your SQLite file in the browser.
+The [published viewer](https://csalotzky.github.io/vox-station-db/) downloads and opens `docs/vox-station-db.sqlite.gz` automatically. Select `fm_transmission_sources` for field-level sources, the original values and the location of each value in its source. Use the country, PI, and verification filters to narrow either view. The [local file mode](https://csalotzky.github.io/vox-station-db/?local=1) keeps your SQLite file in the browser.
 
 The database stores published maximum ERP in `erp_max_w` and published ERP such as the Czech, Lithuanian and Irish values in `erp_w`. See the [combined Python build](INGESTION.md#run-the-combined-build) to rebuild the published database.
 

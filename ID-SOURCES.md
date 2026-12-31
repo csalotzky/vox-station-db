@@ -6,15 +6,15 @@ The source tables use offline builds of the saved snapshots of 2026-12-30 with t
 
 ## In the shared radio binary
 
-Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270106`. One FM identifier is a distinct (ECC, PI) lookup key. One DAB identifier is a distinct (ECC, SId) lookup key. A Radio Browser UUID is a stream entry. A programme can have several keys or stream entries. A binary row carries one key and one UUID, and can represent both FM and DAB.
+Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270107`. One FM identifier is a distinct (ECC, PI) lookup key. One DAB identifier is a distinct (ECC, SId) lookup key. A Radio Browser UUID is a stream entry. A programme can have several keys or stream entries. A binary row carries one key and one UUID, and can represent both FM and DAB.
 
 | Country | FM identifiers | DAB identifiers | Unique Radio Browser UUIDs | Binary rows |
 | --- | ---: | ---: | ---: | ---: |
-| Australia | 0 | 0 | 0 | 0 |
+| Australia | 12 | 0 | 16 | 16 |
 | Austria | 86 | 16 | 117 | 178 |
 | Belgium | 6 | 0 | 7 | 7 |
 | Brazil | 6 | 0 | 8 | 8 |
-| Canada | 0 | 0 | 0 | 0 |
+| Canada | 594 | 0 | 671 | 672 |
 | Czechia | 120 | 0 | 71 | 180 |
 | Denmark | 9 | 0 | 18 | 18 |
 | Estonia | 3 | 0 | 7 | 7 |
@@ -39,9 +39,9 @@ Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270106
 | Türkiye | 28 | 0 | 40 | 40 |
 | United Kingdom | 291 | 414 | 725 | 901 |
 | United States | 1,503 | 0 | 1,823 | 1,829 |
-| **Total** | **2,773** | **430** | **3,971** | **4,518** |
+| **Total** | **3,379** | **430** | **4,658** | **5,206** |
 
-Countries absent from the table have zero entries in this binary. The country-only builds contain 594 FM identifiers for Canada and 12 for Australia. The source tables below describe importer coverage and can include local builds.
+Countries absent from the table have zero entries in this binary. The source tables below describe importer coverage and can include local builds.
 
 ## Europe
 
@@ -119,7 +119,7 @@ Run `python -m station_ingest fetch --country DE --country CH --country EE` to c
 | Country | Source | PI field or method | Official FM coverage |
 | --- | --- | --- | --- |
 | United States | [FCC FM public file directory](https://publicfiles.fcc.gov/api/service/fm/facility/getall), [NRSC FM allocations](https://picodes.nrscstandards.org/fs_pi_codes_allocated.html), [RBDS standard](https://www.nrscstandards.org/standards-and-guidelines/documents/standards/IEC-62106-9.asp) | Published `Active PI Code` by FCC facility ID | Partial (FM allocations matched to active FCC public files in the 50 states and DC) |
-| Canada | [ISED Broadcasting Data](https://ised-isde.canada.ca/site/spectrum-management-system/en/broadcasting-services/download-broadcasting-data-files), [ISED PI workbook](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/radio-authorizations/broadcasting-certification/program-information-codes-radio-broadcasting-stations), [open-data catalogue](https://open.canada.ca/data/en/dataset/508040d7-6fa9-46e4-afbc-aa61f3ca317e) | Derived from eligible call signs; actual on-air PI unverified | 2,650 operational FM rows; 1,521 with PI, 1,155 distinct; 594 distinct codes in the Canada-only export. Common export pending. |
+| Canada | [ISED Broadcasting Data](https://ised-isde.canada.ca/site/spectrum-management-system/en/broadcasting-services/download-broadcasting-data-files), [ISED PI workbook](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/radio-authorizations/broadcasting-certification/program-information-codes-radio-broadcasting-stations), [open-data catalogue](https://open.canada.ca/data/en/dataset/508040d7-6fa9-46e4-afbc-aa61f3ca317e) | Derived from eligible call signs; actual on-air PI unverified | 2,650 operational FM rows; 1,521 with PI, 1,155 distinct; 594 distinct codes in the shared radio binary. |
 
 ## South America
 
@@ -143,7 +143,7 @@ TODO
 
 | Country | Source | PI field or method | Official FM coverage |
 | --- | --- | --- | --- |
-| Australia | [ACMA broadcast register and station book](https://www.acma.gov.au/list-transmitters-licence-broadcast), [TVCL PI/PS supplement, revision 206383](https://www.tvchannellists.com/wiki/index.php?title=List_of_RDS-enabled_radio_stations_in_Australia&oldid=206383) | Exact call-sign and frequency match to the reported PI; unverified | 2,534 named licensed FM transmission rows; 61 with PI, 42 distinct; 12 distinct codes in local export. |
+| Australia | [ACMA broadcast register and station book](https://www.acma.gov.au/list-transmitters-licence-broadcast), [TVCL PI/PS supplement, revision 206383](https://www.tvchannellists.com/wiki/index.php?title=List_of_RDS-enabled_radio_stations_in_Australia&oldid=206383) | Exact call-sign and frequency match to the reported PI; unverified | 2,534 named licensed FM transmission rows; 61 with PI, 42 distinct; 12 distinct codes in the shared radio binary. |
 
 ACMA data attribution: Australian Communications and Media Authority © Commonwealth of Australia. The [transmitter dataset catalogue](https://researchdata.edu.au/licensed-broadcasting-transmitter-data/3804031) lists CC BY 3.0 Australia. The local build uses the October 2026 ACMA Excel archive. The July 2026 FM station book remains supported for saved snapshots. [TVCL's policy](https://www.tvchannellists.com/w/TVCL:Disclaimers_&_Policies) treats listing data as public domain. Australian frequency-based PI allocation is a recommendation, so the import only uses reported values. DAB audio SIds are still missing.
 

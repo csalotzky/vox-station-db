@@ -2,7 +2,10 @@
 
 import argparse
 import datetime
+import gzip
+import shutil
 import sqlite3
+import tempfile
 import struct
 import uuid
 import zlib
@@ -26,19 +29,21 @@ WHERE fm.pi IS NOT NULL AND fm.pi != 0 AND fm.ecc IS NOT NULL AND match.status I
 """
 
 
-def russian_register_rows(connection):
-    """Russia's registry assigns exact FM PIs even when no transmitter is listed."""
-    for pi, station, review, rank in connection.execute("""
-        SELECT registry.pi_pattern, match.radio_browser_uuid,
+def exact_register_rows(connection):
+    """Export exact FM assignments from registers without transmitter rows."""
+    for country, pi, station, review, rank in connection.execute("""
+        SELECT registry.country_code, registry.pi_pattern, match.radio_browser_uuid,
                CASE match.status WHEN 'approved' THEN 0 ELSE 1 END,
                COALESCE(match.rank, 1000000)
         FROM fm_pi_ranges AS registry
         JOIN stream_matches AS match USING (programme_id)
-        WHERE registry.country_code = 'RU'
-          AND UPPER(registry.pi_pattern) GLOB '7[0-9A-F][0-9A-F][0-9A-F]'
+        WHERE (
+            (registry.country_code = 'RU' AND UPPER(registry.pi_pattern) GLOB '7[0-9A-F][0-9A-F][0-9A-F]')
+            OR (registry.country_code = 'SE' AND UPPER(registry.pi_pattern) GLOB 'E[0-9A-F][0-9A-F][0-9A-F]')
+        )
           AND match.status IN ('approved', 'candidate')
     """):
-        yield 0xE0, int(pi, 16), station, review, rank
+        yield {"RU": 0xE0, "SE": 0xE3}[country], int(pi, 16), station, review, rank
 
 
 def read_rows(database):
@@ -47,7 +52,7 @@ def read_rows(database):
         combined = {}
         sources = [(SOURCE_FM, connection.execute(QUERY))]
         if connection.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fm_pi_ranges'").fetchone():
-            sources.append((SOURCE_FM, russian_register_rows(connection)))
+            sources.append((SOURCE_FM, exact_register_rows(connection)))
         if connection.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'dab_services'").fetchone():
             sources.append((SOURCE_DAB, connection.execute("""
                 SELECT dab.ecc, dab.sid, match.radio_browser_uuid,
@@ -93,7 +98,17 @@ def main():
     parser.add_argument("--version", type=int, default=int(datetime.date.today().strftime("%Y%m%d")),
                         help="data_version; the radio downloads only a newer one")
     args = parser.parse_args()
-    rows = read_rows(args.database)
+    database = args.database
+    if not database.exists() and database == ROOT / "docs" / "vox-station-db.sqlite":
+        database = database.with_suffix(".sqlite.gz")
+    if database.suffix == ".gz":
+        with tempfile.TemporaryDirectory() as directory:
+            unpacked = Path(directory) / "stations.sqlite"
+            with gzip.open(database, "rb") as source, unpacked.open("wb") as target:
+                shutil.copyfileobj(source, target)
+            rows = read_rows(unpacked)
+    else:
+        rows = read_rows(database)
     if not rows:
         parser.error("no rows to export")
     data = build(rows, args.version)

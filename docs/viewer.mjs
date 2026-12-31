@@ -224,11 +224,15 @@ if (pageParams.get('local') === '1') {
   });
 } else {
   void loadDatabase('Published database', async () => {
-    const databaseUrl = new URL('./vox-station-db.sqlite', import.meta.url);
+    const databaseUrl = new URL('./vox-station-db.sqlite.gz', import.meta.url);
     databaseUrl.search = new URL(import.meta.url).search;
     const response = await fetch(databaseUrl, { cache: 'no-store' });
     if (!response.ok) throw new Error(`Download returned HTTP ${response.status}.`);
-    return response.arrayBuffer();
+    const payload = await response.arrayBuffer();
+    const [first, second] = new Uint8Array(payload, 0, Math.min(2, payload.byteLength));
+    if (first !== 0x1f || second !== 0x8b) return payload;
+    const sqlite = new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(sqlite).arrayBuffer();
   });
 }
 
