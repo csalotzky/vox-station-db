@@ -2,7 +2,46 @@
 
 Where each country's official sources give the identifiers the radio matches on: the FM RDS PI code, the DAB service identifier (SId) with its ensemble, and the ECC that completes them. The ECC is not published by the registers; it is derived from the country digit of the PI (or taken from the DAB ensemble) with the ETSI TS 101 756 country table.
 
-The numbers below come from offline builds of the saved snapshots of 2026-12-30 with the repository code of the commits named in each row. Denmark is built with the Radio Browser catalogue of 2026-12-30 and the `streams` setting of `DK.json` (committed in d78d862), Switzerland, Finland and Estonia from earlier builds that needed the optional PDF dependency. Units are named in each column header: FM transmissions (one row per PI at one frequency and site), programme rows, DAB audio services.
+The source tables use offline builds of the saved snapshots of 2026-12-30 with the repository code of the commits named in each row. Denmark is built with the Radio Browser catalogue of 2026-12-30 and the `streams` setting of `DK.json` (committed in d78d862), Switzerland, Finland and Estonia from earlier builds that needed the optional PDF dependency. Units are named in each column header: FM transmissions (one row per PI at one frequency and site), programme rows, DAB audio services.
+
+## In the shared radio binary
+
+Counts are from [vox-station-db.bin](vox-station-db.bin), data version `20270106`. One FM identifier is a distinct (ECC, PI) lookup key. One DAB identifier is a distinct (ECC, SId) lookup key. A Radio Browser UUID is a stream entry. A programme can have several keys or stream entries. A binary row carries one key and one UUID, and can represent both FM and DAB.
+
+| Country | FM identifiers | DAB identifiers | Unique Radio Browser UUIDs | Binary rows |
+| --- | ---: | ---: | ---: | ---: |
+| Australia | 0 | 0 | 0 | 0 |
+| Austria | 86 | 16 | 117 | 178 |
+| Belgium | 6 | 0 | 7 | 7 |
+| Brazil | 6 | 0 | 8 | 8 |
+| Canada | 0 | 0 | 0 | 0 |
+| Czechia | 120 | 0 | 71 | 180 |
+| Denmark | 9 | 0 | 18 | 18 |
+| Estonia | 3 | 0 | 7 | 7 |
+| Finland | 31 | 0 | 41 | 43 |
+| France | 28 | 0 | 123 | 123 |
+| Germany | 269 | 0 | 443 | 557 |
+| Hungary | 88 | 0 | 93 | 132 |
+| Ireland | 4 | 0 | 9 | 9 |
+| Italy | 51 | 0 | 71 | 85 |
+| Latvia | 18 | 0 | 26 | 26 |
+| Lithuania | 39 | 0 | 56 | 56 |
+| Luxembourg | 3 | 0 | 4 | 4 |
+| Netherlands | 8 | 0 | 21 | 21 |
+| Poland | 4 | 0 | 13 | 13 |
+| Russia | 71 | 0 | 100 | 100 |
+| Serbia | 1 | 0 | 1 | 1 |
+| Slovenia | 29 | 0 | 40 | 41 |
+| Spain | 4 | 0 | 4 | 4 |
+| Sweden | 10 | 0 | 20 | 20 |
+| Switzerland | 49 | 0 | 70 | 95 |
+| Thailand | 15 | 0 | 20 | 20 |
+| Türkiye | 28 | 0 | 40 | 40 |
+| United Kingdom | 291 | 414 | 725 | 901 |
+| United States | 1,503 | 0 | 1,823 | 1,829 |
+| **Total** | **2,773** | **430** | **3,971** | **4,518** |
+
+Countries absent from the table have zero entries in this binary. The country-only builds contain 594 FM identifiers for Canada and 12 for Australia. The source tables below describe importer coverage and can include local builds.
 
 ## Europe
 
