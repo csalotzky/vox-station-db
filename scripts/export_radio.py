@@ -40,10 +40,12 @@ def exact_register_rows(connection):
         WHERE (
             (registry.country_code = 'RU' AND UPPER(registry.pi_pattern) GLOB '7[0-9A-F][0-9A-F][0-9A-F]')
             OR (registry.country_code = 'SE' AND UPPER(registry.pi_pattern) GLOB 'E[0-9A-F][0-9A-F][0-9A-F]')
+            OR (registry.country_code = 'ES' AND registry.range_id GLOB 'es-wikipedia-rds-*'
+                AND UPPER(registry.pi_pattern) GLOB 'E[0-9A-F][0-9A-F][0-9A-F]')
         )
           AND match.status IN ('approved', 'candidate')
     """):
-        yield {"RU": 0xE0, "SE": 0xE3}[country], int(pi, 16), station, review, rank
+        yield {"RU": 0xE0, "SE": 0xE3, "ES": 0xE2}[country], int(pi, 16), station, review, rank
 
 
 def read_rows(database):

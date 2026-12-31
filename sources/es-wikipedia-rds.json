@@ -1,0 +1,47 @@
+{
+  "source": {
+    "url": "https://es.wikipedia.org/w/index.php?oldid=172458137&title=Radio_Data_System",
+    "retrieved_on": "2026-12-31"
+  },
+  "assignments": [
+    [
+      "E211",
+      "es-programme-rne-radio-1",
+      "RNE Radio 1",
+      [
+        "RNE Radio Nacional Madrid",
+        "RNE Radio Nacional"
+      ]
+    ],
+    [
+      "E213",
+      "es-programme-rne-radio-3",
+      "RNE Radio 3",
+      []
+    ],
+    [
+      "E239",
+      "es-programme-ser",
+      "Cadena SER",
+      []
+    ],
+    [
+      "E237",
+      "es-programme-cadena-dial",
+      "Cadena Dial",
+      []
+    ],
+    [
+      "E235",
+      "es-programme-los-40",
+      "Los 40",
+      []
+    ],
+    [
+      "E230",
+      "es-programme-los40-classic",
+      "LOS40 Classic",
+      []
+    ]
+  ]
+}

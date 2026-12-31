@@ -6,6 +6,8 @@ import json
 import re
 from urllib.parse import unquote, urlsplit
 
+from ..matching import import_streams
+from ..radio_browser import radio_catalogue
 from ..normalization import frequency_hz, name_key
 from ..storage import add_source
 from ..wikipedia.importer import WikipediaImporter
@@ -214,6 +216,36 @@ class SpainImporter(WikipediaImporter):
     def national_stream_ids(programmes):
         return {key for key, programme in programmes.items() if programme["name"] in {"Cadena Dial", "Los 40"}}
 
+    def populate_rds_examples(self, db, snapshot):
+        supplement = self.root / "sources/es-wikipedia-rds.json"
+        if not supplement.is_file():
+            return
+        data = json.loads(supplement.read_text(encoding="utf-8"))
+        source = data["source"]
+        locator = "Datos que transporta una señal RDS, identificación de la red de emisoras (PI)"
+        programmes = {}
+        for code, programme_id, name, aliases in data["assignments"]:
+            if not re.fullmatch(r"E[0-9A-F]{3}", code):
+                raise ValueError(f"Invalid Spanish RDS example: {code}")
+            if not db.execute("SELECT 1 FROM programmes WHERE programme_id=? AND country_code='ES'",
+                              (programme_id,)).fetchone():
+                db.execute("INSERT INTO programmes (programme_id,name,country_code) VALUES (?,?,'ES')",
+                           (programme_id, name))
+                add_source(db, "programme", programme_id, "name", name, source, locator, "wikipedia", "reported")
+            range_id = f"es-wikipedia-rds-{code.lower()}"
+            db.execute("INSERT INTO fm_pi_ranges VALUES (?,'ES',?,?,?)", (range_id, name, code, programme_id))
+            add_source(db, "fm_pi_range", range_id, "pi_pattern", code, source, locator, "wikipedia", "reported")
+            add_source(db, "fm_pi_range", range_id, "ecc", "E2", self.country.ecc,
+                       "ETSI Table 3: Spain (mainland), Country Id E", "standard", "derived")
+            if not db.execute("SELECT 1 FROM stream_matches WHERE programme_id=? AND status IN ('approved','candidate')",
+                              (programme_id,)).fetchone():
+                programmes[programme_id] = {"name": name, "aliases": aliases}
+
+        if programmes:
+            catalogue = snapshot["radio_browser"]
+            import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, "ES"), [],
+                           national_ids=programmes)
+
     def populate(self, db, snapshot):
         count = super().populate(db, snapshot)
         canary_transmissions = db.execute("""
@@ -228,4 +260,5 @@ class SpainImporter(WikipediaImporter):
                        (transmission_id,))
             add_source(db, "fm_transmission", transmission_id, "ecc", "E0", self.country.ecc,
                        "ETSI Table 3: Canaries (Spain), Country Id E", "standard", "derived")
+        self.populate_rds_examples(db, snapshot)
         return count
