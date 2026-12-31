@@ -153,3 +153,15 @@ Run `python -m station_ingest fetch --country ES` and `python -m station_ingest 
 The import accepts structured tables and explicitly labelled network PI codes associated with an FM frequency list. The network article supplies the PI and the list supplies the frequency and locality. A locality without a named transmitting site has no inferred coordinates. Wikipedia PIs stay unverified. The official RNE frequency register lists ERP and frequency but has no PI or programme column.
 
 The verified partial build processed 53 articles and produced 296 FM transmissions, including 283 with PI. Radio Browser matched 8 of 15 programmes. The radio export contains four PI and UUID pairs for Cadena Dial (`E237`), iCat (`E233`), Los 40 (`E235`) and RPA (`EA86`). The two national services use nationwide streams when matching the network name.
+
+### Australia (AU) and Canada (CA)
+
+Use `python -m station_ingest fetch --country AU` or `--country CA`, then build from the saved snapshot with `python -m station_ingest build --country AU` or `--country CA`. Both snapshots store the regulator file and the country slice of Radio Browser.
+
+Australia reads the FM sheet of the ACMA Excel archive. Saved ACMA station book PDFs are also supported. Licensed rows use unknown operating status. Anonymous listings are skipped. The curated TVCL supplement adds PI and PS only when the call sign and frequency point to one licence and service area. The importer does not infer a PI from frequency.
+
+Canada reads the ISED FM technical database and selects operational (`OP`) records in Canadian provinces and territories. The ISED workbook supplies the PI calculation for supported call signs. CBC network PIs and low-power codes remain unresolved. Repeaters use the parent call sign only when that FM parent appears in the operational data. The build retains the formula and source references and reports derived PIs as unverified. Canadian HD subchannels are excluded from FM stream matching.
+
+## Thailand
+
+Run `python -m station_ingest fetch --country TH` and `python -m station_ingest build --country TH`. Fetch packages the checked-in transcription of Table 5 from NBTC frequency plan No. 101-2564 (2021) with a fresh Radio Browser country slice. Build uses the saved snapshot offline. The source CSV preserves the Gazette PDF page and row for each frequency, PI, call sign, coordinate, maximum ERP and antenna height. Historical plan assignments have unknown operating status. Programme identities are sourced separately from the regulator and broadcasters. Only identified programmes are eligible for catalogue matching.

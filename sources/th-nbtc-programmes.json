@@ -1,0 +1,115 @@
+{
+  "250F": {
+    "name": "MCOT FM 95",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "FM 95 ลูกทุ่งมหานคร"
+    ]
+  },
+  "2512": {
+    "name": "Thinking Radio 96.5",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "96.5 FM Thinking Radio",
+      "ThaiRadio 96.5 thinking"
+    ]
+  },
+  "2517": {
+    "name": "MCOT FM 99",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "fm99 new"
+    ]
+  },
+  "2C60": {
+    "name": "MCOT News 100.5",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "FM 100.5 MCOT News Network",
+      "FM 100.5 MHz MCOT news network",
+      "MCOT 100.5"
+    ]
+  },
+  "2C6D": {
+    "name": "MET 107",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "MET 107"
+    ]
+  },
+  "2C6A": {
+    "name": "Smooth 105.5",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "Smooth 105.5 (RStream)"
+    ]
+  },
+  "2045": {
+    "name": "MCOT Chiang Mai 100.75",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "MCOT Radio Chiangmai"
+    ]
+  },
+  "2243": {
+    "name": "MCOT Loei 100.0",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "MCOT Loei FM 100.00"
+    ]
+  },
+  "2744": {
+    "name": "MCOT Chumphon 104.75",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "MCOT Chumphon (Amphoe Lang Suan) FM 104.75"
+    ]
+  },
+  "2380": {
+    "name": "MCOT Buri Ram 92.0",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "Mcot Radio Buriram 92.0 FM"
+    ]
+  },
+  "2981": {
+    "name": "MCOT Udon Thani 91.5",
+    "source_url": "https://procurement.mcot.net/uploads/files/pdf2/2022-12-19_1671591127.pdf#page=9",
+    "catalogue_names": [
+      "MCOT อุดรธานี"
+    ]
+  },
+  "2C62": {
+    "name": "Chula Radio Plus",
+    "source_url": "https://curadio.chula.ac.th/Overview.php",
+    "catalogue_names": [
+      "Chula Radio Plus"
+    ]
+  },
+  "2502": {
+    "name": "Voice of Navy Bangkok 88.5",
+    "source_url": "https://broadcast.nbtc.go.th/data/operator/FM.pdf#page=3",
+    "source_type": "authority",
+    "catalogue_names": [
+      "88.5 MHz. Voice of Navy",
+      "Voice of Navy FM 88.5 MHz."
+    ]
+  },
+  "250A": {
+    "name": "Radio Thailand Bangkok 92.5",
+    "source_url": "https://broadcast.nbtc.go.th/data/operator/FM.pdf#page=1",
+    "source_type": "authority",
+    "catalogue_names": [
+      "สถานีวิทยุกระจายเสียงแห่งประเทศไทย (FM 92.5 MHz)"
+    ]
+  },
+  "2519": {
+    "name": "JS100",
+    "source_url": "https://broadcast.nbtc.go.th/data/operator/FM.pdf#page=3",
+    "source_type": "authority",
+    "catalogue_names": [
+      "JS 100",
+      "JS100"
+    ]
+  }
+}

@@ -7,6 +7,8 @@ import sys
 
 from .benchmark import benchmark_main
 from .countries.at import AustriaImporter
+from .countries.au import AustraliaImporter
+from .countries.ca import CanadaImporter
 from .countries.ch import SwitzerlandImporter
 from .countries.cz import CzechiaImporter
 from .countries.de import GermanyImporter
@@ -20,6 +22,7 @@ from .countries.hu import HungaryImporter
 from .countries.ie import IrelandImporter
 from .countries.lt import LithuaniaImporter
 from .countries.ru import RussiaImporter
+from .countries.th import ThailandImporter
 from .countries.tr import TurkeyImporter
 from .countries.us import UnitedStatesImporter
 from .pipeline import build, fetch
@@ -31,8 +34,8 @@ IMPORTERS = {
     "HU": HungaryImporter, "AT": AustriaImporter, "CZ": CzechiaImporter,
     "LT": LithuaniaImporter, "FI": FinlandImporter, "IE": IrelandImporter, "CH": SwitzerlandImporter,
     "US": UnitedStatesImporter, "FR": FranceImporter, "DE": GermanyImporter, "EE": EstoniaImporter, "DK": DenmarkImporter,
-    "GB": UnitedKingdomImporter, "TR": TurkeyImporter, "ES": SpainImporter,
-    "RU": RussiaImporter,
+    "TH": ThailandImporter, "GB": UnitedKingdomImporter, "TR": TurkeyImporter, "ES": SpainImporter,
+    "RU": RussiaImporter, "AU": AustraliaImporter, "CA": CanadaImporter,
     **{code: (lambda root, code=code: WikipediaImporter(root, code))
        for code in ("BE", "IT", "LU", "LV", "NL", "PL", "RS", "SI")},
 }

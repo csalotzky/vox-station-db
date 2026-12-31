@@ -80,6 +80,7 @@ Run `python -m station_ingest fetch --country DE --country CH --country EE` to c
 | Country | Source | PI field or method | Official FM coverage |
 | --- | --- | --- | --- |
 | United States | [FCC FM public file directory](https://publicfiles.fcc.gov/api/service/fm/facility/getall), [NRSC FM allocations](https://picodes.nrscstandards.org/fs_pi_codes_allocated.html), [RBDS standard](https://www.nrscstandards.org/standards-and-guidelines/documents/standards/IEC-62106-9.asp) | Published `Active PI Code` by FCC facility ID | Partial (FM allocations matched to active FCC public files in the 50 states and DC) |
+| Canada | [ISED Broadcasting Data](https://ised-isde.canada.ca/site/spectrum-management-system/en/broadcasting-services/download-broadcasting-data-files), [ISED PI workbook](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/radio-authorizations/broadcasting-certification/program-information-codes-radio-broadcasting-stations), [open-data catalogue](https://open.canada.ca/data/en/dataset/508040d7-6fa9-46e4-afbc-aa61f3ca317e) | Derived from eligible call signs; actual on-air PI unverified | 2,650 operational FM rows; 1,521 with PI, 1,155 distinct; 594 distinct codes in the Canada-only export. Common export pending. |
 
 ## South America
 
@@ -91,7 +92,9 @@ A 100-report sample spanning all 27 federal units returned 3 populated PI fields
 
 ## Asia
 
-TODO
+| Country | Official sources | PI field or method | Coverage and status |
+| --- | --- | --- | --- |
+| Thailand | [NBTC data catalogue](https://datacatalog.nbtc.go.th/dataset/dataset68_11_45), [FM API manual](https://datacatalog.nbtc.go.th/dataset/45c9c5bb-e8f3-4710-b8b7-0b770832d327/resource/4fb1d5c8-0ff2-42a9-8dc2-ee46c4f3b5bc/download/manual_fm_station_api.pdf#page=1), [frequency plan](https://broadcast.nbtc.go.th/data/document/law/doc/th/641100000004.pdf) | The API documents a 16-bit binary PI_Code, call sign, frequency, coordinates, maximum ERP, polarization and antenna height. | 2021 Gazette frequency plan, Table 5: 313 assignments and 313 distinct PI codes. 15 codes with Radio Browser candidates, yielding 20 rows in the common radio export. The live NBTC API was unavailable. |
 
 ## Africa
 
@@ -99,7 +102,11 @@ TODO
 
 ## Oceania
 
-TODO
+| Country | Source | PI field or method | Official FM coverage |
+| --- | --- | --- | --- |
+| Australia | [ACMA broadcast register and station book](https://www.acma.gov.au/list-transmitters-licence-broadcast), [TVCL PI/PS supplement, revision 206383](https://www.tvchannellists.com/wiki/index.php?title=List_of_RDS-enabled_radio_stations_in_Australia&oldid=206383) | Exact call-sign and frequency match to the reported PI; unverified | 2,534 named licensed FM transmission rows; 61 with PI, 42 distinct; 12 distinct codes in local export. |
+
+ACMA data attribution: Australian Communications and Media Authority © Commonwealth of Australia. The [transmitter dataset catalogue](https://researchdata.edu.au/licensed-broadcasting-transmitter-data/3804031) lists CC BY 3.0 Australia. The local build uses the October 2026 ACMA Excel archive. The July 2026 FM station book remains supported for saved snapshots. [TVCL's policy](https://www.tvchannellists.com/w/TVCL:Disclaimers_&_Policies) treats listing data as public domain. Australian frequency-based PI allocation is a recommendation, so the import only uses reported values. DAB audio SIds are still missing.
 
 ## Antarctica
 
