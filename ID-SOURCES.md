@@ -58,7 +58,7 @@ Stream candidates are Radio Browser matches (status candidate or approved); appr
 | Slovakia | — | — | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Slowakei>) | to wire: primary (no official source yet) | — | — | — | — | — | — | — | not started |
 | Slovenia | [AKOS frequency register](https://www.akos-rs.si/en/registers/registers-list/frequencies) | Licence search form; no PI list identified | [German transmitter category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_Slowenien>) | primary, partial | 98 | 98 (100%) | 40 | 47 | 36 of 47 | — | yes, E4 | 27 pages fetched; 29 PI codes in the radio export; no DAB SId in the tables |
 | Spain | [RNE frequency and power register](https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/espectro-radioelectrico/servicio-radiodifusion-sonora-tv/estaciones-radiodifusion-fm/fm-estatal) | RNE transmitter register, no PI or programme column | [Transmitter sites](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Torres_de_comunicaciones_de_Espa%C3%B1a>), [radio stations](<https://es.wikipedia.org/wiki/Categor%C3%ADa:Emisoras_de_radio_de_Espa%C3%B1a>) | primary, partial by decision: towers and networks only | 296 | 283 (96%) | 4 | 15 | 8 of 15 | — | E → E2 (mainland), E → E0 (Canaries) | 83 pages read (42 es, 7 de, 4 en, 30 network articles added, no new PI); station tree of 3000+ articles not fetched; registered in cli.py; 4 export PI: E233, E235, E237, EA86; commit 34ef180
-| Sweden | Teracom FM RDS codes, [archived PDF](https://web.archive.org/web/20240403173535/https://www.teracom.se/globalassets/rds-koder-i-det-svenska-fm-natet2.pdf) | Partial; indexed text available, original returns 404, archive download returned 429 | — | no PI data | — | — | 5 exact codes | 5 | 4 of 5 | — | yes, E3 | Radio export: 4 PI codes and 6 PI/UUID pairs. All 15 German Wikipedia category articles checked and no PI found. |
+| Sweden | Teracom FM RDS codes, [archived PDF](https://web.archive.org/web/20240403173535/https://www.teracom.se/globalassets/rds-koder-i-det-svenska-fm-natet2.pdf) | Partial; indexed text available, original returns 404, archive download returned 429 | — | no PI data | — | — | 5 published + 6 derived | 11 | 10 of 11 | — | yes, E3 | Radio export: 10 PI codes and 20 PI/UUID pairs. All 15 German Wikipedia category articles checked and no PI found. |
 | Switzerland | [BAKOM licence annexes](sources/ch-bakom.json), [directory audit](sources/ch-bakom-directory.json), [current transmitter register](https://data.geo.admin.ch/ch.bakom.radio-fernsehsender/radio-fernsehsender/radio-fernsehsender_2056_en.json), [broadcaster directory](https://rtvdb.ofcomnet.ch/de) | Partial: licence sites matched to current FM entries | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_Schweiz>) | fill_rows: 59 pages checked | 353 (263 official + 90 Wikipedia) | 353 (100%) | 68 (42 official) | 75 (41 official) | 53 of 75 | — | yes, E1 | 39 BAKOM PDFs in the import; 49 distinct PI codes in the radio export |
 | Türkiye | [TRT FM frequencies](https://radyo.trt.net.tr/frekanslar), [RTÜK terrestrial frequency query notice](https://rtuk.gov.tr/izleyici-temsilciligi-hizmeti-ile-karasal-yayin-kanal-ve-frekans-sorgulama-hizmeti-artik-e-devlette/3560), [Çamlıca DAB launch](https://www.uab.gov.tr/haberler/yeni-nesil-dijital-radyo-yayinciligi-1-yasinda/) | Partial: TRT public FM frequencies | [de category](<https://de.wikipedia.org/wiki/Kategorie:Sendeanlage_in_der_T%C3%BCrkei>), [Sender Izmir](https://de.wikipedia.org/wiki/Sender_Izmir) | fill_rows: all 7 category pages checked; Sender Izmir supplied the PI rows | 73 (24 TRT + 49 Wikipedia) | 49 (67.1%) | 49 | 56 | 36 of 56 | — | E3 for digit 3 | TRT pilot: Istanbul–Üsküdar, Ankara–Çankaya, Bursa–Merkez. The radio export contains 28 PI codes with a UUID. |
 | Ukraine | — | — | — | skipped | — | — | — | — | — | — | E4, digit 6, verified in Table 3 | —
@@ -150,9 +150,26 @@ Fetched on 2026-12-30: Denmark, Belgium, Estonia, Germany (223 of 380 pages), Fr
 
 Italy: the owner found one German article, [Sendeanlage Monte Serra](https://de.wikipedia.org/wiki/Sendeanlage_Monte_Serra), so Italy can start from the German wiki (the Italian dictionary is missing); the owner also found [Sender Gossensass](https://de.wikipedia.org/wiki/Sender_Gossensass), an Italian site that broadcasts Austrian programmes: such rows carry Austrian PIs (nibble A, ECC E0) on Italian ground, so they belong to the Austrian programmes but to an Italian site; how to store them is open. Both pages were fetched on 2026-12-30, see the Italy section. Denmark and Belgium are already fetched. Austria and Estonia need none (see the table). Several categories have subcategories per region (Germany by state); the depth is chosen when the country configuration is written, after one cheap listing request.
 
+### Sweden: Teracom area codes
+
+Teracom's code plan assigns area digit 2 to national FM and digit 0 to a local programme on a single FM frequency. Combining its programme references with independent coverage sources adds six derived PIs. The radio export contains 10 distinct PIs and 20 candidate PI/UUID pairs. P4 Riks E224 has no matching national stream in the saved catalogue.
+
+| PI | Programme | FM coverage evidence |
+| --- | --- | --- |
+| E201 | SR P1 | [Sveriges Radio public service report](https://www.sverigesradio.se/diverse/appdata/isidor/files/3113/1d418606-1096-4dee-8440-2603a760f027.pdf#page=44) |
+| E202 | SR P2 Språk och musik | [Sveriges Radio P2 FM coverage and programme variants](https://vanliga-fragor-svar.sverigesradio.se/guide/p2-kanalen-med-dubbelt-uppdrag) |
+| E241 | RIX FM | [Mediemyndigheten national FM licensing decision](https://mediemyndigheten.se/globalassets/ansokan-och-registrering/radio/sok-tillstand-for-kommersiell-radio/beslut-analog-kommersiell-radio-2026.pdf#page=2) |
+| E243 | Mix Megapol | [Mediemyndigheten national FM licensing decision](https://mediemyndigheten.se/globalassets/ansokan-och-registrering/radio/sok-tillstand-for-kommersiell-radio/beslut-analog-kommersiell-radio-2026.pdf#page=2) |
+| E009 | P3 Din Gata | [Sveriges Radio, Malmö 100.6 MHz](https://www.sverigesradio.se/artikel/7650132) |
+| E035 | SR P6 | [Sveriges Radio, Stockholm 89.6 MHz](https://vanliga-fragor-svar.sverigesradio.se/guide/p2-kanalen-med-dubbelt-uppdrag) |
+
+### Radio table update 20270104
+
+Six derived Swedish FM PI codes add 14 PI/UUID pairs at ECC E3. Sweden now contributes 10 PI codes and 20 pairs. The combined binary contains 4,490 rows.
+
 ### Radio table update 20270103
 
-Sweden adds four FM PI codes (E0C8, E0C9, E0CA and E203) and six PI/UUID pairs at ECC E3. The combined binary contains 4,476 rows.
+Sweden adds four FM PI codes (E0C8, E0C9, E0CA and E203) and six PI/UUID pairs at ECC E3. The combined binary contains 4,476 rows. The original four-page Teracom PDF supplied locally confirms E203 and E224 on page 2 and E0C8, E0C9 and E0CA on page 4.
 
 ### Radio table update 20270102
 
