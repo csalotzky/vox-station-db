@@ -1,10 +1,11 @@
-"""Import unambiguous FM assignments from the German Public Value workbook."""
+"""Import unambiguous FM and DAB assignments from the German Public Value workbook."""
 
 from collections import defaultdict
 from decimal import InvalidOperation
 import json
 import re
 
+from ..dab_register import DabAssignment, populate_sid_register
 from ..matching import import_streams
 from ..normalization import frequency_hz
 from ..radio_browser import radio_catalogue
@@ -15,6 +16,8 @@ from ..xlsx import worksheet_rows
 
 ECC = {
     "value": "E0",
+    "pi_prefix": ("1", "D"),
+    "locator": "Page 10, Table 3, Germany, DAB country nibble 1 or D",
     "url": "https://www.etsi.org/deliver/etsi_TS/101700_101799/101756/02.01.01_60/ts_101756v020101p.pdf#page=10",
     "retrieved_on": "2026-12-30",
 }
@@ -61,6 +64,41 @@ def register_rows(source, sheet):
     return result
 
 
+def dab_tokens(raw):
+    return {value.strip().upper().removeprefix("0X") for value in raw.split(";") if value.strip()}
+
+
+def dab_sheet(source, sheet):
+    grid = worksheet_rows(source, sheet)
+    if not grid:
+        raise ValueError(f"Empty Public Value sheet {sheet}")
+    columns = {re.sub(r"\s+", "", value).removesuffix("[MHz]").removesuffix("+"): col
+               for col, value in grid[0][1].items()}
+    headers = ("Gebiet", "EnthalteneProgramme", "DAB", "SID(DAB)", "Ensemble-ID", "Ensemble-Block")
+    if not set(headers) <= columns.keys():
+        raise ValueError(f"Missing Public Value DAB columns in {sheet}")
+    for number, cells in grid[1:]:
+        area, name, dab, sid, eid, block = (cells.get(columns[label], "") for label in headers)
+        if dab == "1" and area and name:
+            yield number, area, name, sid, eid, block
+
+
+def dab_assignments(source, summary_sheet, edition):
+    areas = dict.fromkeys(area for _, area, *_ in dab_sheet(source, summary_sheet))
+    for area in areas:
+        sheet = area.replace("/", "-")
+        for number, _, name, raw_sid, raw_eid, block in dab_sheet(source, sheet):
+            sids = dab_tokens(raw_sid)
+            if len(sids) != 1 or not re.fullmatch(r"[1D][0-9A-F]{3}", sid := next(iter(sids))):
+                continue
+            eids = sorted(eid for eid in dab_tokens(raw_eid) if re.fullmatch(r"[1D][0-9A-F]{3}", eid))
+            locator = f"{edition}, {sheet}, row {number}"
+            for eid in eids or [None]:
+                descriptor = f"Ensemble {eid}" if eid else f"{area} {block or 'ensemble unspecified'}"
+                # Preserve the block list without assuming that it aligns by index with the EIDs.
+                yield DabAssignment(sid, name, source, locator, eid, descriptor, block or None)
+
+
 class GermanyImporter:
     country_code = "DE"
 
@@ -68,7 +106,7 @@ class GermanyImporter:
         self.config = json.loads((root / "sources/de-public-value.json").read_text(encoding="utf-8"))
         self.official_urls = {"public_value": self.config["url"]}
         self.fill = WikipediaFill(root, self.country_code)
-        self.source_urls = {**self.official_urls, **self.fill.source_urls}
+        self.source_urls = self.official_urls
         self.snapshot_path = root / ".cache/de-public-value.json"
         self.output_path = root / ".cache/de-public-value.sqlite"
 
@@ -110,6 +148,8 @@ class GermanyImporter:
         fields = ("pi", "frequency_hz", "programme_id")
         validate_fm_sources(db, self.country_code, len(rows), fields, require_site=False)
         added = self.fill.apply(db, snapshot, programmes)
+        populate_sid_register(db, "DE", programmes, dab_assignments(source, self.config["sheet"],
+                                                                  self.config["edition"]), ECC)
         import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [])
         if added:
             validate_fm_sources(db, self.country_code, len(rows) + added, fields, require_site=False)

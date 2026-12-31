@@ -12,6 +12,8 @@ from urllib.parse import unquote, urljoin
 from xml.etree import ElementTree
 
 from ..html_tables import TableReader
+from .fr_dab import fetch_arcom_dab
+from ..dab_register import populate_sid_register
 from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
 from ..radio_browser import radio_catalogue
@@ -144,7 +146,7 @@ class FranceImporter:
             row["slug"]: config["arcom_base_url"] + row["slug"] for row in self.allocations
         }}
         self.fill = WikipediaFill(root, self.country_code)
-        self.source_urls = {**self.official_urls, **self.fill.source_urls}
+        self.source_urls = self.official_urls
         self.pi_source = {"url": config["default_pi_source_url"], "retrieved_on": config["pi_sources_retrieved_on"]}
         self.ecc = config["ecc"]
         self.snapshot_path = root / ".cache/fr-jorf.json"
@@ -165,7 +167,9 @@ class FranceImporter:
         return rows.values()
 
     def fetch_sources(self):
-        return self.fill.fetch_sources(self.official_urls)
+        snapshot = self.fill.fetch_sources(self.official_urls)
+        snapshot["arcom_dab"] = fetch_arcom_dab()
+        return snapshot
 
     def check_sources(self, snapshot):
         self.rows(snapshot)
@@ -295,6 +299,10 @@ class FranceImporter:
         count = len(rows) + self.populate_networks(db, snapshot, programmes)
         validate_fm_sources(db, self.country_code, count, ("frequency_hz", "pi", "programme_id", "site_id"))
         added = self.fill.apply(db, snapshot, programmes)
+        if "arcom_dab" in snapshot:
+            registry = json.loads(snapshot["arcom_dab"]["content"])
+            records = [(row["sid"], row["name"], row, "DAB+ service signalling") for row in registry["records"]]
+            populate_sid_register(db, "FR", programmes, records, self.ecc)
         import_streams(db, programmes, catalogue["url"], stations, [])
         if added:
             validate_fm_sources(db, self.country_code, count + added, ("frequency_hz", "pi", "programme_id"))

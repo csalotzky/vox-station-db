@@ -5,10 +5,26 @@ from io import StringIO
 import json
 import re
 
+from ..dab_register import populate_sid_register
 from ..matching import import_streams
 from ..normalization import frequency_hz, name_key
+from ..pdf_tables import read_pages
 from ..radio_browser import radio_catalogue
+from ..snapshots import download
 from ..storage import add_source, validate_fm_sources
+
+
+DAB_URL = "https://ctu.gov.cz/sites/default/files/obsah/identifikatory_dab_08_06_2026.pdf"
+
+
+def dab_rows(source):
+    records = [(match[1].upper(), match[2].strip(), source, f"PDF page {page}, {match[1]}")
+               for page, text in enumerate(read_pages(source), 1)
+               for line in text.splitlines()
+               if (match := re.fullmatch(r"([0-9A-F]{4})\s+(.+)", line.strip(), re.I))]
+    if not records:
+        raise ValueError("No audio service identifiers in the ČTÚ PDF")
+    return records
 
 
 REGISTRY_FIELDS = {
@@ -60,8 +76,13 @@ class CzechiaImporter:
         self.snapshot_path = root / ".cache/cz-ctu.json"
         self.output_path = root / ".cache/cz-ctu.sqlite"
 
+    def fetch_sources(self):
+        return {"ctu": download(self.source_urls["ctu"]), "ctu_dab": download(DAB_URL)}
+
     def check_sources(self, snapshot):
         register_rows(snapshot["ctu"])
+        if "ctu_dab" in snapshot:
+            dab_rows(snapshot["ctu_dab"])
 
     def populate(self, db, snapshot):
         source = snapshot["ctu"]
@@ -139,6 +160,8 @@ class CzechiaImporter:
                                ecc, ecc["locator"], "standard", "derived")
                 count += 1
 
+        if "ctu_dab" in snapshot:
+            populate_sid_register(db, "CZ", programmes, dab_rows(snapshot["ctu_dab"]), ecc)
         import_streams(db, programmes, catalogue["url"], stations, [], shared_pi=self.config.get("shared_pi"))
         validate_fm_sources(db, self.country_code, count,
                             ("frequency_hz", "erp_w", "pi", "polarization", "programme_id", "site_id"))

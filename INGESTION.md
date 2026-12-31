@@ -165,3 +165,9 @@ Canada reads the ISED FM technical database and selects operational (`OP`) recor
 ## Thailand
 
 Run `python -m station_ingest fetch --country TH` and `python -m station_ingest build --country TH`. Fetch packages the checked-in transcription of Table 5 from NBTC frequency plan No. 101-2564 (2021) with a fresh Radio Browser country slice. Build uses the saved snapshot offline. The source CSV preserves the Gazette PDF page and row for each frequency, PI, call sign, coordinate, maximum ERP and antenna height. Historical plan assignments have unknown operating status. Programme identities are sourced separately from the regulator and broadcasters. Only identified programmes are eligible for catalogue matching.
+
+### Czech and French DAB service IDs
+
+The Czech build reads the June 2026 ČTÚ PDF. Install the optional PDF dependency before building a snapshot that includes it. France follows the links in the Arcom station index and saves the published service IDs, detail URLs and list of failed requests in the snapshot. Build uses saved input offline. The output uses an unspecified ensemble when the service register does not identify a multiplex. Matching reuses existing FM programmes when their names or explicit aliases agree. Conflicting programme labels for a single SId stay in SQLite without an exportable ECC.
+
+Germany reads DAB from the regional worksheets of the existing Public Value snapshot. Single, exact audio SIds are associated with the listed ensemble IDs. Block lists are retained as source evidence without pairing them by position to ensemble IDs. Poland and Italy add the checked-in KRRiT and AGCOM supplements to the saved country builds. The supplements record their historical assignment sources and the programme line-ups used to select services.

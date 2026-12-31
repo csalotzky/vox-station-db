@@ -1,0 +1,174 @@
+{
+  "source": {
+    "url": "https://www.gov.pl/attachment/48666548-35f4-47b9-82fe-5a3636b125bd#page=5",
+    "retrieved_on": "2026-12-31"
+  },
+  "lineup_url": "https://www.gov.pl/attachment/84ec0f04-fa95-49b6-ae64-7de9541f1500#page=39",
+  "locator": "KRRiT 2021 allocation, page 5; programme listed in KRRiT 2024 report",
+  "services": [
+    {
+      "sid": "3211",
+      "name": "Jedynka",
+      "aliases": [
+        "Polskie Radio Jedynka",
+        "Radio Jedynka",
+        "PR Jedynka"
+      ]
+    },
+    {
+      "sid": "3222",
+      "name": "Dwójka",
+      "aliases": [
+        "Polskie Radio Dwójka",
+        "Polskie Radio Program 2",
+        "Radio Dwójka"
+      ]
+    },
+    {
+      "sid": "3233",
+      "name": "Trójka",
+      "aliases": [
+        "Polskie Radio Trójka",
+        "PR Trójka"
+      ]
+    },
+    {
+      "sid": "3223",
+      "name": "Polskie Radio 24",
+      "aliases": []
+    },
+    {
+      "sid": "32A3",
+      "name": "Radio Chopin",
+      "aliases": [
+        "Polskie Radio - Chopin"
+      ]
+    },
+    {
+      "sid": "32A5",
+      "name": "Radio Poland",
+      "aliases": [
+        "Polskie Radio Dla Zagranicy"
+      ]
+    },
+    {
+      "sid": "32A6",
+      "name": "Czwórka",
+      "aliases": [
+        "Polskie Radio Czwórka",
+        "Polskie Radio - Czwórka"
+      ]
+    },
+    {
+      "sid": "32A4",
+      "name": "Polskie Radio Dzieciom",
+      "aliases": [
+        "Radio Dzieciom"
+      ]
+    },
+    {
+      "sid": "32A1",
+      "name": "Polskie Radio Kierowców",
+      "aliases": [
+        "PR Kierowców"
+      ]
+    },
+    {
+      "sid": "3434",
+      "name": "Radio Kielce",
+      "aliases": []
+    },
+    {
+      "sid": "387A",
+      "name": "Radio Łódź",
+      "aliases": []
+    },
+    {
+      "sid": "34EB",
+      "name": "Radio Szczecin",
+      "aliases": []
+    },
+    {
+      "sid": "3403",
+      "name": "Radio Wrocław",
+      "aliases": []
+    },
+    {
+      "sid": "3415",
+      "name": "Radio Gdańsk",
+      "aliases": []
+    },
+    {
+      "sid": "3802",
+      "name": "Radio Katowice",
+      "aliases": [
+        "Polskie Radio Katowice"
+      ]
+    },
+    {
+      "sid": "37FC",
+      "name": "Radio Kraków",
+      "aliases": []
+    },
+    {
+      "sid": "3401",
+      "name": "Radio Opole",
+      "aliases": []
+    },
+    {
+      "sid": "3755",
+      "name": "Radio Poznań",
+      "aliases": [
+        "Polskie Radio Poznań"
+      ]
+    },
+    {
+      "sid": "3902",
+      "name": "Polskie Radio RDC",
+      "aliases": [
+        "Radio Dla Ciebie"
+      ]
+    },
+    {
+      "sid": "34CB",
+      "name": "Radio PiK",
+      "aliases": []
+    },
+    {
+      "sid": "3900",
+      "name": "Radio Lublin",
+      "aliases": []
+    },
+    {
+      "sid": "3467",
+      "name": "Radio Zachód",
+      "aliases": []
+    },
+    {
+      "sid": "3417",
+      "name": "Radio Rzeszów",
+      "aliases": []
+    },
+    {
+      "sid": "3810",
+      "name": "Radio Białystok",
+      "aliases": [
+        "Polskie Radio Białystok"
+      ]
+    },
+    {
+      "sid": "39A1",
+      "name": "Radio Olsztyn",
+      "aliases": [
+        "Polskie Radio Olsztyn"
+      ]
+    },
+    {
+      "sid": "346E",
+      "name": "Radio Koszalin",
+      "aliases": [
+        "Polskie Radio Koszalin"
+      ]
+    }
+  ]
+}

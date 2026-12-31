@@ -1,0 +1,93 @@
+{
+  "source": {
+    "url": "https://www.agcom.it/sites/default/files/migration/attachment/Allegato%2027-7-2023.pdf#page=18",
+    "retrieved_on": "2026-12-31"
+  },
+  "lineup_url": "https://www.raiplaysound.it/dirette",
+  "locator": "AGCOM 184/23/CONS, Annex A, Table 1, 2023",
+  "ensemble_name": "RAI",
+  "services": [
+    {
+      "sid": "5201",
+      "name": "Rai Radio 1",
+      "bitrate_kbps": 112,
+      "aliases": [
+        "RAI 1"
+      ]
+    },
+    {
+      "sid": "5202",
+      "name": "Rai Radio 2",
+      "bitrate_kbps": 112,
+      "aliases": [
+        "RAI 2"
+      ]
+    },
+    {
+      "sid": "5203",
+      "name": "Rai Radio 3",
+      "bitrate_kbps": 112,
+      "aliases": [
+        "rai radio tre fm"
+      ]
+    },
+    {
+      "sid": "5205",
+      "name": "Rai Radio 3 Classica",
+      "bitrate_kbps": 104,
+      "aliases": [
+        "RAI Radio Classica"
+      ]
+    },
+    {
+      "sid": "5206",
+      "name": "Rai Gr Parlamento",
+      "bitrate_kbps": 56,
+      "aliases": []
+    },
+    {
+      "sid": "5207",
+      "name": "Rai Radio Tutta Italiana",
+      "bitrate_kbps": 104,
+      "aliases": []
+    },
+    {
+      "sid": "5209",
+      "name": "Rai Isoradio",
+      "bitrate_kbps": 104,
+      "aliases": []
+    },
+    {
+      "sid": "520A",
+      "name": "No Name Radio",
+      "bitrate_kbps": 104,
+      "aliases": [
+        "Rai No Name Radio"
+      ]
+    },
+    {
+      "sid": "520F",
+      "name": "Rai Radio 1 Sport",
+      "bitrate_kbps": 64,
+      "aliases": []
+    },
+    {
+      "sid": "52F1",
+      "name": "Rai Radio Techetè",
+      "bitrate_kbps": 88,
+      "aliases": []
+    },
+    {
+      "sid": "52F2",
+      "name": "Rai Radio Live Napoli",
+      "bitrate_kbps": 104,
+      "aliases": []
+    },
+    {
+      "sid": "52F3",
+      "name": "Rai Radio Kids",
+      "bitrate_kbps": 88,
+      "aliases": []
+    }
+  ]
+}

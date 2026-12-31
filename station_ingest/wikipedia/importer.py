@@ -12,6 +12,7 @@ from hashlib import sha1
 import json
 from pathlib import Path
 
+from ..dab_register import populate_sid_register, read_sid_supplement
 from ..matching import import_streams
 from ..normalization import name_key
 from ..radio_browser import radio_catalogue
@@ -102,10 +103,19 @@ class WikipediaImporter:
                               "aliases": [*entry["aliases"].values(), *aliases.get(entry["name"], [])]}
                 for entry in build.programmes.values()
             }
-            import_streams(db, programmes, catalogue["url"], radio_catalogue(catalogue, self.country_code), [],
+            supplement = self.root / "sources" / f"{self.country_code.lower()}-dab-supplement.json"
+            existing = set(programmes)
+            if supplement.is_file():
+                data = json.loads(supplement.read_text(encoding="utf-8"))
+                populate_sid_register(db, self.country_code, programmes, read_sid_supplement(data), self.country.ecc)
+            stations = radio_catalogue(catalogue, self.country_code)
+            import_streams(db, {key: programmes[key] for key in programmes if key in existing}, catalogue["url"], stations, [],
                            national_ids=self.national_stream_ids(programmes),
                            relaxed_names=self.country.streams.get("relaxed_name"),
                            shared_pi=self.country.streams.get("shared_pi"))
+            new = {key: programme for key, programme in programmes.items() if key not in existing}
+            if new:
+                import_streams(db, new, catalogue["url"], stations, [])
         validate_fm_sources(db, self.country_code, count, FM_SOURCE_FIELDS)
         with temporary_sibling(self.report_path) as temporary:
             temporary.write_text(report.render(), encoding="utf-8")
