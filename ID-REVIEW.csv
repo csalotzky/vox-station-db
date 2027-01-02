@@ -1,0 +1,640 @@
+reason,ecc,identifier,programme labels
+conflicting assignment,E0,D312,FM DE BR Klassik | FM DE BR24
+different identifier country,E2,CBBC,FM GB BBC WORLD SERVICE
+different identifier country,E3,91BC,FM GB BBC World Service
+multiple labels,A0,1112,"FM US KAKO (ADA, OK) | FM US WKTU (LAKE SUCCESS, NY)"
+multiple labels,A0,1119,"FM US KAAZ-FM (SPANISH FORK, UT) | FM US KAKV (EL DORADO, AR)"
+multiple labels,A0,112F,"FM US KALR (HOT SPRINGS, AR) | FM US KYRV (ROSEVILLE, CA)"
+multiple labels,A0,1166,"FM US KANU (LAWRENCE, KS) | FM US KSSK-FM (WAIPAHU, HI)"
+multiple labels,A0,1169,"FM US KANX (SHERIDAN, AR) | FM US KSSN (LITTLE ROCK, AR)"
+multiple labels,A0,1191,"FM US KAPL-FM (ROCK ISLAND, WA) | FM US WXBT (WEST COLUMBIA, SC)"
+multiple labels,A0,11C9,"FM US KARP-FM (DASSEL, MN) | FM US WXDX-FM (PITTSBURGH, PA)"
+multiple labels,A0,1206,"FM US KATY-FM (IDYLLWILD, CA) | FM US WFBQ (INDIANAPOLIS, IN)"
+multiple labels,A0,120A,"FM US KAUC (WEST CLARKSTON, WA) | FM US WLDI (JUNO BEACH, FL)"
+multiple labels,A0,126B,"FM US KAXV (BASTROP, LA) | FM US KTCL (WHEAT RIDGE, CO)"
+multiple labels,A0,127A,"FM US KAYK (VICTORIA, TX) | FM US WXKS-FM (MEDFORD, MA)"
+multiple labels,A0,127B,"FM US KAYL-FM (STORM LAKE, IA) | FM US KZEP-FM (SAN ANTONIO, TX)"
+multiple labels,A0,127C,"FM US KAYM (WEATHERFORD, OK) | FM US KGGI (RIVERSIDE, CA)"
+multiple labels,A0,1297,"FM US WLIT-FM (CHICAGO, IL) | FM US WRKH (MOBILE, AL)"
+multiple labels,A0,129A,"FM US KTEG (SANTA FE, NM) | FM US WXLY (NORTH CHARLESTON, SC)"
+multiple labels,A0,12AB,"FM US KBAH (PLAINVIEW, TX) | FM US KTEX (MERCEDES, TX)"
+multiple labels,A0,12C1,"FM US KBBD (SPOKANE, WA) | FM US WRLX (RIVIERA BEACH, FL)"
+multiple labels,A0,12CB,"FM US KBBN-FM (BROKEN BOW, NE) | FM US WLKT (LEXINGTON-FAYETTE, KY)"
+multiple labels,A0,12EB,"FM US KBCT (Maryville, MO) | FM US WLLZ (DETROIT, MI)"
+multiple labels,A0,12EC,"FM US KBCU (NORTH NEWTON, KS) | FM US WRNO-FM (NEW ORLEANS, LA)"
+multiple labels,A0,12F2,"FM US KBDA (GREAT BEND, KS) | FM US WFKS (MELBOURNE, FL)"
+multiple labels,A0,12F4,"FM US KBDC (MASON CITY, IA) | FM US WRNW (MILWAUKEE, WI)"
+multiple labels,A0,12F5,"FM US KBDD (WINFIELD, KS) | FM US WRNX (AMHERST, MA)"
+multiple labels,A0,12FF,"FM US KBDN (BANDON, OR) | FM US WFLF-FM (PARKER, FL)"
+multiple labels,A0,1306,"FM US KHFI-FM (GEORGETOWN, TX) | FM US WROO (MAULDIN, SC)"
+multiple labels,A0,130D,"FM US KBEB (SACRAMENTO, CA) | FM US WROV-FM (MARTINSVILLE, VA)"
+multiple labels,A0,1319,"FM US KBEN-FM (COWLEY, WY) | FM US WFMF (BATON ROUGE, LA)"
+multiple labels,A0,131C,"FM US KBEQ-FM (KANSAS CITY, MO) | FM US KHGE (FRESNO, CA)"
+multiple labels,A0,1323,"FM US KBEX (DALHART, TX) | FM US KMEL (SAN FRANCISCO, CA)"
+multiple labels,A0,1349,"FM US KMFX-FM (LAKE CITY, MN) | FM US WXSR (QUINCY, FL)"
+multiple labels,A0,1353,"FM US KBGT (BUFFALO GAP, TX) | FM US WXTB (CLEARWATER, FL)"
+multiple labels,A0,137A,"FM US KBIG (LOS ANGELES, CA) | FM US KZOK-FM (SEATTLE, WA)"
+multiple labels,A0,137E,"FM US KBIK (INDEPENDENCE, KS) | FM US WLRQ-FM (COCOA, FL)"
+multiple labels,A0,13A0,"FM US KBJS (JACKSONVILLE, TX) | FM US WRUM (ORLANDO, FL)"
+multiple labels,A0,13B2,"FM US KBKK (BALL, LA) | FM US WRVE (SCHENECTADY, NY)"
+multiple labels,A0,13B3,"FM US KBKL (GRAND JUNCTION, CO) | FM US WRVF (TOLEDO, OH)"
+multiple labels,A0,13BA,"FM US KBKS-FM (TACOMA, WA) | FM US WLTY (CAYCE, SC)"
+multiple labels,A0,13BD,"FM US KBKV (BRECKENRIDGE, CO) | FM US WLUB (AUGUSTA, GA)"
+multiple labels,A0,13C3,"FM US KBLB (NISSWA, MN) | FM US WRVV (HARRISBURG, PA)"
+multiple labels,A0,13C4,"FM US KBLC (FREDERICKSBURG, TX) | FM US WRVW (LEBANON, TN)"
+multiple labels,A0,13C5,"FM US KBLD (KENNEWICK, WA) | FM US WXXL (TAVARES, FL)"
+multiple labels,A0,13F6,"FM US KBNA-FM (EL PASO, TX) | FM US WFUS (GULFPORT, FL)"
+multiple labels,A0,140C,"FM US KBNW-FM (DEER PARK, WA) | FM US KTSM-FM (EL PASO, TX)"
+multiple labels,A0,1413,"FM US KBOD (GAINESVILLE, MO) | FM US KTST (OKLAHOMA CITY, OK)"
+multiple labels,A0,145E,"FM US KBRA (FREER, TX) | FM US WMAG (HIGH POINT, NC)"
+multiple labels,A0,1466,"FM US KBRI (CLARENDON, AR) | FM US WSCC-FM (GOOSE CREEK, SC)"
+multiple labels,A0,149D,"FM US KBTL (EL DORADO, KS) | FM US KZZP (MESA, AZ)"
+multiple labels,A0,14BC,"FM US KBUQ (BUCKLAND, AK) | FM US WGCI-FM (CHICAGO, IL)"
+multiple labels,A0,14BF,"FM US KBUT (CRESTED BUTTE, CO) | FM US KSLZ (ST. LOUIS, MO)"
+multiple labels,A0,14F9,"FM US KSOF (DINUBA, CA) | FM US WMGF (MOUNT DORA, FL)"
+multiple labels,A0,1511,"FM US KBXX (HOUSTON, TX) | FM US WAEB-FM (ALLENTOWN, PA)"
+multiple labels,A0,1525,"FM US KBYR-FM (REXBURG, ID) | FM US WAEV (SAVANNAH, GA) | FM US WYKZ (BEAUFORT, SC)"
+multiple labels,A0,1528,"FM US KBYU-FM (PROVO, UT) | FM US WMIA-FM (MIAMI BEACH, FL)"
+multiple labels,A0,1529,"FM US WMIB (FORT LAUDERDALE, FL) | FM US WYLD-FM (NEW ORLEANS, LA)"
+multiple labels,A0,154A,"FM US KCAC (CAMDEN, AR) | FM US WMJI (CLEVELAND, OH)"
+multiple labels,A0,154B,"FM US KCAD (DICKINSON, ND) | FM US WMJJ (BIRMINGHAM, AL)"
+multiple labels,A0,1561,"FM US KCAZ (ROUGH ROCK, AZ) | FM US WGIR-FM (MANCHESTER, NH)"
+multiple labels,A0,1586,"FM US KCCK-FM (CEDAR RAPIDS, IA) | FM US WAIO (HONEOYE FALLS, NY) | FM US WSNE-FM (TAUNTON, MA)"
+multiple labels,A0,1599,"FM US KCDD (HAMLIN, TX) | FM US WSNX-FM (MUSKEGON, MI)"
+multiple labels,A0,15A7,"FM US WMMX (DAYTON, OH) | FM US WSOL-FM (YULEE, FL)"
+multiple labels,A0,15D9,"FM US KCFP (PUEBLO, CO) | FM US WMOV-FM (NORFOLK, VA)"
+multiple labels,A0,15DF,"FM US KCFV (FERGUSON, MO) | FM US KYOT (PHOENIX, AZ)"
+multiple labels,A0,15F9,"FM US KCGV (PALMER, AK) | FM US WAMZ (LOUISVILLE, KY)"
+multiple labels,A0,15FC,"FM US KCGY (LARAMIE, WY) | FM US WSRS (WORCESTER, MA)"
+multiple labels,A0,160F,"FM US KCHR-FM (COTTON PLANT, AR) | FM US WSSL-FM (GRAY COURT, SC)"
+multiple labels,A0,1623,"FM US KCIL (GRAY, LA) | FM US WMRR (MUSKEGON HEIGHTS, MI)"
+multiple labels,A0,1629,"FM US KCIR (TWIN FALLS, ID) | FM US KOLT-FM (CHEYENNE, WY)"
+multiple labels,A0,162F,"FM US KCIX (GARDEN CITY, ID) | FM US KOLZ (KIRTLAND, NM)"
+multiple labels,A0,165D,"FM US KCKR (CHURCH POINT, LA) | FM US WMTX (TAMPA, FL)"
+multiple labels,A0,1672,"FM US KCLM (SANTA MARIA, CA) | FM US WMUS (MUSKEGON, MI)"
+multiple labels,A0,168E,"FM US KCMO-FM (SHAWNEE, KS) | FM US KIOC (ORANGE, TX)"
+multiple labels,A0,1690,"FM US KCMQ (COLUMBIA, MO) | FM US WYYY (SYRACUSE, NY)"
+multiple labels,A0,16A5,"FM US KCNL (QUARTZSITE, AZ) | FM US KIOZ (SAN DIEGO, CA)"
+multiple labels,A0,16B1,"FM US WMXD (DETROIT, MI) | FM US WSYR-FM (SOLVAY, NY)"
+multiple labels,A0,16C4,"FM US KCOQ (STEAMBOAT SPRINGS, CO) | FM US WMXW (VESTAL, NY)"
+multiple labels,A0,16D0,"FM US KCPC (CAMINO, CA) | FM US WMYI (HENDERSONVILLE, NC)"
+multiple labels,A0,1702,"FM US KISO (OMAHA, NE) | FM US WTBU (YORK CENTER, ME)"
+multiple labels,A0,1718,"FM US KCRW (SANTA MONICA, CA) | FM US WZEE (MADISON, WI)"
+multiple labels,A0,1719,"FM US KCRX-FM (SEASIDE, OR) | FM US WKKF (BALLSTON SPA, NY)"
+multiple labels,A0,1727,"FM US KCSL (SPENCER, IA) | FM US WKKT (STATESVILLE, NC)"
+multiple labels,A0,1729,"FM US KCSN (NORTHRIDGE, CA) | FM US WKKV-FM (RACINE, WI)"
+multiple labels,A0,172F,"FM US KCST-FM (FLORENCE, OR) | FM US WHAL-FM (HORN LAKE, MS)"
+multiple labels,A0,176C,"FM US KCVC (CHERRY VALLEY, AR) | FM US WBBG (NILES, OH)"
+multiple labels,A0,176D,"FM US KCVD (DES MOINES, IA) | FM US WTFX-FM (CLARKSVILLE, IN)"
+multiple labels,A0,1770,"FM US KCVG (HASTINGS, NE) | FM US WHCY (BLAIRSTOWN, NJ)"
+multiple labels,A0,1775,"FM US KCVL-FM (CLARKSVILLE, AR) | FM US WZHT (TROY, AL)"
+multiple labels,A0,1776,"FM US KCVM (EVANSDALE, IA) | FM US WBBQ-FM (AUGUSTA, GA)"
+multiple labels,A0,1778,"FM US KCVO-FM (CAMDENTON, MO) | FM US WBBS (FULTON, NY)"
+multiple labels,A0,1793,"FM US KCWP (WEST PLAINS, MO) | FM US WBCT (GRAND RAPIDS, MI)"
+multiple labels,A0,17AF,"FM US KCXR (TAFT, OK) | FM US WZJZ (PORT CHARLOTTE, FL)"
+multiple labels,A0,17B8,"FM US KCYA (ROLLING HILLS, WY) | FM US WKQI (DETROIT, MI)"
+multiple labels,A0,17BC,"FM US KCYE (BOULDER CITY, NV) | FM US KIZS (COLLINSVILLE, OK)"
+multiple labels,A0,17E2,"FM US KCZQ (CRESCO, IA) | FM US WTKK (KNIGHTDALE, NC)"
+multiple labels,A0,17EA,"FM US KCZY (CROWNPOINT, NM) | FM US WTKS-FM (COCOA BEACH, FL)"
+multiple labels,A0,17EC,"FM US KDAA (ROLLA, MO) | FM US WKSI-FM (STEPHENS CITY, VA)"
+multiple labels,A0,17EF,"FM US KDAD (VICTOR, ID) | FM US KVET-FM (AUSTIN, TX) | FM US WKSL (NEPTUNE BEACH, FL) | FM US WTKX-FM (PENSACOLA, FL)"
+multiple labels,A0,17F7,"FM US KDAL-FM (DULUTH, MN) | FM US WKST-FM (PITTSBURGH, PA)"
+multiple labels,A0,180E,"FM US KDBI-FM (HOMEDALE, ID) | FM US KPEK (ALBUQUERQUE, NM)"
+multiple labels,A0,181D,"FM US KDBX (CLEAR LAKE, SD) | FM US KPEZ (AUSTIN, TX)"
+multiple labels,A0,1839,"FM US KDCZ (ST. CHARLES, MN) | FM US WTNT-FM (TALLAHASSEE, FL)"
+multiple labels,A0,184A,"FM US KDDQ (COMANCHE, OK) | FM US WQNQ (FLETCHER, NC)"
+multiple labels,A0,184C,"FM US KDDS-FM (ELMA, WA) | FM US WHLK (CLEVELAND, OH) | FM US WQNS (WOODFIN, NC)"
+multiple labels,A0,1865,"FM US KDER (COMSTOCK, TX) | FM US KPHT (ROCKY FORD, CO)"
+multiple labels,A0,186C,"FM US KDEY-FM (ONTARIO, CA) | FM US WNOE-FM (NEW ORLEANS, LA)"
+multiple labels,A0,18C6,"FM US WHQC (SHELBY, NC) | FM US WNRQ (NASHVILLE, TN)"
+multiple labels,A0,18E0,"FM US KDJK (MARIPOSA, CA) | FM US WTUE (DAYTON, OH)"
+multiple labels,A0,18E8,"FM US KDJS-FM (WILLMAR, MN) | FM US WHRK (MEMPHIS, TN)"
+multiple labels,A0,18F4,"FM US KDKE (SUPERIOR, WI) | FM US WQUE-FM (NEW ORLEANS, LA)"
+multiple labels,A0,1914,"FM US KDLK-FM (DEL RIO, TX) | FM US KJMY (BOUNTIFUL, UT)"
+multiple labels,A0,1944,"FM US KDNG (DURANGO, CO) | FM US WZZO (BETHLEHEM, PA)"
+multiple labels,A0,1957,"FM US KDNZ (PECOS, TX) | FM US WWPR-FM (NEW YORK, NY)"
+multiple labels,A0,195C,"FM US KDOE (ANTLERS, OK) | FM US WWPW (BOWDON, GA)"
+multiple labels,A0,195F,"FM US WBUL-FM (LEXINGTON, KY) | FM US WTZB (ENGLEWOOD, FL)"
+multiple labels,A0,1990,"FM US KVUU (PUEBLO, CO) | FM US WWRW (Big Rapids Township, MI)"
+multiple labels,A0,1994,"FM US KSD (ST. LOUIS, MO) | FM US KSDJ (BROOKINGS, SD) | FM US KSDL (SEDALIA, MO) | FM US KSDM (INTERNATIONAL FALLS, MN) | FM US KSDN-FM (ABERDEEN, SD) | FM US KSDQ (MOBERLY, MO) | FM US KSDR-FM (WATERTOWN, SD) | FM US KSDS (SAN DIEGO, CA) | FM US KSDW (TEMECULA, CA) | FM US KSDZ (GORDON, NE)"
+multiple labels,A0,19A1,"FM US WBWZ (NEW PALTZ, NY) | FM US WHYN-FM (SPRINGFIELD, MA)"
+multiple labels,A0,19A5,"FM US KJSN (MODESTO, CA) | FM US WUBT (RUSSELLVILLE, KY)"
+multiple labels,A0,19E2,"FM US KDTI (ROCHESTER HILLS, MI) | FM US WIBA-FM (SAUK CITY, WI)"
+multiple labels,A0,1A42,"FM US KDXA (GLENDALE, OR) | FM US KJYO (OKLAHOMA CITY, OK)"
+multiple labels,A0,1A6D,"FM US KDYR (DYER, NV) | FM US KQBT (HOUSTON, TX)"
+multiple labels,A0,1AA9,"FM US KEAZ (KENSETT, AR) | FM US WCHD (KETTERING, OH)"
+multiple labels,A0,1B07,"FM US KEEP (BANDERA, TX) | FM US WCKT (LEHIGH ACRES, FL)"
+multiple labels,A0,1BE4,"FM US KENC (ESTES PARK, CO) | FM US WOWI (NORFOLK, VA)"
+multiple labels,A0,1BEE,"FM US KENM (TUCUMCARI, NM) | FM US WCTQ (VENICE, FL)"
+multiple labels,A0,1C99,"FM US KEUB (GEARHART, OR) | FM US WJBT (CALLAHAN, FL)"
+multiple labels,A0,1D09,"FM US KEYJ-FM (ABILENE, TX) | FM US KKZX (SPOKANE, WA)"
+multiple labels,A0,1D25,"FM US KEZL (Culbertson, NE) | FM US WVKF (SHADYSIDE, OH)"
+multiple labels,A0,1D7D,"FM US KFCV (DIXON, MO) | FM US KRFX (DENVER, CO)"
+multiple labels,A0,1D8B,"FM US KFDJ (GLENDALE, UT) | FM US WJLB (DETROIT, MI)"
+multiple labels,A0,1DB2,"FM US KXJM (BANKS, OR) | FM US WPOC (BALTIMORE, MD)"
+multiple labels,A0,1E5A,"FM US KFLI (DES ARC, AR) | FM US WDRM (DECATUR, AL)"
+multiple labels,A0,1E7D,"FM US KFMR (CENTRAL HEIGHTS-MIDL, AZ) | FM US KRPT (DEVINE, TX)"
+multiple labels,A0,1E94,"FM US KFNO (FRESNO, CA) | FM US KRQQ (TUCSON, AZ)"
+multiple labels,A0,1ECB,"FM US KFPR (REDDING, CA) | FM US WPYX (ALBANY, NY)"
+multiple labels,A0,1F10,"FM US KFSI (ROCHESTER, MN) | FM US WWDC (WASHINGTON, DC)"
+multiple labels,A0,1FC2,"FM US KFZE (DANIEL, WY) | FM US WQIK-FM (JACKSONVILLE, FL)"
+multiple labels,A0,1FEA,"FM US KGAS-FM (CARTHAGE, TX) | FM US WEGW (WHEELING, WV)"
+multiple labels,A2,B001,FM BR BARRINHA COMUNICACOES LTDA (SP) | FM BR FUNDACAO DE RADIODIFUSAO EDUCATIVA EVANGELICA CONGREGACIONAL DE BOA VIAGEM (CE) | FM BR FUNDACAO N.S. PATROCINIO DO SANTISSIMO SACRAMENTO (MG) | FM BR RADIO CENTRO MINAS FM LTDA (MG) | FM BR RADIO ESTANCIA LTDA (MG) | FM BR SISTEMA CAPELINHENSE DE RADIODIFUSAO LTDA (MG) | FM BR UNIVERSIDADE DE TAUBATE (SP)
+multiple labels,A2,B003,FM BR SOCIEDADE RADIO CIRCUITO DAS AGUAS LTDA (MG) | FM BR UIRAPURU (RS)
+multiple labels,A2,B94D,FM BR Alpha FM Floripa (SC) | FM BR EMPRESA DE RADIODIFUSAO TIJUCAS FM LTDA (SC)
+multiple labels,A2,BC39,FM BR RADIO E TELEVISAO GRAN DOURADOS (MS) | FM BR RADIO JOVEM PAN (SP)
+multiple labels,A2,BC7D,FM BR FUNDACAO STENIO CONGRO (MS) | FM BR NOVA DIFUSORA (SP) | FM BR RADIO MUNICIPALISTA DE BOTUCATU LTDA (SP)
+multiple labels,A2,BE01,FM BR EXCLUSIVE MUSIC RADIODIFUSAO LTDA (SP) | FM BR RADIO UNIVERSO (SP)
+multiple labels,A2,C4EE,FM BR RADIO A VOZ DO VALE LTDA (SP) | FM BR RADIO DIFUSORA DE FERNANDOPOLIS LTDA (SP)
+multiple labels,A2,C5AF,FM BR RADIO CACIQUE DE TAUBATE LTDA (SP) | FM BR RADIO CLUBE DE MARILIA LTDA (SP)
+multiple labels,A2,C6E6,FM BR RADIO CENTRO OESTE LTDA (MT) | FM BR RADIO E TELEVISAO CENTRO OESTE (MT)
+multiple labels,A2,C726,FM BR NOVA RADIO REGIONAL LTDA (SP) | FM BR RADIO TUCUNARE (MT)
+multiple labels,E0,1364,DAB DE 80er-Radio harmony | FM DE harmony.fm
+multiple labels,E0,160B,FM DE Freies Radio für Stuttgart | FM DE Radio free FM
+multiple labels,E0,1CA4,FM DE Antenne Bad Kreuznach | FM DE Antenne Idar Oberstein | FM DE Antenne Idar-Oberstein
+multiple labels,E0,1CA5,FM DE Antenne Pirmasens | FM DE Antenne Zweibrücken
+multiple labels,E0,51CC,FM IT Radio Maria | FM IT Radio Maria (Italien) | FM IT Radio Maria Südtirol
+multiple labels,E0,5201,DAB IT Rai Radio 1 | DAB IT Rai Radio 1 TAA | FM IT Rai Radio 1 (Abruzzo) | FM IT Rai Radio 1 (Alto Adige) | FM IT Rai Radio 1 (Lombardei) | FM IT Rai Radio 1 (Piemont) | FM IT Rai Radio 1 (Toscana) | FM IT Rai Radio 1 (Venetien)
+multiple labels,E0,5202,DAB IT Rai Radio 2 | DAB IT Rai Radio 2 TAA | FM IT Radio Gardena | FM IT Rai Radio 2 | FM IT Rai Radio 2 (Alto Adige)
+multiple labels,E0,5213,FM IT RMC - Radio Montecarlo | FM IT RMC – Radio Monte Carlo | FM IT Radio Monte Carlo
+multiple labels,E0,5215,FM IT R101 | FM IT Radio 101
+multiple labels,E0,5220,FM IT Radio Italia | FM IT Radio Italia SMI | FM IT Radio Italia SoloMusicaItaliana
+multiple labels,E0,5264,FM IT RDS | FM IT Radio Dimensione Suono
+multiple labels,E0,5305,FM IT Radio Südtirol | FM IT Österreich 1
+multiple labels,E0,5501,FM IT Rai Radio 1 (Piemont) | FM IT Rai Radio 1 (Venetien)
+multiple labels,E0,5F42,FM IT NBC Rete Regione | FM IT Radio NBC Rete Regione
+multiple labels,E0,5F5E,FM IT NBC Rete Regione | FM IT Radio NBC Rete Regione
+multiple labels,E0,5FCD,DAB IT Radio Maria Südtirol | FM IT Radio Maria Südtirol | FM IT Radio Maria Österreich / Südtirol
+multiple labels,E0,6352,FM BE Vivacité (Brabant Wallon) | FM BE Vivacité (Lüttich)
+multiple labels,E0,A201,DAB AT Ö1 | FM AT RAS Ö1 | FM AT Ö1 | FM AT Ö1 (ORF Ö1) | FM AT Österreich 1
+multiple labels,E0,A203,DAB AT Hitradio Ö3 | FM AT Hitradio Ö3 | FM AT RAS Hitradio Ö3 | FM AT Ö3 (ORF Ö3)
+multiple labels,E0,A213,DAB AT ORF FM4 | FM AT FM4 | FM AT FM4 (ORF FM4)
+multiple labels,E0,A3DD,FM AT Radio Maria (Spittal a.d. Drau) (Spittal an der Drau und Raum Lienz) | FM AT Radio Maria (Waidhofen a.d. Ybbs) (Waidhofen/Ybbs) | FM AT Radio Maria Österreich
+multiple labels,E0,A550,FM AT Radio Agora | FM AT radio AGORA 105 l 5 (Siedlungsgebiet der slowenischen Volksgruppe in Kärnten sowie die steirische Ortschaft Soboth)
+multiple labels,E0,A857,"FM AT Radio Pinzgau (Pinzgau) | FM AT Radiofabrik (Stadt Salzburg (107,5 MHz))"
+multiple labels,E0,AA0A,DAB AT ORF Radio Tirol | FM AT ORF Radio Tirol | FM AT RAS Ö2 Tirol | FM AT Radio Tirol | FM AT Radio Tirol (Tirol) | FM AT Ö2 Tirol (ORF Tirol Ö2)
+multiple labels,E0,AC41,"FM AT Radio VM 1 Wien (Wien 106,5 MHz) | FM AT Radio VM1"
+multiple labels,E0,B517,"FM HU 93,7 Rádió 1 | FM HU Rádió 1 -Gong FM"
+multiple labels,E0,B51B,FM HU 104.5 Hír FM (Szekszárd) | FM HU 99.1 Hír FM (Eger / Gyöngyös)
+multiple labels,E0,B617,"FM HU 87,9 88,2 és 91,1 Rádió 1 | FM HU 87,9 RÁDIÓ 1 | FM HU 99,4 és 101,3 Rádió 1 | FM HU FM95 Rádió1"
+multiple labels,E0,B717,"FM HU 106,5 Rádió 1 | FM HU 90,4 Rádió 1 | FM HU 95,6 Rádió 1"
+multiple labels,E0,B817,"FM HU 107,5 Rádió 1 | FM HU 95,8 Rádió 1 | FM HU 99,4 Rádió 1"
+multiple labels,E0,B917,"FM HU 100,7 Rádió1 | FM HU 91,1 Rádió 1"
+multiple labels,E0,BA17,"FM HU 103,1 Rádió 1 | FM HU 88.7 Rádió 1 | FM HU 99,9 Rádió 1 | FM HU Hajdúsági Rádió 1"
+multiple labels,E0,BC17,"FM HU 93,8 Rádió 1 | FM HU 96,3 Rádió 1"
+multiple labels,E0,BC1B,FM HU 103.8 Hír FM (Miskolc) | FM HU 97.5 Hír FM (Szigetvár / Kaposvár)
+multiple labels,E0,BD17,"FM HU 100,9 Rádió 1 | FM HU Rádió 1 Sopron 94.1 MHz"
+multiple labels,E0,BD1B,"FM HU 97,1 Hír FM (Szombathely) | FM HU 97.1 Hír FM (Szolnok) | FM HU 97.7 Hír FM (Kecskemét)"
+multiple labels,E0,BE17,"FM HU 90,6 Rádió 1 | FM HU 91,1 Rádió 1 | FM HU 97,7 Rádió 1 | FM HU Rádió 1 - GONG"
+multiple labels,E0,BE1B,FM HU 98.3 Hír FM | FM HU 98.3 Hír FM (Veszprém) | FM HU 99.3 Hír FM (Salgótarján)
+multiple labels,E0,BF17,"FM HU 101,3 Rádió 1 | FM HU 104,0 RÁDIÓ 1 | FM HU 90,6 és 92,6 Rádió 1 | FM HU Rádió 1 - Balaton"
+multiple labels,E0,BF1B,FM HU 102.6 Hír FM (Nyíregyháza) | FM HU 106.6 Hír FM (Székesfehérvár / Dunaújváros)
+multiple labels,E0,D01D,DAB DE Radio Feierwerk | FM DE LORA München | FM DE Radio Feierwerk
+multiple labels,E0,D210,DAB DE Deutschlandfunk | FM DE Deutschlandfunk | FM DE Dlf
+multiple labels,E0,D220,DAB DE Deutschlandfunk Kultur | FM DE Deutschlandfunk Kultur | FM DE Deutschlandradio Kultur | FM DE Dlf Kultur
+multiple labels,E0,D301,DAB DE SWR1 | FM DE SWR1 | FM DE SWR1 Baden-Württemberg
+multiple labels,E0,D308,FM DE Radio Regenbogen | FM DE Radio Regenborgen
+multiple labels,E0,D311,FM DE Bayern 1 | FM DE Bayern 1 (Franken) | FM DE Bayern 1 (Mainfranken) | FM DE Bayern 1 (Mainfranken; Nordbayern) | FM DE Bayern 1 (Niederbayern/Oberpfalz) | FM DE Bayern 1 (Oberbayern) | FM DE Bayern 1 (Schwaben) | FM DE Bayern 1 Mittel- und Oberfranken
+multiple labels,E0,D312,DAB DE Bayern 2 | FM DE BR Klassik | FM DE BR24 | FM DE Bayern 2 | FM DE Bayern 2 (Südbayern)
+multiple labels,E0,D319,DAB DE ROCK ANTENNE Bayern | FM DE ROCK ANTENNE Bayern | FM DE Rock Antenne
+multiple labels,E0,D332,FM DE Radio Eins | FM DE radioeins | FM DE radioeins Potsdam
+multiple labels,E0,D338,DAB DE BB Radio | FM DE BB Radio | FM DE BB Radio (Nord-Ost) | FM DE BB Radio (Potsdam/Berlin) | FM DE BB Radio (Prignitz) | FM DE BB Radio Nord-Ost | FM DE BB Radio Oderland
+multiple labels,E0,D359,DAB DE ROCK ANTENNE Hamburg | FM DE ROCK ANTENNE Hamburg | FM DE Radio Neandertal
+multiple labels,E0,D363,FM DE 2007 bis 2017: hr3; zur Zeit ungenutzt | FM DE hr3 | FM DE hr3 (Nordhessen (Studio KS-Wilhelmshöhe))
+multiple labels,E0,D364,FM DE hr4 (Mittelhessen) | FM DE hr4 (Nordhessen (Studio KS-Wilhelmshöhe)) | FM DE hr4 (Nordost-Hessen)
+multiple labels,E0,D368,FM DE Hit Radio FFH (Osthessen) | FM DE Hitradio FFH (Nordhessen (Studio Kassel-West))
+multiple labels,E0,D381,FM DE NDR 1 Niedersachsen (Braunschweig) | FM DE NDR 1 Niedersachsen (Hannover) | FM DE NDR 1 Niedersachsen (Lüneburg) | FM DE NDR 1 Niedersachsen (Oldenburg) | FM DE NDR 1 Niedersachsen (Osnabrück)
+multiple labels,E0,D382,FM DE NDR 2 | FM DE NDR 2 (Hamburg) | FM DE NDR 2 (Niedersachsen) | FM DE NDR 2 (Schleswig-Holstein)
+multiple labels,E0,D384,DAB DE NDR Info Spezial | FM DE NDR Info | FM DE NDR Info (Niedersachsen)
+multiple labels,E0,D394,FM DE WDR 4 Aachen | FM DE WDR 4 Münsterland | FM DE WDR 4 Ostwestfalen-Lippe | FM DE WDR 4 Rhein-Ruhr | FM DE WDR 4 Rheinland | FM DE WDR 4 Südwestfalen
+multiple labels,E0,D3A2,DAB DE SWR Kultur | FM DE SWR Kultur | FM DE SWR Kultur (Baden-Württemberg)
+multiple labels,E0,D3A3,DAB DE SWR3 | FM DE SWR3 | FM DE SWR3 (Alb / Bodensee) | FM DE SWR3 (Baden / Kurpfalz) | FM DE SWR3 (Baden/Kurpfalz)
+multiple labels,E0,D3A5,DAB DE DASDING | FM DE DASDING | FM DE DASDING vom hr (vom hr)
+multiple labels,E0,D3A9,DAB DE bigFM Berlin | FM DE bigFM (Baden-Württemberg) | FM DE bigFM Baden-Württemberg | FM DE bigFM Rheinland-Pfalz | FM DE bigFM Saarland
+multiple labels,E0,D3C9,FM DE Hitradio RTL Sachsen Chemnitz | FM DE Hitradio RTL Sachsen Dresden | FM DE Hitradio RTL Sachsen Lausitz | FM DE Hitradio RTL Sachsen Leipzig | FM DE Hitradio RTL Sachsen Vogtland
+multiple labels,E0,D3E1,FM DE NDR 1 (Lübeck) | FM DE NDR 1 Welle Nord (Flensburg) | FM DE NDR 1 Welle Nord (Kiel) | FM DE NDR 1 Welle Nord (Norderstedt)
+multiple labels,E0,D431,FM DE Antenne Brandenburg | FM DE Antenne Brandenburg (Potsdam) | FM DE Antenne Brandenburg (Prenzlau) | FM DE Antenne Brandenburg Potsdam
+multiple labels,E0,D481,DAB DE NDR 1 Niedersachsen H | FM DE NDR 1 Niedersachsen (Hannover)
+multiple labels,E0,D4E1,DAB DE NDR 1 Welle Nord KI | FM DE NDR 1 Welle Nord (Kiel)
+multiple labels,E0,D511,FM DE Bayern 1 | FM DE Bayern 1 (Franken)
+multiple labels,E0,D581,DAB DE NDR 1 Niedersachsen LG | FM DE NDR 1 Niedersachsen (Lüneburg)
+multiple labels,E0,D582,DAB DE NDR 2 HH | FM DE NDR 2 (Hamburg)
+multiple labels,E0,D5E1,DAB DE NDR 1 Welle Nord FL | FM DE NDR 1 Welle Nord (Flensburg)
+multiple labels,E0,D60C,FM DE Die neue Welle (Pforzheim) | FM DE die neue welle (Pforzheim / Calw)
+multiple labels,E0,D631,DAB DE Antenne Brandenburg Frankfurt O. | FM DE Antenne Brandenburg (Frankfurt/Oder) | FM DE Antenne Brandenburg (Perleberg) | FM DE Antenne Brandenburg Frankfurt O.
+multiple labels,E0,D664,FM DE hr4 (Nordhessen (Studio KS-Wilhelmshöhe)) | FM DE hr4 Osthessen
+multiple labels,E0,D681,DAB DE NDR 1 Niedersachsen OL | FM DE NDR 1 Niedersachsen (Oldenburg)
+multiple labels,E0,D70D,FM DE Radio Ton Franken | FM DE Radio Ton Ostwürttemberg
+multiple labels,E0,D71B,FM DE Radio Galaxy Ingolstadt | FM DE Radio IN | FM DE Radio IN (Eichstätt)
+multiple labels,E0,D781,DAB DE NDR 1 Niedersachsen OS | FM DE NDR 1 Niedersachsen (Osnabrück)
+multiple labels,E0,D7E1,DAB DE NDR 1 Welle Nord HL | FM DE NDR 1 (Lübeck)
+multiple labels,E0,D881,DAB DE NDR 1 Niedersachsen BS | FM DE NDR 1 Niedersachsen (Braunschweig)
+multiple labels,E0,D882,DAB DE NDR 2 NDS | FM DE NDR 2 | FM DE NDR 2 (Niedersachsen)
+multiple labels,E0,D889,FM DE Antenne Niedersachsen (Niedersachsen Nordwest) | FM DE Antenne Niedersachsen (Ostfriesland/Küste)
+multiple labels,E0,D8A9,FM DE big fm (Baden-Württemberg) | FM DE bigFM (Baden-Württemberg)
+multiple labels,E0,D8E1,DAB DE NDR 1 Welle Nord NOR | FM DE NDR 1 Welle Nord (Norderstedt)
+multiple labels,E0,DAA4,DAB DE SWR4 | FM DE SWR4 Rheinland-Pfalz (Mainz) | FM DE SWR4 Rheinland-Pfalz (Radio Mainz)
+multiple labels,E0,DB04,DAB DE SWR4 Freiburg | FM DE SWR4 Baden-Württemberg (Radio Südbaden) | FM DE SWR4 Freiburg
+multiple labels,E0,DB92,DAB DE WDR 2 Südwestfalen | FM DE WDR 2 (Siegen/Südwestfalen)
+multiple labels,E0,DE82,DAB DE NDR 2 SH | FM DE NDR 2 (Schleswig-Holstein)
+multiple labels,E0,DFBA,FM DE CityRadio Homburg | FM DE CityRadio Neunkirchen | FM DE CityRadio Saarbrücken | FM DE CityRadio Saarlouis | FM DE CityRadio St. Wendel
+multiple labels,E1,4330,FM CH Radio Top | FM CH Radio Top (St. Gallen) | FM CH Radio Top (Zürich)
+multiple labels,E1,43A1,DAB CH Radio Rumantsch | FM CH RAS – Radio Rumantsch | FM CH Radio RTR | FM CH Radio Rumantsch
+multiple labels,E1,43B1,FM CH Radio SRF 1 (Aargau/Solothurn) | FM CH Radio SRF 1 (Bern-Freiburg-Wallis) | FM CH Radio SRF 1 (Graubünden) | FM CH Radio SRF 1 (Innerschweiz) | FM CH Radio SRF 1 (Ostschweiz) | FM CH Radio SRF 1 (St. Gallen) | FM CH Radio SRF 1 (Zürich/Schaffhausen) | FM CH SRF 1 AG (Aargau/Solothurn)
+multiple labels,E1,43D1,FM CH La Première | FM CH RTS La Première
+multiple labels,E1,43E1,FM CH Rete Uno | FM CH Rete Uno (Graubünden)
+multiple labels,E1,46B1,FM CH Radio SRF 1 (Aargau/Solothurn) | FM CH SRF 1 AG (Aargau/Solothurn)
+multiple labels,E1,49B1,FM CH Radio SRF 1 (Ostschweiz) | FM CH Radio SRF 1 (St. Gallen)
+multiple labels,E1,4F1B,FM CH RFJ - BNJ | FM CH Radio Fréquence Jura
+multiple labels,E1,6266,FM FI Radio Dei | FM FI Radio Dei (Turku)
+multiple labels,E1,62AB,FM FI Basso | FM FI Basso (Tampere)
+multiple labels,E1,6340,FM FI NRJ Energy (Tampere) | FM FI NRJ Energy (Turku)
+multiple labels,E1,6367,FM FI Me Naiset Radio | FM FI Me Naiset Radio (Tampere)
+multiple labels,E1,6403,FM FI Yle Radio Suomi Helsinki | FM FI Yle Radio Suomi Jyväskylä
+multiple labels,E1,6460,FM FI Radio SuomiPOP (Tampere) | FM FI Radio SuomiPOP (Turku)
+multiple labels,E1,6703,FM FI Yle Radio Suomi Mikkeli | FM FI Yle Radio Suomi Turku
+multiple labels,E1,6803,FM FI Yle Radio Suomi Joensuu | FM FI Yle Radio Suomi Pori
+multiple labels,E1,6903,FM FI Yle Radio Suomi Lahti | FM FI Yle Radio Suomi Oulu
+multiple labels,E1,6A03,FM FI Yle Radio Suomi Kajaani | FM FI Yle Radio Suomi Tampere
+multiple labels,E1,6B03,FM FI Yle Radio Suomi Hämeenlinna | FM FI Yle Radio Suomi Rovaniemi
+multiple labels,E1,6C03,FM FI Yle Radio Suomi Kemi | FM FI Yle Radio Suomi Lappeenranta
+multiple labels,E1,6CDE,FM FI Groove FM | FM FI Groove FM (Tampere)
+multiple labels,E1,9204,FM DK Radio 4 | FM DK Radio24syv | FM DK Radio4
+multiple labels,E1,9205,FM DK NOVA | FM DK Nova fm
+multiple labels,E1,9619,FM DK The Voice (Aarhus) | FM DK The Voice (Fünen) | FM DK The Voice (Sjælland) | FM DK The Voice (Sønderjylland)
+multiple labels,E1,C03E,DAB GB HOT RADIO | FM GB Hot Radio 102.8
+multiple labels,E1,C03F,DAB GB Forest FM | DAB GB Forest FM Dorset | FM GB Forest FM
+multiple labels,E1,C040,DAB GB Coast & Country | DAB GB Coast & County | DAB GB TBA | FM GB Coast and County Radio
+multiple labels,E1,C047,DAB GB FLEX FM | FM GB Radio MAC
+multiple labels,E1,C049,FM GB BFBS Gurkha Radio Dover (Dover) | FM GB BFBS Shorncliffe
+multiple labels,E1,C04B,DAB GB LCR FM LIVERPOOL | FM GB Liverpool Community Radio
+multiple labels,E1,C04D,DAB GB Quality | DAB GB Quality Radio | FM GB Quality Radio
+multiple labels,E1,C051,FM GB Juice FM Belfast | FM GB Red Kite Radio
+multiple labels,E1,C058,DAB GB BFBSBrizeNorton | FM GB BFBS Brize Norton
+multiple labels,E1,C05B,DAB GB CPR FM | DAB GB CPR North | DAB GB CPR UK | DAB GB Cinque Ports Rad
+multiple labels,E1,C064,DAB GB Awaz FM Glasgow | FM GB Awaz FM
+multiple labels,E1,C07D,DAB GB WRFM | FM GB Witney Radio
+multiple labels,E1,C080,DAB GB ASIAN STAR RADIO | FM GB Asian Star 101.6 FM | FM GB IUR FM | FM GB Soundart Radio | FM GB Vixen 101
+multiple labels,E1,C081,DAB GB Somer Valley | FM GB RNIB Connect Radio | FM GB Somer Valley FM
+multiple labels,E1,C084,DAB GB ZackFM | FM GB Zack FM 105.3
+multiple labels,E1,C085,DAB GB North Manchester FM 106.6 | FM GB North Manchester FM
+multiple labels,E1,C08B,DAB GB Belfast 89 | DAB GB Link FM | FM GB Belfast 89FM | FM GB Hailsham FM | FM GB Link FM
+multiple labels,E1,C091,DAB GB Radio Reverb | FM GB Harbour Radio | FM GB Radio Reverb | FM GB shmu FM
+multiple labels,E1,C092,DAB GB L Greek Radio | DAB GB LGR | DAB GB LondonGreekRadio | FM GB London Greek Radio
+multiple labels,E1,C094,DAB GB Sheppey FM 92.2 | FM GB Sheppey FM
+multiple labels,E1,C0AE,DAB GB 1037 DCR | FM GB Digital City Radio
+multiple labels,E1,C0B1,DAB GB Phoenix Radio | FM GB Phoenix FM Halifax (Halifax)
+multiple labels,E1,C0E1,DAB GB Cataltic Convert | DAB GB Cataltic Converter | DAB GB Cataltic Covert
+multiple labels,E1,C142,DAB GB Lyca Radio | DAB GB Lyca Radio Mids
+multiple labels,E1,C144,DAB GB OUTREACH CLASSIC | DAB GB OUTREACH CLASSICAL
+multiple labels,E1,C153,DAB GB Satsang | DAB GB Top Rizz Radio
+multiple labels,E1,C15F,DAB GB 1047 SUBJAM | DAB GB 1074 SUBJAM
+multiple labels,E1,C1C2,DAB GB Absolut 70s | DAB GB Absolute 70s
+multiple labels,E1,C1C7,DAB GB Hits Radio NEast | FM GB Hits Radio (North East)
+multiple labels,E1,C1CF,DAB GB Grt Hits S+C | FM GB Hits Radio Staffordshire and Cheshire
+multiple labels,E1,C1D0,DAB GB PRL DAB | DAB GB Polish Radio Ldn | DAB GB Polish Radio PRL | DAB GB PolishRadioLondn
+multiple labels,E1,C1D8,DAB GB talkSPORT 2 | DAB GB talkSPORT2
+multiple labels,E1,C1DE,DAB GB STRAWBERRY | DAB GB STRAWBERRY RADIO
+multiple labels,E1,C1F2,DAB GB Durham On Air | DAB GB Durham OnAir | DAB GB DurhamOnAir
+multiple labels,E1,C1F3,DAB GB Like RETRO | DAB GB Mixtape Radio
+multiple labels,E1,C1F8,DAB GB AMP Radio | DAB GB Like COUNTRY | DAB GB The AMP
+multiple labels,E1,C249,DAB GB CONGREGATION 22 | DAB GB Congregation22
+multiple labels,E1,C250,DAB GB Cydicut Radio | DAB GB Cyndicut | DAB GB Cyndicut Radio
+multiple labels,E1,C2ED,DAB GB Nation 70's | DAB GB Nation 70s
+multiple labels,E1,C2EF,DAB GB Naion 80s | DAB GB Nation 80s
+multiple labels,E1,C2F6,DAB GB Essentials | DAB GB SY Essentials
+multiple labels,E1,C2FA,DAB GB Nation 90's | DAB GB Nation 90s | DAB GB Nation Xmas
+multiple labels,E1,C2FC,DAB GB BFBS Ghurka | DAB GB BFBS Gurkha
+multiple labels,E1,C336,DAB GB BBC RNanGaidheal | DAB GB BBCNanGaidheal | DAB GB BBCRNanGaidheal
+multiple labels,E1,C340,FM GB Nation Easy Radio Portsmouth (Portsmouth) | FM GB Nation Easy Radio Southampton (Southampton) | FM GB Nation Easy Radio Winchester (Winchester)
+multiple labels,E1,C34E,DAB GB Sunshine 1049 | DAB GB TBA
+multiple labels,E1,C351,FM GB More Radio Eastbourne (Eastbourne) | FM GB More Radio Hastings (Hastings) | FM GB More Radio Haywards Heath (Haywards Heath) | FM GB More Radio Worthing (Worthing)
+multiple labels,E1,C352,FM GB Greatest Hits Radio Northallerton (Northallerton) | FM GB Greatest Hits Radio York (York)
+multiple labels,E1,C354,DAB GB Nation Scotland | FM GB Nation Radio Scotland
+multiple labels,E1,C360,DAB GB Heart Herts | FM GB Heart Hertfordshire | FM GB Heart St Albans (St Albans)
+multiple labels,E1,C361,DAB GB Heart Berkshire | FM GB Heart Banbury (Banbury) | FM GB Heart Basingstoke and Andover (Basingstoke and Andover)
+multiple labels,E1,C362,DAB GB Heart Kent | FM GB Heart East Kent (East Kent)
+multiple labels,E1,C363,DAB GB Heart 4 Counties | FM GB Heart Bedford (Bedford) | FM GB Heart Milton Keynes (Milton Keynes) | FM GB Heart Northampton (Northampton)
+multiple labels,E1,C364,DAB GB Heart Essex | FM GB Heart Chelmsford (Chelmsford) | FM GB Heart Colchester (Colchester) | FM GB Heart Harlow (Harlow)
+multiple labels,E1,C365,DAB GB Heart Hampshire | FM GB Capital/Heart | FM GB Heart Bournemouth (Bournemouth)
+multiple labels,E1,C366,DAB GB Heart Swindon | FM GB Heart Marlborough (Marlborough)
+multiple labels,E1,C368,DAB GB Heart Sussex | FM GB Heart Brighton (Brighton) | FM GB Heart Reigate and Crawley (Reigate and Crawley)
+multiple labels,E1,C369,DAB GB Heart Devon | FM GB Heart Barnstaple (Barnstaple) | FM GB Heart Dartmouth (Dartmouth) | FM GB Heart East Devon (East Devon) | FM GB Heart Plymouth (Plymouth)
+multiple labels,E1,C36A,DAB GB Heart Cambridge | FM GB Heart Cambridge (Cambridge) | FM GB Heart Peterborough (Peterborough)
+multiple labels,E1,C36B,DAB GB Heart Bristol | FM GB Heart Bath (Bath) | FM GB Heart Somerset (Somerset)
+multiple labels,E1,C36C,DAB GB Heart Norfolk | FM GB Heart Bury St Edmunds (Bury St Edmunds) | FM GB Heart Great Yarmouth and Norwich (Great Yarmouth and Norwich)
+multiple labels,E1,C36D,DAB GB Heart Cornwall | FM GB Heart East Cornwall (East Cornwall)
+multiple labels,E1,C370,DAB GB Capital Yorks | FM GB Capital Bradford (Bradford)
+multiple labels,E1,C371,DAB GB Capital NE | FM GB Capital Hexham (Hexham)
+multiple labels,E1,C372,DAB GB Capital Scotland | FM GB Capital Central Scotland (Central Scotland)
+multiple labels,E1,C373,DAB GB Capital NW | FM GB Capital Caernarfon (Caernarfon) | FM GB Capital Deeside (Deeside) | FM GB Capital North Wales Coast (North Wales Coast)
+multiple labels,E1,C377,DAB GB Capital Est Mids | FM GB Capital Derby (Derby) | FM GB Capital Leicester (Leicester)
+multiple labels,E1,C37A,DAB GB Capital S Wales | FM GB Capital (temporary antenna) | FM GB Capital Newport (Newport)
+multiple labels,E1,C37B,DAB GB Capital XTRA | FM GB Capital Xtra Brixton (Brixton) | FM GB Capital Xtra North London (North London)
+multiple labels,E1,C37C,FM GB Capital Blackburn (Blackburn) | FM GB Capital Burnley (Burnley) | FM GB Capital Chorley (Chorley)
+multiple labels,E1,C38E,FM GB Greatest Hits Radio Bridlington (Bridlington) | FM GB Greatest Hits Radio Scarborough (Scarborough)
+multiple labels,E1,C3A0,DAB GB Smooth North East | FM GB Smooth Radio North East England (North East England)
+multiple labels,E1,C3A2,DAB GB Smooth E Mids | FM GB Smooth Radio Derby (Derby) | FM GB Smooth Radio Kettering (Kettering) | FM GB Smooth Radio Peterborough (Peterborough)
+multiple labels,E1,C3A3,DAB GB Heart Wales | FM GB Heart Aberdare (Aberdare)
+multiple labels,E1,C3A4,DAB GB Heart Yorkshire | FM GB Heart Bradford (Bradford)
+multiple labels,E1,C3A6,FM GB Radio Essex Chelmsford (Chelmsford) | FM GB Radio Essex Southend (Southend)
+multiple labels,E1,C3A7,DAB GB Smooth NW | FM GB Smooth Radio North West England (North West England)
+multiple labels,E1,C3A8,DAB GB Heart North East | FM GB Heart Fenham (Fenham)
+multiple labels,E1,C3A9,DAB GB Heart Scotland | FM GB Heart Central Scotland (Central Scotland)
+multiple labels,E1,C3AD,DAB GB Grt Hits S Coast | FM GB Greatest Hits Radio Solent (Solent)
+multiple labels,E1,C3AE,DAB GB Heart North West | FM GB Heart North West England (North West England)
+multiple labels,E1,C3BA,FM GB Greatest Hits Radio Alton (Alton) | FM GB Greatest Hits Radio Andover (Andover) | FM GB Greatest Hits Radio Basingstoke (Basingstoke) | FM GB Greatest Hits Radio Hungerford (Hungerford) | FM GB Greatest Hits Radio Reading (Reading)
+multiple labels,E1,C3BB,FM GB Greatest Hits Radio Bath (Bath) | FM GB Greatest Hits Radio Blandford (Blandford) | FM GB Greatest Hits Radio Bridgwater (Bridgwater) | FM GB Greatest Hits Radio Bristol (Bristol) | FM GB Greatest Hits Radio Chard (Chard) | FM GB Greatest Hits Radio Cheltenham (Cheltenham) | FM GB Greatest Hits Radio Torbay (Torbay) | FM GB Greatest Hits Radio Warminster (Warminster) | FM GB Greatest Hits Radio Weston-Super-Mare (Weston-Super-Mare)
+multiple labels,E1,C3BD,FM GB KMFM Ashford (Ashford) | FM GB KMFM Canterbury (Canterbury) | FM GB KMFM Dover (Dover) | FM GB KMFM Maidstone (Maidstone) | FM GB KMFM Medway (Medway) | FM GB KMFM Sevenoaks (Sevenoaks) | FM GB KMFM Thanet (Thanet)
+multiple labels,E1,C3BE,DAB GB Manx Radio FM | FM GB Manx Radio
+multiple labels,E1,C3DD,DAB GB Skylab | DAB GB Skylab Radio
+multiple labels,E1,C3EE,DAB GB OUTREACH1- RADIO | DAB GB Outreach Radio | FM GB Outreach Radio
+multiple labels,E1,C3FF,DAB GB Crescent Radio | DAB GB Cresent Radio
+multiple labels,E1,C417,DAB GB BBC Jersey | FM GB BBC Radio Jersey
+multiple labels,E1,C44A,DAB GB GB Music Radio | DAB GB GB Music Raio
+multiple labels,E1,C450,FM GB Hospital Radio Plymouth | FM GB University Radio York
+multiple labels,E1,C45F,DAB GB Satsang | DAB GB Satsang Radio
+multiple labels,E1,C460,DAB GB Heart London | FM GB Heart Dartford Tunnel (Dartford Tunnel)
+multiple labels,E1,C467,DAB GB Heart West Mids | FM GB Heart West Midlands (West Midlands)
+multiple labels,E1,C479,DAB GB Capital London | FM GB Capital Dartford Tunnel (Dartford Tunnel)
+multiple labels,E1,C480,DAB GB Phoenix FM Brentwood (Brentwood) | FM GB CHAOS | FM GB Phoenix FM Brentwood (Brentwood) | FM GB Sunny Govan Radio
+multiple labels,E1,C481,DAB GB HITS RADIO Lpool | FM GB Hits Radio (Liverpool)
+multiple labels,E1,C483,DAB GB KISS London | FM GB Greatest Hits Radio Shrewsbury (Shrewsbury)
+multiple labels,E1,C491,DAB GB Awaz FM Glasgow | FM GB BCB 106.6 FM | FM GB Cross Rhythms City Radio | FM GB Down FM | FM GB Lionheart Radio | FM GB Radio Faza 97.1 FM
+multiple labels,E1,C493,DAB GB Angel Radio IW DAB | FM GB Angel Radio Isle of Wight
+multiple labels,E1,C497,DAB GB BFBS Lisburn | FM GB BFBS Lisburn FM | FM GB Spice FM
+multiple labels,E1,C49E,FM GB Greatest Hits Radio Doncaster (Doncaster) | FM GB Greatest Hits Radio Worksop (Worksop)
+multiple labels,E1,C49F,DAB GB HITS RADIO BMTH | FM GB Hits Radio Bournemouth (Bournemouth)
+multiple labels,E1,C4A2,DAB GB Smooth Radio Glasgow (Glasgow) | DAB GB Smooth Scotland | FM GB Smooth Radio Glasgow (Glasgow)
+multiple labels,E1,C4B0,DAB GB HITS RADIO NE | DAB GB Hits Radio H&W | FM GB Hits Radio (Herefordshire and Worcestershire) | FM GB Hits Radio Tyne and Wear
+multiple labels,E1,C4B1,DAB GB Forth One | FM GB Forth 1 | FM GB Greatest Hits Radio Dorchester and Weymouth (Dorchester and Weymouth)
+multiple labels,E1,C4CA,DAB GB UCB 1 | DAB GB UCB1
+multiple labels,E1,C4D7,DAB GB Dragon Radio | DAB GB RETUNE
+multiple labels,E1,C4F0,DAB GB GB News | DAB GB GB News Radio
+multiple labels,E1,C4FE,DAB GB DabarSahibRadio | DAB GB DarbarSahibRadio
+multiple labels,E1,C550,DAB GB Coventry SSDAB | DAB GB East Lincs DAB | DAB GB Loughborugh DAB | DAB GB Peak DAB Info | DAB GB Rugby+Daventry | DAB GB Shropshire SSDAB
+multiple labels,E1,C555,DAB GB Pure Dance | DAB GB Pure Dance Radio
+multiple labels,E1,C573,DAB GB Capital N Wales | DAB GB Heart Wales
+multiple labels,E1,C580,DAB GB BRMB | DAB GB Hope FM | FM GB BRMB | FM GB Branch FM | FM GB Hope FM | FM GB Resonance FM
+multiple labels,E1,C584,DAB GB HITS RADIO MCR | FM GB Hits Radio Manchester (Manchester)
+multiple labels,E1,C586,DAB GB Channel 103 | FM GB Channel 103/Soleil Radio
+multiple labels,E1,C591,DAB GB BFBS SCOTLAND | DAB GB BRFM | FM GB BFBS Edinburgh South (Edinburgh South) | FM GB BRFM 95.6 FM (temporary mast) | FM GB Harborough FM (Hfm) | FM GB Raidió Fáilte
+multiple labels,E1,C597,FM GB Aldergrove and Antrim FM | FM GB Greatest Hits Radio Barnsley (Barnsley)
+multiple labels,E1,C59A,DAB GB Capital Coventry | FM GB Capital Coventry (Coventry)
+multiple labels,E1,C59F,DAB GB Bridge FM | FM GB Bridge FM Radio
+multiple labels,E1,C5A2,DAB GB Smooth Radio West Midlands (West Midlands) | DAB GB Smooth West Mids | FM GB Smooth Radio West Midlands (West Midlands)
+multiple labels,E1,C5B0,DAB GB HITS RADIO S Yorks | FM GB Hits Radio (South Yorkshire)
+multiple labels,E1,C5B2,DAB GB Cool FM | FM GB Cool FM/Downtown Radio
+multiple labels,E1,C5B3,DAB GB Radio Carms | FM GB Radio Carmarthenshire
+multiple labels,E1,C5B5,DAB GB HITS RADIO S Wls | FM GB Hits Radio (South West Wales)
+multiple labels,E1,C5C1,DAB GB Lyca Radio | DAB GB Lyca Radio Bdfd | DAB GB Lyca Radio Mids
+multiple labels,E1,C5C6,DAB GB Culture City Radio | DAB GB CultureCityRadio
+multiple labels,E1,C5DA,DAB GB Capital FM | DAB GB Capital UK
+multiple labels,E1,C5DD,DAB GB Nation Radio | DAB GB Nation Wales
+multiple labels,E1,C5EF,DAB GB Boom Radio | DAB GB Boom Radio UK
+multiple labels,E1,C5F2,DAB GB Nation NorthEast | DAB GB Nation Radio | DAB GB Nation Radio NE | DAB GB Sun FM
+multiple labels,E1,C5FE,DAB GB LASER588 | DAB GB Laser558
+multiple labels,E1,C659,DAB GB BFBS Colchester | FM GB BFBS Colchester Garrison (Colchester Garrison)
+multiple labels,E1,C671,DAB GB Capital Manc | FM GB Capital Manchester (Manchester)
+multiple labels,E1,C675,DAB GB Capital Brighton | FM GB Capital Brighton (Brighton)
+multiple labels,E1,C680,FM GB Rainbow Radio | FM GB Zetland FM
+multiple labels,E1,C686,DAB GB HITS RADIO Lancs | FM GB Capital Stratford (Stratford)
+multiple labels,E1,C688,DAB GB Warminster CR | FM GB WCR
+multiple labels,E1,C691,DAB GB PHONIC | DAB GB Phonic FM | FM GB ALL FM | FM GB BFBS Aldershot (Aldershot) | FM GB Gloucester FM | FM GB Phonic FM | FM GB Witham Radio
+multiple labels,E1,C69B,DAB GB Cheshire's Silk | FM GB Silk FM
+multiple labels,E1,C6A7,DAB GB Smooth Lake Dist | FM GB Smooth Radio Kendal (Kendal)
+multiple labels,E1,C6B1,DAB GB HITS RADIO BC&Sh | FM GB Hits Radio (Black Country and Shropshire) | FM GB Tay FM
+multiple labels,E1,C6B5,DAB GB Sunrise Hits | FM GB Greatest Hits Radio Kings Lynn (Kings Lynn)
+multiple labels,E1,C6C0,DAB GB Smooth FM | DAB GB Smooth UK
+multiple labels,E1,C6C5,DAB GB Grt Hits Leeds | FM GB Greatest Hits Radio Leeds (Leeds)
+multiple labels,E1,C6D4,DAB GB BCfm | FM GB Bristol Community FM
+multiple labels,E1,C6F2,DAB GB Together | DAB GB Together Radio
+multiple labels,E1,C6F9,DAB GB FK Soundtracks | DAB GB Original106GOLD
+multiple labels,E1,C758,DAB GB Persian Mix Radio | DAB GB PersianMixRadio
+multiple labels,E1,C781,DAB GB GTFM | FM GB Black Diamond | FM GB Black Diamond FM | FM GB GTFM | FM GB Kemet Radio | FM GB Q Radio Armagh (Armagh)
+multiple labels,E1,C784,DAB GB Swasea Bay Radio | FM GB Swansea Bay Radio
+multiple labels,E1,C788,DAB GB Magic Radio Ldn | FM GB Magic | FM GB Magic Radio
+multiple labels,E1,C78A,FM GB BFBS Blandford (Blandford) | FM GB BFBS Blandford (Bovington)
+multiple labels,E1,C791,DAB GB Cambridge Radio | DAB GB Cambs 105 Radio | FM GB 10 Radio | FM GB Cambridge Radio | FM GB Radio Wyvern
+multiple labels,E1,C792,DAB GB In2Beats Bedford | FM GB In2beats FM
+multiple labels,E1,C7A3,DAB GB Heart N Lancs | FM GB Heart (Morecambe Bay)
+multiple labels,E1,C7B0,DAB GB HITS RADIO E Yks | FM GB Hits Radio (East Yorkshire and North Lincolnshire)
+multiple labels,E1,C7C9,DAB GB Absolute Classic Rock | DAB GB Absolute Rock
+multiple labels,E1,C7D7,DAB GB Mi-Soul | DAB GB Radio Xtra
+multiple labels,E1,C7DE,DAB GB Gorgeous | DAB GB Gorgeous Radio
+multiple labels,E1,C7E9,DAB GB Fun Junior | DAB GB Fun Kids Junior
+multiple labels,E1,C7EE,DAB GB Sami Swoi | DAB GB Sami Swoi Radio | DAB GB Sami Swoi polski
+multiple labels,E1,C7F4,DAB GB Love Life | DAB GB Love Life Radio
+multiple labels,E1,C7F6,DAB GB Black Ctry Xtra | DAB GB Blk Ctry XTRA
+multiple labels,E1,C7F7,DAB GB BritAsia Radio | DAB GB BritAsiaRadio
+multiple labels,E1,C7FB,DAB GB Omega Radio | DAB GB Omega Radio UK
+multiple labels,E1,C7FD,DAB GB Roch ValleyRadio | DAB GB RochValleyRadio
+multiple labels,E1,C837,DAB GB BBC Cumbria | DAB GB BBC RadioCumbria
+multiple labels,E1,C859,DAB GB History 16 | DAB GB History16
+multiple labels,E1,C870,DAB GB Capital S Coast | FM GB Capital/Heart
+multiple labels,E1,C881,DAB GB Oldham Com Radio | FM GB Oldham Community Radio
+multiple labels,E1,C887,DAB GB TMCR FM | FM GB TMCR
+multiple labels,E1,C891,DAB GB Unity 101 Radio | FM GB BGFM | FM GB Unity 101
+multiple labels,E1,C892,FM GB Original 106 Dundee (Dundee) | FM GB Original 106 Perth (Perth)
+multiple labels,E1,C8C3,DAB GB Apni Awaz | DAB GB Radio Apni Awaz
+multiple labels,E1,C8C5,DAB GB Dance Asia | DAB GB Dance Asia Radio
+multiple labels,E1,C8D4,DAB GB Resonance Extra | DAB GB Resonance Xtra
+multiple labels,E1,C8E7,DAB GB Signature Radio | DAB GB Signature Radio Radio
+multiple labels,E1,C8F0,DAB GB Soleil Radio | FM GB Channel 103/Soleil Radio
+multiple labels,E1,C956,DAB GB TEMPO FM | FM GB Tempo 107.4 FM
+multiple labels,E1,C957,DAB GB OUTREACH GOLD | DAB GB OUTREACH2=GOLD
+multiple labels,E1,C95E,DAB GB Boomerang Pboro | DAB GB Boomerange Cambs
+multiple labels,E1,C987,DAB GB Bradley Stoke | FM GB Bradley Stoke Radio
+multiple labels,E1,C991,DAB GB BFBS Salisbury | FM GB BFBS Bulford (Bulford) | FM GB BFBS Catterick (Catterick) | FM GB Crescent Radio | FM GB Radio Ikhlas
+multiple labels,E1,C996,DAB GB PCR FM | FM GB Peterborough Community Radio
+multiple labels,E1,C9B0,DAB GB HITS RADIO W Yks | FM GB Hits Radio (West Yorkshire)
+multiple labels,E1,C9B1,DAB GB Grt Hits Plymth | FM GB Greatest Hits Radio Plymouth (Plymouth)
+multiple labels,E1,C9B2,DAB GB Grt Hits Lincs | FM GB Greatest Hits Radio Lincolnshire
+multiple labels,E1,C9B3,DAB GB Grt Hits Cumbria | FM GB Greatest Hits Radio (Cumbria) Carlisle (Carlisle)
+multiple labels,E1,C9C2,DAB GB BOOM LIGHT | DAB GB Boom Lt
+multiple labels,E1,C9C8,DAB GB Premier Gospel | DAB GB Premiere Gospel
+multiple labels,E1,C9E2,DAB GB HITS RADIO NFLK | FM GB Hits Radio (Norfolk)
+multiple labels,E1,C9EA,DAB GB Radio Maria | DAB GB Radio Maria Eng | DAB GB Radio Maria England | DAB GB Radio Maria UK
+multiple labels,E1,C9F4,DAB GB LMR-Manchester | DAB GB LondonMusicRadio
+multiple labels,E1,C9FD,DAB GB 93 Fresh soundz | DAB GB FreshsoundzRadio
+multiple labels,E1,C9FE,DAB GB Code South FM | DAB GB CodeSouth.FM
+multiple labels,E1,CA50,DAB GB CHitsForestRadio | FM GB Classic Hits Forest Radio | FM GB LCR1
+multiple labels,E1,CA52,DAB GB Nation 90s | DAB GB Nation Cornwall
+multiple labels,E1,CA58,DAB GB EKR ROCK Kent | DAB GB EKR Rock
+multiple labels,E1,CA5A,DAB GB Heritage Chart | DAB GB Heritage Chart Radio | DAB GB Heritage Radio
+multiple labels,E1,CA80,DAB GB Energy FM | FM GB Energy Radio
+multiple labels,E1,CA81,DAB GB Sheffield Live! | FM GB Sheffield Live 93.2 FM
+multiple labels,E1,CA82,DAB GB Nation Yorkshire | DAB GB Nations Yorkshire | FM GB Nation Radio Kingston-Upon-Hull (Kingston-Upon-Hull)
+multiple labels,E1,CA89,DAB GB NLive | FM GB NLive Radio
+multiple labels,E1,CA94,DAB GB Express FM | FM GB Express FM | FM GB Raaj FM
+multiple labels,E1,CA96,DAB GB Gateway | DAB GB Gateway 97.8 | FM GB Gateway 97.8
+multiple labels,E1,CA99,DAB GB Grt Hits D'shire | FM GB Greatest Hits Radio Ashbourne (Ashbourne)
+multiple labels,E1,CAB2,DAB GB HITS RADIO Bham | FM GB Hits Radio (Birmingham)
+multiple labels,E1,CAD3,DAB GB 60's | DAB GB 60s
+multiple labels,E1,CAD4,DAB GB Slack City | DAB GB Slack City London | DAB GB Slack City Radio
+multiple labels,E1,CAEC,DAB GB Absolute 10s | DAB GB Hits Radio Price | DAB GB Hits Radio Pride
+multiple labels,E1,CAED,DAB GB Hot Gold | DAB GB Hot Radio
+multiple labels,E1,CAF3,DAB GB Rotherham Radio | DAB GB TBA
+multiple labels,E1,CAF9,DAB GB WILD Country | DAB GB Wild Country NI
+multiple labels,E1,CAFF,DAB GB Classic FM Calm | DAB GB ClassicFM Calm
+multiple labels,E1,CB50,FM GB Anker Radio | FM GB Radio Redhill
+multiple labels,E1,CB53,DAB GB KTCR | FM GB KTCRfm
+multiple labels,E1,CB5E,DAB GB Made In Kent | DAB GB MadeInKent Radio
+multiple labels,E1,CB81,DAB GB Black Country | DAB GB Mix 92.6 Herts | FM GB Black Country Radio | FM GB Mix 92.6
+multiple labels,E1,CB83,DAB GB Sunshine | DAB GB Sunshine FM | FM GB Sunshine Radio Monmouth (Monmouth)
+multiple labels,E1,CB91,DAB GB Juice Radio | DAB GB WCR | DAB GB WCR FM | FM GB Juice Radio | FM GB WCR FM
+multiple labels,E1,CB97,DAB GB Voice FM Music | FM GB Voice FM
+multiple labels,E1,CBB1,DAB GB MFR | FM GB Moray Firth Radio FM
+multiple labels,E1,CBB2,DAB GB Radio Pembs | FM GB Radio Pembrokeshire
+multiple labels,E1,CBCD,DAB GB DancelandANTHEM | DAB GB DancelandAnthems
+multiple labels,E1,CBD4,DAB GB Select | DAB GB Select Radio
+multiple labels,E1,CBD5,DAB GB Caroline Flashback | DAB GB Caroline Flashbak | DAB GB CarolineFlashbak
+multiple labels,E1,CBD8,DAB GB UCB 2 | DAB GB UCB2
+multiple labels,E1,CBE2,DAB GB Hits Radio Oxfd | FM GB Hits Radio Oxfordshire
+multiple labels,E1,CBF5,DAB GB Cheshire MIX56 | DAB GB Cheshire's MIX56
+multiple labels,E1,CC32,DAB GB BBC Radio wilts | DAB GB BBC Wiltshire
+multiple labels,E1,CC58,DAB GB Sikh Radio | DAB GB Sikh Radio UK
+multiple labels,E1,CC59,DAB GB IW Radio | DAB GB Isle of Wight Radio
+multiple labels,E1,CC5D,DAB GB 100% Whatever West | DAB GB 100% Whatevr West | DAB GB 100% Whatvr West
+multiple labels,E1,CC97,DAB GB SFM Radio | FM GB SFM 106.9
+multiple labels,E1,CCB1,DAB GB Clyde 1 Ayrshire | FM GB Clyde 1 Ayr (Ayr)
+multiple labels,E1,CCD2,DAB GB Smooth Cornwall | DAB GB Smooth Plymouth
+multiple labels,E1,CCF1,DAB GB Nation 60's | DAB GB Nation 60s
+multiple labels,E1,CCF6,DAB GB Happly Radio | DAB GB Happy Radio | DAB GB Happy Radio UK
+multiple labels,E1,CCF8,DAB GB Legacy 90.1 | DAB GB Smooth Soul
+multiple labels,E1,CCFA,DAB GB Hear Love | DAB GB Heart Love
+multiple labels,E1,CCFD,DAB GB Nation 90s | DAB GB Radio X 90s
+multiple labels,E1,CD88,FM GB BFBS Gurkha Radio(Holywood) | FM GB Bailrigg FM | FM GB Hospital Radio Medway | FM GB Radio BGM | FM GB Stoke Mandeville Hospital Radio | FM GB Torbay Hospital Radio
+multiple labels,E1,CD89,DAB GB CelticMusicRadio | FM GB Celtic Music Radio
+multiple labels,E1,CDB6,DAB GB Grt Hits L'pool | FM GB Greatest Hits Radio Liverpool (Liverpool)
+multiple labels,E1,CDC2,DAB GB Angel Radio | DAB GB Angel Vintage | DAB GB Angle Vintage | FM GB Angel Radio
+multiple labels,E1,CDD2,DAB GB Smooth BrksHants | DAB GB Smooth Oxford
+multiple labels,E1,CDDD,DAB GB Cosoro | DAB GB Cosoro Radio
+multiple labels,E1,CDE5,DAB GB Grt Hits Oxford | FM GB Greatest Hits Radio Oxfordshire
+multiple labels,E1,CDE9,DAB GB Smooth Country | DAB GB Smouth Country
+multiple labels,E1,CDEE,DAB GB V2 Radio | DAB GB V2 Radio Hants | DAB GB V2 Radio Sussex
+multiple labels,E1,CE50,DAB GB Harrogate Hosp Radio | FM GB Harrogate Hospital Radio
+multiple labels,E1,CE80,DAB GB Academy FM | FM GB Academy FM 107.8
+multiple labels,E1,CE94,DAB GB Bishop FM | FM GB Bishop FM 105.9
+multiple labels,E1,CEE5,DAB GB Grt Hits Pbrough | FM GB Greatest Hits Radio Peterborough (Peterborough)
+multiple labels,E1,CEE6,DAB GB HITS RADIO CHIL | DAB GB Hits Chilled
+multiple labels,E1,CEE8,DAB GB Gold Radio | DAB GB Gold Radio UK
+multiple labels,E1,CEEB,DAB GB Like ONE | DAB GB Like Radio
+multiple labels,E1,CEED,DAB GB Grt Hits Suffolk | FM GB Greatest Hits Radio Ipswich (Ipswich)
+multiple labels,E1,CF84,DAB GB Reprezent | FM GB Reprezent 107.3 FM
+multiple labels,E1,CF95,FM GB Brands FM | FM GB Cadwell Park FM | FM GB Donington FM | FM GB Oulton FM
+multiple labels,E1,CF96,DAB GB Vibe 107.6 | FM GB Vibe 107.6 FM
+multiple labels,E1,CF9C,DAB GB DCRFM East Kent | FM GB Dover Community Radio
+multiple labels,E1,CF9D,DAB GB BlackCat Radio | FM GB Black Cat Radio
+multiple labels,E1,CFA9,DAB GB Humber Wave | FM GB Humber Wave Radio
+multiple labels,E1,CFBE,DAB GB 103 The Eye FM | FM GB The Eye
+multiple labels,E1,CFC3,DAB GB HITS RADIO C&W | FM GB Hits Radio (Coventry and Warwickshire)
+multiple labels,E1,CFCD,DAB GB RaRadio UTSAV | DAB GB Radio UTSAV
+multiple labels,E1,CFD1,DAB GB Heart FM | DAB GB Heart UK
+multiple labels,E1,CFD6,DAB GB Matryoshka Live | DAB GB Matryoshka Radio | DAB GB Matryoskha Radio
+multiple labels,E1,CFE5,DAB GB Grt Hits Cambs | FM GB Greatest Hits Radio Cambridge (Cambridge)
+multiple labels,E1,CFEE,DAB GB Like POP | DAB GB POP DAB
+multiple labels,E1,CFF1,DAB GB Dance Revolution | DAB GB DanceRevolution | DAB GB Nation 60s
+multiple labels,E1,CFF2,DAB GB Shine 879 | DAB GB Shine 879 DAB
+multiple labels,E1,CFF4,DAB GB Radio EXE Plym | DAB GB Radio EXE Torbay | DAB GB RadioEXE
+multiple labels,E1,CFFA,DAB GB Grt Hits 60s | DAB GB Grt Hits Rad 60s | DAB GB Heart Love
+multiple labels,E1,CFFD,DAB GB Absolute Radio | DAB GB Radio X 90s
+multiple labels,E1,F205,FM FR ici Berry | FM FR ici Bourgogne | FM FR ici Breizh Izel | FM FR ici Cotentin | FM FR ici Drôme-Ardèche | FM FR ici Gironde | FM FR ici Maine
+multiple labels,E1,F207,FM FR ici Armorique | FM FR ici Azur | FM FR ici Besançon | FM FR ici Champagne-Ardenne | FM FR ici Gard Lozère | FM FR ici Gascogne | FM FR ici Orléans | FM FR ici Poitou
+multiple labels,E1,F209,FM FR ici Auxerre | FM FR ici Belfort-Montbéliard | FM FR ici Béarn Bigorre | FM FR ici Creuse | FM FR ici Isère | FM FR ici Lorraine | FM FR ici Normandie (Calvados - Orne) | FM FR ici Picardie | FM FR ici Périgord | FM FR ici RCFM | FM FR ici Roussillon | FM FR ici Touraine | FM FR ici Vaucluse
+multiple labels,E1,F20A,FM FR ici Hérault | FM FR ici La Rochelle | FM FR ici Mayenne | FM FR ici Nord | FM FR ici Paris Île-de-France | FM FR ici Pays d'Auvergne | FM FR ici Pays de Savoie | FM FR ici Sud Lorraine
+multiple labels,E1,F405,FM FR ici Alsace | FM FR ici Limousin | FM FR ici Loire Océan | FM FR ici Normandie (Seine-Maritime - Eure) | FM FR ici Occitanie | FM FR ici Provence | FM FR ici Saint-Étienne Loire
+multiple labels,E1,FC96,DAB FR Plein Coeur | FM FR Plein Cœur Châlons-en-Champagne
+multiple labels,E2,210E,FM CZ Radio Prostor | FM CZ ZET
+multiple labels,E2,2204,FM CZ EVROPA 2 | FM CZ EVROPA 2 - Morava | FM CZ EVROPA 2 - Východ | FM CZ EVROPA 2 - Západ | FM CZ Rádio EVROPA 2 - Západ | FM CZ Rádio Evropa 2 - Morava | FM CZ Rádio Evropa 2 - Východní Čechy
+multiple labels,E2,2311,FM CZ SIGNÁL RÁDIO | FM CZ SIGNÁL RÁDIO BRNO | FM CZ SIGNÁL RÁDIO PRAHA
+multiple labels,E2,232D,FM CZ ČRo 3 | FM CZ ČRo Vltava
+multiple labels,E2,232E,FM CZ ČRo 2 | FM CZ ČRo Dvojka
+multiple labels,E2,2337,FM CZ COUNTRY RADIO | FM CZ Country MORAVA | FM CZ Country MORAVA SEVER | FM CZ Country SEVER | FM CZ Country VÝCHOD
+multiple labels,E2,2424,FM CZ Rádio Kroměříž | FM CZ ČRo Plus
+multiple labels,E2,243F,FM CZ ČRo 5 | FM CZ ČRo Region Střední Čechy | FM CZ ČRo Region SČ
+multiple labels,E2,24B3,FM CZ RADIO HANÁ okruh Olomoucko | FM CZ Radio Haná | FM CZ Radio Haná SkyRock | FM CZ Radio Haná okruh SkyRock
+multiple labels,E2,24F8,FM CZ HEY Radio | FM CZ Rádio Sázava
+multiple labels,E2,250D,FM CZ ČRo Region České Budějovice | FM CZ ČRo České Budějovice
+multiple labels,E2,2604,FM CZ EVROPA 2 - Západ | FM CZ Rádio EVROPA 2 - Západ
+multiple labels,E2,2608,FM CZ ČRo 5 | FM CZ ČRo Region Plzeň
+multiple labels,E2,2637,FM CZ COUNTRY RADIO | FM CZ Country VÝCHOD
+multiple labels,E2,2737,FM CZ COUNTRY RADIO | FM CZ Country MORAVA SEVER
+multiple labels,E2,2804,FM CZ EVROPA 2 | FM CZ Rádio Evropa 2 - Východní Čechy
+multiple labels,E2,2837,FM CZ COUNTRY RADIO | FM CZ Country MORAVA
+multiple labels,E2,290D,FM CZ ČRo Ostrava | FM CZ ČRo Region Ostrava
+multiple labels,E2,2996,FM CZ RADIO ČAS - FM | FM CZ RADIO ČAS - FM - okruh Radio Čas Jižní Morava | FM CZ Radio Čas
+multiple labels,E2,2A0F,FM CZ ČRo Brno | FM CZ ČRo Region Brno
+multiple labels,E2,2B04,FM CZ EVROPA 2 - Morava | FM CZ Rádio Evropa 2 - Morava
+multiple labels,E2,2F1A,DAB CZ CRo-DAB PRAHA | FM CZ ČRo Rádio Praha
+multiple labels,E2,3211,DAB PL Polskie Radio Jedynka | FM PL Polskie Radio 1
+multiple labels,E2,3233,DAB PL Polskie Radio Trójka | FM PL Polskie Radio 3
+multiple labels,E4,9316,FM SI Rock Radio (Ljubljana) | FM SI Rock Radio (Slovenija)
+multiple labels,E4,9357,FM SI Radio 1 | FM SI Radio 1 (Celje) | FM SI Radio 1 (Dolenjska) | FM SI Radio 1 (Gorenjska) | FM SI Radio 1 (Ljubljana) | FM SI Radio 1 (Primorska) | FM SI Radio 1 (Štajerska)
+multiple labels,E4,9438,DAB SI Best FM | FM SI Best FM (Ljubljana)
+multiple labels,E4,9459,DAB SI Radio 2 | FM SI Radio 1 80-a
+unresolved,,0003,FM TR Meteorolojinin Sesi Radyosu
+unresolved,,100F,DAB DE bigFM Baden-Württemberg | DAB DE bigFM Rheinland-Pfalz
+unresolved,,101B,DAB DE 95.5 Charivari | DAB DE LORA München
+unresolved,,1057,DAB DE 80s80s Radio | DAB DE BR Schlager | DAB DE Radio Gong 96.3
+unresolved,,10B2,"DAB DE 93,6 JAM FM | DAB DE JAM FM Sachsen | DAB DE JamFM"
+unresolved,,1219,DAB DE Absolut Bella | DAB DE BR24 | DAB DE Radio TOP FM
+unresolved,,132F,DAB DE ENERGY Berlin | DAB DE ENERGY Hamburg
+unresolved,,145A,DAB DE bigFM Hamburg | DAB DE bigFM Niedersachsen | DAB DE bigFM-NDS
+unresolved,,1888,DAB DE Nordseewelle | DAB DE Radio Nordseewelle
+unresolved,,1B2E,DAB DE Radio TEDDY | DAB DE RadioTeddy
+unresolved,,1B85,DAB DE STAR FM | DAB DE Star FM NRW
+unresolved,,2201,FM LV Radio Star FM
+unresolved,,2211,FM TR Can Radyo (Izmir)
+unresolved,,2D99,FM LV Radio 9
+unresolved,,5000,FM RS Hit FM
+unresolved,,5032,DAB IT Radio Gherdeina
+unresolved,,5146,DAB IT SÜDTIROL1
+unresolved,,5F51,DAB IT Radio Tirol
+unresolved,,9000,DAB IT Radio Edelweiss
+unresolved,,9999,FM TR Radyo Samanyolu Haber
+unresolved,,B1C7,DAB FR Radio Monaco
+unresolved,,BA76,FM TR Yildiz FM (Izmir)
+unresolved,,CA62,FM TR Radyo Herkül (Izmir)
+unresolved,,D210,DAB DE Deutschlandfunk | DAB DE Dlf
+unresolved,,D220,DAB DE Deutschlandfunk Kultur | DAB DE Dlf Kultur
+unresolved,,D230,DAB DE Deutschlandfunk Nova | DAB DE Dlf Nova
+unresolved,,D308,DAB DE Radio Regenbogen | DAB DE Radio Regenborgen
+unresolved,,D332,DAB DE radioeins | DAB DE radioeins Cottbus | DAB DE radioeins Frankfurt O. | DAB DE radioeins Potsdam
+unresolved,,D3CE,DAB DE ENERGY Sachsen  Dresden | DAB DE ENERGY Sachsen Chemnitz | DAB DE ENERGY Sachsen Lausitz | DAB DE ENERGY Sachsen Leipzig | DAB DE ENERGY Sachsen Zwickau
+unresolved,,D431,DAB DE Antenne Brandenburg | DAB DE Antenne Brandenburg Potsdam
+unresolved,,D694,DAB DE WDR 4 Ruhrgebeit | DAB DE WDR 4 Ruhrgebiet
+unresolved,,D70D,DAB DE Radio Ton | DAB DE Radio Ton Franken | DAB DE Radio Ton Ostwürttemberg
+unresolved,,D711,DAB DE Bayern 1 Mainfranken | DAB DE Bayern 1 Mittel- und Oberfranken | DAB DE Bayern 1 Niederbayern/Oberpfalz | DAB DE Bayern 1 Oberbayern
+unresolved,,D71B,DAB DE Radio Galaxy Ingolstadt | DAB DE Radio IN
+unresolved,,DDF3,DAB GB KISS DANCE
+unresolved,,DF95,DAB DE Die Maus | DAB DE WDR Maus
+unresolved,,F1CD,FM LV Radio Marija Latvija / | FM LV Vatikāna Radio
+unresolved,,F205,DAB FR ici Bourgogne | DAB FR ici Breizh Izel | DAB FR ici Drôme-Ardèche | DAB FR ici Gironde | DAB FR ici Maine
+unresolved,,F207,DAB FR ici Armorique | DAB FR ici Azur | DAB FR ici Besançon | DAB FR ici Champagne-Ardenne | DAB FR ici Gard Lozère | DAB FR ici Orléans | DAB FR ici Poitou
+unresolved,,F209,DAB FR ici Béarn Bigorre | DAB FR ici Isère | DAB FR ici Lorraine | DAB FR ici Normandie (Calvados - Orne) | DAB FR ici Picardie | DAB FR ici Roussillon | DAB FR ici Touraine | DAB FR ici Vaucluse
+unresolved,,F20A,DAB FR ici Hérault | DAB FR ici La Rochelle | DAB FR ici Mayenne | DAB FR ici Paris Île-de-France | DAB FR ici Pays d'Auvergne | DAB FR ici Pays de Savoie | DAB FR ici Sud Lorraine
+unresolved,,F20C,DAB FR Dialogue RCF | DAB FR RCF Alsace | DAB FR RCF Anjou | DAB FR RCF Auvergne | DAB FR RCF Besançon | DAB FR RCF Bordeaux | DAB FR RCF Bretagne | DAB FR RCF Charentes Terre et Mer | DAB FR RCF Drôme | DAB FR RCF Haute-Normandie | DAB FR RCF Hauts de France | DAB FR RCF Isère | DAB FR RCF Loiret | DAB FR RCF Lorraine | DAB FR RCF Lyon | DAB FR RCF Méditerranée | DAB FR RCF Nice Côte d'Azur | DAB FR RCF Normandie | DAB FR RCF Occitanie | DAB FR RCF Occitanie Méditerranée | DAB FR RCF Poitou | DAB FR RCF Reims-Ardennes | DAB FR RCF Sarthe | DAB FR RCF Savoie Mont Blanc | DAB FR RCF Touraine Saint-Martin | DAB FR RCF Vaucluse | DAB FR RCF Vendée | DAB FR RCF en Bourgogne | DAB FR RCF Émail Limousin
+unresolved,,F212,DAB FR RFM Béarn | DAB FR RFM Nord | DAB FR RFM Provence
+unresolved,,F214,DAB FR Skyrock | DAB FR Skyrock Nord | DAB FR Skyrock Sud
+unresolved,,F215,DAB FR RTL2 Côte d'Azur | DAB FR RTL2 Marseille
+unresolved,,F217,DAB FR Fun Radio Dunkerque | DAB FR Fun Radio Lorraine | DAB FR Fun Radio Provence
+unresolved,,F218,DAB FR Nostalgie Bordeaux | DAB FR Nostalgie Caen | DAB FR Nostalgie Charente-Maritime | DAB FR Nostalgie Clermont | DAB FR Nostalgie Côte d'Azur | DAB FR Nostalgie Dijon | DAB FR Nostalgie Grenoble | DAB FR Nostalgie Lorraine / Nostalgie Nancy | DAB FR Nostalgie Lyon | DAB FR Nostalgie Léman | DAB FR Nostalgie Marseille | DAB FR Nostalgie Metz | DAB FR Nostalgie Mâcon | DAB FR Nostalgie Orléans | DAB FR Nostalgie Rouen | DAB FR Nostalgie Sarthe | DAB FR Nostalgie Toulon | DAB FR Nostalgie Toulouse | DAB FR Nostalgie Vallée du Rhône | DAB FR Nostalgie Vaucluse
+unresolved,,F220,DAB FR NRJ Alpes | DAB FR NRJ Amiens | DAB FR NRJ Angers | DAB FR NRJ Arcachon-Mimizan | DAB FR NRJ Avignon | DAB FR NRJ Beauvais | DAB FR NRJ Bordeaux | DAB FR NRJ Brest | DAB FR NRJ Caen | DAB FR NRJ Clermont | DAB FR NRJ Côte Basque | DAB FR NRJ Grenoble | DAB FR NRJ La Rochelle | DAB FR NRJ Lille | DAB FR NRJ Limoges | DAB FR NRJ Loire | DAB FR NRJ Lorraine / NRJ Metz | DAB FR NRJ Lorraine / NRJ Nancy | DAB FR NRJ Lyon | DAB FR NRJ Léman | DAB FR NRJ Marseille | DAB FR NRJ Montpellier-Sète | DAB FR NRJ Nice | DAB FR NRJ Nord Littoral | DAB FR NRJ Nîmes | DAB FR NRJ Orléans | DAB FR NRJ Perpignan | DAB FR NRJ Pyrénées | DAB FR NRJ Reims | DAB FR NRJ Rennes | DAB FR NRJ Rouen | DAB FR NRJ Saint-Tropez | DAB FR NRJ Saône-et-Loire | DAB FR NRJ Strasbourg | DAB FR NRJ Toulouse | DAB FR NRJ Tours | DAB FR NRJ Troyes | DAB FR NRJ Valenciennes | DAB FR NRJ Vallée du Rhône
+unresolved,,F224,DAB FR Chérie FM Alpes | DAB FR Chérie FM Amiens | DAB FR Chérie FM Angers | DAB FR Chérie FM Auvergne | DAB FR Chérie FM Avignon | DAB FR Chérie FM Besançon | DAB FR Chérie FM Bordeaux | DAB FR Chérie FM Brest | DAB FR Chérie FM Cambrésis Nord Picardie | DAB FR Chérie FM Chartres | DAB FR Chérie FM Côte Basque | DAB FR Chérie FM Côte d'Azur | DAB FR Chérie FM Dijon | DAB FR Chérie FM Drôme-Ardèche | DAB FR Chérie FM Grand Sud | DAB FR Chérie FM Grenoble | DAB FR Chérie FM Le Mans-Laval | DAB FR Chérie FM Limoges | DAB FR Chérie FM Marseille | DAB FR Chérie FM Metz | DAB FR Chérie FM Montpellier-Sète | DAB FR Chérie FM Perpignan | DAB FR Chérie FM Poitiers | DAB FR Chérie FM Rennes | DAB FR Chérie FM Rouen | DAB FR Chérie FM Saint-Etienne | DAB FR Chérie FM Saône-et-Loire | DAB FR Chérie FM Toulon | DAB FR Chérie FM Toulouse | DAB FR Chérie FM Tournon | DAB FR Chérie FM Troyes | DAB FR Chérie FM Val de Loire | DAB FR Chérie FM Villefranche-Mâcon
+unresolved,,F22A,DAB FR Radio Nova | DAB FR Radio Nova Bordeaux
+unresolved,,F2E2,DAB FR Europe 2 Alsace / Europe 2 Mulhouse | DAB FR Europe 2 Alsace-Strasbourg | DAB FR Europe 2 Bourgogne | DAB FR Europe 2 Gironde | DAB FR Europe 2 Nord Picardie | DAB FR Europe 2 Normandie Centre | DAB FR Europe 2 Provence | DAB FR Europe 2 Rhône
+unresolved,,F405,DAB FR ici Alsace | DAB FR ici Limousin | DAB FR ici Loire Océan | DAB FR ici Normandie (Seine-Maritime - Eure) | DAB FR ici Occitanie | DAB FR ici Provence | DAB FR ici Saint-Étienne Loire
+unresolved,,F6FD,DAB FR 100% | DAB FR 100% Pays Catalan
+unresolved,,F784,DAB FR Azur FM 67 | DAB FR Azur FM 67/Azur FM 68
+unresolved,,F835,DAB FR Virgin Radio | DAB FR Virgin Radio Grenoble-Chambéry | DAB FR Virgin Radio Lyon
+unresolved,,F83E,DAB FR M Radio Lyon | DAB FR M Radio Méditerranée
+unresolved,,F864,DAB FR Radio Espérance | DAB FR Radio Espérance Paray-le-Monial
+unresolved,,F8FF,DAB FR Oxygène Alpes Auvergne | DAB FR Radio Oxygène
+unresolved,,F953,FM AU 2PTV
+unresolved,,F969,FM AU 2SYD
+unresolved,,FA61,DAB FR Alouette | DAB FR Magic programme Alouette | DAB FR Tempo programme Alouette
+unresolved,,FB38,DAB FR Tendance Ouest | DAB FR Tendance Ouest Seine-Maritime
+unresolved,,FBFC,DAB FR Sweet FM | DAB FR Sweet FM Centre | DAB FR Sweet FM Normandie
+unresolved,,FC86,DAB FR Radio Shalom Besançon | DAB FR Shalom Bourgogne
+unresolved,,FE35,DAB FR Evasion | DAB FR Évasion Oise | DAB FR Évasion Somme

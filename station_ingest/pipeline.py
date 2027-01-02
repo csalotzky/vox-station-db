@@ -5,7 +5,9 @@ from pathlib import Path
 import sqlite3
 from typing import Protocol
 
+from .countries import ras
 from .radio_browser import fetch_catalogue
+from .relays import CATALOGUES, resolve_relays
 from .snapshots import download, read_snapshot, temporary_sibling, write_snapshot
 from .storage import compare_streams, keep_changed_urls_pending, report_matching, validate_database
 
@@ -31,9 +33,14 @@ def fetch(importer: CountryImporter, snapshot_path: Path):
     catalogue_size = 0
     if getattr(importer, "uses_radio_browser", True):
         snapshot["radio_browser"], catalogue_size = fetch_catalogue(importer.country_code)
+        for country in CATALOGUES.get(importer.country_code, ()):
+            snapshot["radio_browser_" + country], _ = fetch_catalogue(country)
+    if importer.country_code == "IT":
+        snapshot["ras"] = download(ras.URL)
+        ras.parse(snapshot["ras"]["content"])
     importer.check_sources(snapshot)
     write_snapshot(snapshot_path, snapshot)
-    print(f"Cached {len(importer.source_urls)} broadcast sources and {catalogue_size} Radio Browser records in {snapshot_path}")
+    print(f"Cached {len(snapshot)} responses including {catalogue_size} local Radio Browser records in {snapshot_path}")
 
 
 def build(inputs: list[tuple[CountryImporter, Path]], output: Path, schema: Path):
@@ -42,6 +49,8 @@ def build(inputs: list[tuple[CountryImporter, Path]], output: Path, schema: Path
             db.executescript(schema.read_text(encoding="utf-8"))
             with db:
                 expected_count = 0
+                catalogues = {}
+                ras_source = None
                 for importer, snapshot_path in inputs:
                     read_csv = getattr(importer, "read_csv", None)
                     if read_csv and snapshot_path.suffix.lower() == ".csv":
@@ -52,6 +61,17 @@ def build(inputs: list[tuple[CountryImporter, Path]], output: Path, schema: Path
                             required += ("radio_browser",)
                         snapshot = read_snapshot(snapshot_path, required)
                     expected_count += importer.populate(db, snapshot)
+                    local = getattr(importer, "country_code", None)
+                    if local and "radio_browser" in snapshot:
+                        catalogues[local] = snapshot["radio_browser"]
+                    for country in CATALOGUES.get(local, ()):
+                        if "radio_browser_" + country in snapshot:
+                            catalogues.setdefault(country, snapshot["radio_browser_" + country])
+                    if local == "IT":
+                        ras_source = snapshot.get("ras")
+                resolve_relays(db, catalogues)
+                if ras_source:
+                    ras.populate(db, ras_source, catalogues)
                 keep_changed_urls_pending(db, output)
                 report_matching(db)
                 transmissions = validate_database(db, expected_count)

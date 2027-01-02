@@ -86,7 +86,8 @@ CREATE TABLE fm_lookup_preferences (
 CREATE VIEW fm_overview AS
 SELECT fm.transmission_id, programme.name AS programme_name, site.name AS site_name,
        programme.country_code, fm.frequency_hz, fm.pi, fm.ecc, fm.polarization,
-       fm.erp_w, fm.erp_max_w, site.latitude_deg, site.longitude_deg, fm.pi_verification
+       fm.erp_w, fm.erp_max_w, site.latitude_deg, site.longitude_deg, fm.pi_verification,
+       site.country_code AS site_country_code, fm.ecc_origin
 FROM fm_transmissions AS fm
 JOIN programmes AS programme USING (programme_id)
 LEFT JOIN transmitter_sites AS site USING (site_id);
@@ -153,6 +154,12 @@ CREATE TABLE dab_services (
 CREATE VIEW dab_overview AS
 SELECT ensemble.country_code, ensemble.name AS ensemble, ensemble.eid,
        service.service_id, service.programme_id, service.name, service.operator,
-       service.service_type, service.sid, service.ecc, service.bitrate_kbps, service.additional_services
+       service.service_type, service.sid, service.ecc, service.bitrate_kbps, service.additional_services,
+       programme.country_code AS programme_country_code,
+       (SELECT min(source_value) FROM record_sources
+        WHERE record_type='dab_service' AND record_id=service.service_id AND field_name='short_label') AS short_label,
+       (SELECT min(evidence_type) FROM record_sources
+        WHERE record_type='dab_service' AND record_id=service.service_id AND field_name='ecc') AS ecc_origin
 FROM dab_services AS service
-JOIN dab_ensembles AS ensemble USING (ensemble_id);
+JOIN dab_ensembles AS ensemble USING (ensemble_id)
+LEFT JOIN programmes AS programme USING (programme_id);

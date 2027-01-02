@@ -25,7 +25,7 @@ SELECT fm.ecc, fm.pi, match.radio_browser_uuid,
        COALESCE(match.rank, 1000000) AS first_rank
 FROM fm_transmissions AS fm
 JOIN stream_matches AS match USING (programme_id)
-WHERE fm.pi IS NOT NULL AND fm.pi != 0 AND fm.ecc IS NOT NULL AND match.status IN ('approved', 'candidate')
+WHERE fm.pi_verification IS NOT 'conflicting' AND fm.pi IS NOT NULL AND fm.pi != 0 AND fm.ecc IS NOT NULL AND match.status IN ('approved', 'candidate')
 """
 
 
